@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.21">
+<meta name="tzteam-version" content="13.22">
 <title>TZ TEAM — Remonty i wykończenia</title>
 
 <style>
@@ -552,6 +552,14 @@ html[data-theme=dark] .hero{padding-bottom:15px}
  .project-copy h3{font-size:18px}
  .project-copy p{font-size:13px}
 }
+
+/* v13.22 — service location in the existing header, no extra hero row */
+.topbar .controls{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:8px;min-width:0}
+.topbar .service-area{order:2;display:flex;align-items:center;gap:5px;margin:0;color:var(--muted);font-size:12px;line-height:1.35;white-space:nowrap}
+.topbar .service-area .ico{width:14px;height:14px;flex:none;color:var(--accent)}
+@media(max-width:760px){.topbar .controls{gap:7px}.topbar .service-area{font-size:11px}.topbar .service-area .ico{width:13px;height:13px}}
+@media(max-width:350px){.topbar .service-area{font-size:10px;gap:4px}}
+
 </style>
 </head>
 <body>
@@ -593,11 +601,12 @@ html[data-theme=dark] .hero{padding-bottom:15px}
         <button id="pl" type="button" aria-pressed="true">PL</button>
         <button id="ua" type="button" aria-pressed="false">UKR</button>
       </div>
+      <p class="service-area"><svg class="ico" aria-hidden="true"><use href="#area-pin"/></svg><span data-pl="Warszawa i okolice" data-ua="Варшава та околиці">Warszawa i okolice</span></p>
     </div>
   </div>
   <div class="hero-body">
     <h1 class="hero-title"><span data-pl="Kompleksowe remonty mieszkań" data-ua="Комплексний ремонт квартир">Kompleksowe remonty mieszkań</span> <span class="accent" data-pl="i wykończenia wnętrz" data-ua="та оздоблення інтер'єрів">i wykończenia wnętrz</span></h1>
-    <p class="service-area"><svg class="ico" aria-hidden="true"><use href="#area-pin"/></svg><span data-pl="Warszawa i okolice (do ok. 30 km)" data-ua="Варшава та околиці (до 30 км) ">Warszawa i okolice (do ok. 30 km)</span></p>
+    
     <ul class="hero-services" aria-label="Zakres usług / Напрямки послуг"><li><a href="#kalkulator" data-calc-target="cat-bath"><svg class="ico" aria-hidden="true"><use href="#bath"/></svg><span data-pl="Łazienki" data-ua="Ванні кімнати">Łazienki</span></a></li><li><a href="#kalkulator" data-calc-target="cat-floor" data-calc-cover="tiles"><svg class="ico" aria-hidden="true"><use href="#grid"/></svg><span data-pl="Układanie płytek" data-ua="Укладання плитки">Układanie płytek</span></a></li><li><a href="#kalkulator" data-calc-target="cat-floor"><svg class="ico" aria-hidden="true"><use href="#floor"/></svg><span data-pl="Podłogi" data-ua="Підлоги">Podłogi</span></a></li><li><a href="#kalkulator" data-calc-target="cat-walls"><svg class="ico" aria-hidden="true"><use href="#paint"/></svg><span data-pl="Ściany i sufity" data-ua="Стіни та стелі">Ściany i sufity</span></a></li><li><a href="#kalkulator" data-calc-target="cat-mount"><svg class="ico" aria-hidden="true"><use href="#mount-drill"/></svg><span data-pl="Montaż" data-ua="Монтаж">Montaż</span></a></li></ul>
     <div class="cta">
       <a class="btn primary" href="#kalkulator"><svg class="ico"><use href="#calc"/></svg><span data-pl="Oblicz koszt remontu" data-ua="Розрахувати вартість">Oblicz koszt remontu</span></a>
