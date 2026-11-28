@@ -1197,6 +1197,11 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
 
 @media(max-width:350px){#locationDialog{width:calc(100vw - 38px)}}
 
+
+/* Gallery gestures must not select captions, counters or controls. */
+#photoDialog,#photoDialog *{-webkit-user-select:none;user-select:none}
+#photoDialog #photoLarge{-webkit-user-drag:none}
+
 </style>
 </head>
 <body>
