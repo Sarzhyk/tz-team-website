@@ -1612,6 +1612,9 @@ restoreCalc();saveCalc();
  // Actual Lead / generate_lead / Google Ads conversion require confirmed receipt and real conversion label.
  setupPrivacy();
 
- setLang('pl');
+ // Polish on first visit; preserve the visitor's explicit language choice.
+ let initialLanguage='pl';
+ try{if(localStorage.getItem('tz-lang')==='ua')initialLanguage='ua';}catch(e){}
+ setLang(initialLanguage);
 </script>
 </body></html>
