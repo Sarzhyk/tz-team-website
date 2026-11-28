@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.23">
+<meta name="tzteam-version" content="13.24">
 <title>TZ TEAM — Remonty i wykończenia</title>
 
 <style>
@@ -569,6 +569,14 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 .topbar .service-area .ico{width:16px;height:16px;flex:none;color:var(--accent)}
 @media(max-width:760px){.topbar{column-gap:8px;row-gap:4px}.topbar .service-area{font-size:11px;padding:4px 7px;margin-bottom:0;gap:5px}.topbar .service-area .ico{width:15px;height:15px}}
 @media(max-width:350px){.topbar{column-gap:6px}.topbar .service-area{font-size:10px;padding:4px 5px;gap:4px}}
+
+
+/* v13.24 — smaller, more opaque location label and tighter hero spacing */
+.hero{gap:12px}
+.topbar .service-area{gap:4px;padding:3px 7px;margin:0;transform:translateY(3px);font-size:11px;line-height:1.25;font-weight:550;background:rgba(23,22,21,.72);border-color:rgba(233,163,101,.28);color:var(--ink)}
+.topbar .service-area .ico{width:13px;height:13px}
+@media(max-width:760px){.hero{gap:7px}.topbar .service-area{font-size:10px;padding:3px 6px;gap:4px}.topbar .service-area .ico{width:12px;height:12px}}
+@media(max-width:350px){.topbar .service-area{font-size:10px;padding:3px 5px}}
 
 </style>
 </head>
