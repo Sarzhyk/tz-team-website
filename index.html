@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.39">
+<meta name="tzteam-version" content="13.40">
 <title>TZ TEAM — Remonty i wykończenia</title>
 <meta name="description" content="TZ TEAM — remonty i wykończenia wnętrz w Warszawie i okolicach. Zobacz realizacje i oblicz orientacyjny koszt robocizny.">
 <meta property="og:type" content="website">
@@ -683,6 +683,12 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 
 /* v13.38 — central area shortcut and plain-language field explanations */
 #kalkulator .v12-form>.area-open{margin:0 0 8px}
+
+
+/* v13.40 — reduce logo footprint by 15%, preserving aspect ratio */
+.topbar .brand{width:110.5px}
+@media(max-width:760px){.topbar .brand{width:101.15px}}
+@media(max-width:350px){.topbar .brand{width:89.25px}}
 
 </style>
 </head>
