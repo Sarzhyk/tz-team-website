@@ -701,10 +701,10 @@ html[data-theme=dark] .hero{padding-bottom:15px}
   background-repeat:no-repeat;
  }
  .hero{
-  background-image:linear-gradient(to bottom,transparent calc(100% - var(--hero-mobile-lift) - 38px),var(--bg) calc(100% - var(--hero-mobile-lift))),linear-gradient(180deg,rgba(248,245,241,.14) 0%,rgba(248,245,241,.78) 50%,rgba(248,245,241,.98) 78%),linear-gradient(0deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),url('./assets/hero.webp');
+  background-image:linear-gradient(to bottom,transparent calc(100% - var(--hero-mobile-lift) - 108px),color-mix(in srgb,var(--bg) 38%,transparent) calc(100% - var(--hero-mobile-lift) - 68px),color-mix(in srgb,var(--bg) 82%,transparent) calc(100% - var(--hero-mobile-lift) - 24px),var(--bg) calc(100% - var(--hero-mobile-lift) - 2px),var(--bg) 100%),linear-gradient(180deg,rgba(248,245,241,.14) 0%,rgba(248,245,241,.78) 50%,rgba(248,245,241,.98) 78%),linear-gradient(0deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),url('./assets/hero.webp');
  }
  html[data-theme=dark] .hero{
-  background-image:linear-gradient(to bottom,transparent calc(100% - var(--hero-mobile-lift) - 38px),var(--bg) calc(100% - var(--hero-mobile-lift))),linear-gradient(180deg,rgba(13,12,11,.44) 0%,rgba(13,12,11,.56) 42%,rgba(23,22,21,.84) 75%,var(--bg) 100%),linear-gradient(0deg,rgba(23,22,21,.30),rgba(23,22,21,.30)),url('./assets/hero.webp');
+  background-image:linear-gradient(to bottom,transparent calc(100% - var(--hero-mobile-lift) - 108px),color-mix(in srgb,var(--bg) 38%,transparent) calc(100% - var(--hero-mobile-lift) - 68px),color-mix(in srgb,var(--bg) 82%,transparent) calc(100% - var(--hero-mobile-lift) - 24px),var(--bg) calc(100% - var(--hero-mobile-lift) - 2px),var(--bg) 100%),linear-gradient(180deg,rgba(13,12,11,.44) 0%,rgba(13,12,11,.56) 42%,rgba(23,22,21,.84) 75%,var(--bg) 100%),linear-gradient(0deg,rgba(23,22,21,.30),rgba(23,22,21,.30)),url('./assets/hero.webp');
  }
 }
 
@@ -798,10 +798,10 @@ html[data-theme=dark] .hero{padding-bottom:15px}
   background-repeat:no-repeat;
  }
  .hero{
-  background-image:linear-gradient(to bottom,transparent calc(var(--winter-image-height) - 44px),var(--bg) var(--winter-image-height)),linear-gradient(180deg,rgba(248,245,241,.14) 0%,rgba(248,245,241,.78) 50%,rgba(248,245,241,.98) 78%),linear-gradient(0deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),url('./assets/hero.webp');
+  background-image:linear-gradient(to bottom,transparent calc(var(--winter-image-height) - 105px),color-mix(in srgb,var(--bg) 38%,transparent) calc(var(--winter-image-height) - 65px),color-mix(in srgb,var(--bg) 82%,transparent) calc(var(--winter-image-height) - 23px),var(--bg) calc(var(--winter-image-height) - 2px),var(--bg) 100%),linear-gradient(180deg,rgba(248,245,241,.14) 0%,rgba(248,245,241,.78) 50%,rgba(248,245,241,.98) 78%),linear-gradient(0deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),url('./assets/hero.webp');
  }
  html[data-theme=dark] .hero{
-  background-image:linear-gradient(to bottom,transparent calc(var(--winter-image-height) - 44px),var(--bg) var(--winter-image-height)),linear-gradient(180deg,rgba(13,12,11,.44) 0%,rgba(13,12,11,.56) 42%,rgba(23,22,21,.84) 75%,var(--bg) 100%),linear-gradient(0deg,rgba(23,22,21,.30),rgba(23,22,21,.30)),url('./assets/hero.webp');
+  background-image:linear-gradient(to bottom,transparent calc(var(--winter-image-height) - 105px),color-mix(in srgb,var(--bg) 38%,transparent) calc(var(--winter-image-height) - 65px),color-mix(in srgb,var(--bg) 82%,transparent) calc(var(--winter-image-height) - 23px),var(--bg) calc(var(--winter-image-height) - 2px),var(--bg) 100%),linear-gradient(180deg,rgba(13,12,11,.44) 0%,rgba(13,12,11,.56) 42%,rgba(23,22,21,.84) 75%,var(--bg) 100%),linear-gradient(0deg,rgba(23,22,21,.30),rgba(23,22,21,.30)),url('./assets/hero.webp');
  }
 }
 @media(max-width:760px){
@@ -810,6 +810,21 @@ html[data-theme=dark] .hero{padding-bottom:15px}
   background-position:center,center,center,right top;
   background-size:auto,auto,auto,auto calc(100% - var(--hero-mobile-lift));
  }
+}
+
+
+/* v13.49 — softer seasonal background transition and centered calculator note */
+.hero .hero-bottom{width:100%;align-items:center;justify-content:center;text-align:center}
+.hero .hero-note{width:100%;font-size:11px;line-height:1.4;font-weight:400;color:var(--muted);opacity:.85}
+.hero .hero-note strong{color:inherit;font-weight:500}
+@media(min-width:761px){
+ .hero,html[data-theme=dark] .hero{padding-bottom:10px}
+ .hero+#realizacje{margin-top:-15px}
+}
+@media(max-width:760px){
+ .hero,html[data-theme=dark] .hero{padding-bottom:7px}
+ .hero .hero-bottom{margin-top:-2px}
+ .hero+#realizacje{margin-top:-15px}
 }
 
 </style>
