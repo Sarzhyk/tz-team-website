@@ -871,15 +871,15 @@ dialog[id] button.dialog-close:focus-visible,#photoDialog #photoClose.dialog-clo
 
 /* Two-language segmented liquid glass control */
 .hero .topbar{z-index:5}
-.hero .topbar .controls{align-self:flex-start;margin-top:4px;flex:0 0 auto}
+.hero .topbar .controls{align-self:flex-start;margin-top:0;flex:0 0 auto}
 .hero .lang-switch,.hero .lang-switch *{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.hero .lang-switch{position:relative;box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:98px;height:38px;flex:0 0 98px;align-items:center;padding:3px;gap:0;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025) 48%,rgba(255,255,255,.065));-webkit-backdrop-filter:blur(9px) saturate(145%);backdrop-filter:blur(9px) saturate(145%);box-shadow:inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 1px rgba(255,255,255,.08),0 3px 12px rgba(0,0,0,.10)}
+.hero .lang-switch{position:relative;box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:93px;height:36px;flex:0 0 93px;align-items:center;padding:3px;gap:0;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025) 48%,rgba(255,255,255,.065));-webkit-backdrop-filter:blur(9px) saturate(145%);backdrop-filter:blur(9px) saturate(145%);box-shadow:inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 1px rgba(255,255,255,.08),0 3px 12px rgba(0,0,0,.10)}
 .hero .lang-switch::before{content:"";position:absolute;z-index:0;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/2);box-sizing:border-box;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 58%,rgba(255,255,255,.08));-webkit-backdrop-filter:blur(20px) saturate(145%);backdrop-filter:blur(20px) saturate(145%);box-shadow:inset 0 1px 1px rgba(255,255,255,.20),0 2px 5px rgba(0,0,0,.07);pointer-events:none;transition:transform .24s cubic-bezier(.2,.7,.2,1)}
 .hero .lang-switch[data-active=ua]::before{transform:translateX(100%)}
-.hero .lang-switch button{position:relative;z-index:1;display:grid;place-items:center;box-sizing:border-box;width:100%;height:30px;min-width:0;min-height:0;padding:0;margin:0;border:0;border-radius:999px;background:transparent;-webkit-appearance:none;appearance:none;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;letter-spacing:normal;white-space:nowrap;color:var(--ink);text-shadow:0 1px 3px rgba(0,0,0,.25);transition:color .2s ease}
+.hero .lang-switch button{position:relative;z-index:1;display:grid;place-items:center;box-sizing:border-box;width:100%;height:28px;min-width:0;min-height:0;padding:0;margin:0;border:0;border-radius:999px;background:transparent;-webkit-appearance:none;appearance:none;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;letter-spacing:normal;white-space:nowrap;color:var(--ink);text-shadow:0 1px 3px rgba(0,0,0,.25);transition:color .2s ease}
 .hero .lang-switch button[aria-pressed=true]{color:var(--accent)}
 .hero .lang-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-@media(max-width:760px){.hero .topbar .controls{margin-top:4px}}
+@media(max-width:760px){.hero .topbar .controls{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.hero .lang-switch::before,.hero .lang-switch button{transition:none}}
 </style>
 </head>
