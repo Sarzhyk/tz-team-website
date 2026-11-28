@@ -691,9 +691,21 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 @media(max-width:350px){.topbar .brand{width:89.25px}}
 
 
-/* v13.41 — mobile hero: keep the eucalyptus at the right edge */
+/* v13.42 — mobile hero: raise the eucalyptus into the upper-right area */
 @media(max-width:760px){
- .hero,html[data-theme=dark] .hero{background-position:center,center,right bottom}
+ .hero,html[data-theme=dark] .hero{
+  --hero-mobile-lift:clamp(80px,27vw,115px);
+  background-color:var(--bg);
+  background-position:center,center,center,right 0 bottom var(--hero-mobile-lift);
+  background-size:auto,auto,auto,cover;
+  background-repeat:no-repeat;
+ }
+ .hero{
+  background-image:linear-gradient(to bottom,transparent calc(100% - var(--hero-mobile-lift) - 38px),var(--bg) calc(100% - var(--hero-mobile-lift))),linear-gradient(180deg,rgba(248,245,241,.14) 0%,rgba(248,245,241,.78) 50%,rgba(248,245,241,.98) 78%),linear-gradient(0deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),url('./assets/hero.webp');
+ }
+ html[data-theme=dark] .hero{
+  background-image:linear-gradient(to bottom,transparent calc(100% - var(--hero-mobile-lift) - 38px),var(--bg) calc(100% - var(--hero-mobile-lift))),linear-gradient(180deg,rgba(13,12,11,.44) 0%,rgba(13,12,11,.56) 42%,rgba(23,22,21,.84) 75%,var(--bg) 100%),linear-gradient(0deg,rgba(23,22,21,.30),rgba(23,22,21,.30)),url('./assets/hero.webp');
+ }
 }
 
 </style>
