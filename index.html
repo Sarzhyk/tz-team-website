@@ -1171,6 +1171,32 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
 #kalkulator .calc-save-note[hidden]{display:none}
 @media(max-width:760px){#zalety{margin-top:-18px;margin-bottom:-12px;padding:10px 0 12px}#zalety ul{gap:5px}#zalety li{flex-direction:column;align-items:center;text-align:center;gap:5px}#zalety li+li{padding-left:5px}#zalety .ico{width:21px;height:21px}#zalety strong{font-size:11px;line-height:1.3}#zalety small{display:none}}
 
+
+/* Make the benefits visibly separate; compact the service-area dialog. */
+#zalety.benefit-strip{display:block;visibility:visible;opacity:1;position:relative;margin-top:-14px;margin-bottom:-12px;padding:13px 0;border-block:1px solid rgba(233,163,101,.19)}
+#zalety.benefit-strip strong{color:var(--ink);font-size:14px}
+#zalety.benefit-strip .ico{width:26px;height:26px}
+#locationDialog{width:min(328px,calc(80vw - 19.2px));border-radius:15px}
+#locationDialog .location-card{padding:12px;gap:10px}
+#locationDialog .location-head{gap:8px}
+#locationDialog .location-icon{width:32px;height:32px;flex-basis:32px;border-radius:8px}
+#locationDialog .location-icon .ico{width:19px;height:19px}
+#locationDialog .location-heading h3{font-size:16px;line-height:1.25}
+#locationDialog .location-heading p{font-size:11px;margin-top:2px}
+#locationDialog .location-card>p{font-size:12px;line-height:1.4}
+#locationDialog .location-region{gap:5px}
+#locationDialog .location-main{font-size:14px;gap:5px}
+#locationDialog .location-caption{font-size:10px}
+#locationDialog .location-cities{gap:4px}
+#locationDialog .location-cities li{font-size:11px;padding:3px 7px;line-height:1.4}
+#locationDialog .location-bottom{padding-top:8px;gap:7px}
+#locationDialog .location-bottom p{font-size:11px;line-height:1.4}
+#locationDialog .location-actions .btn{min-height:44px;font-size:12px;padding:7px 9px;gap:6px}
+#locationDialog .location-actions .btn .ico{width:17px;height:17px}
+#locationDialog .location-calc-link{min-height:40px;font-size:11px}
+@media(max-width:760px){#zalety.benefit-strip{margin-top:-9px;margin-bottom:-8px;padding:11px 0}#zalety.benefit-strip strong{font-size:12px}#zalety.benefit-strip .ico{width:23px;height:23px}}
+@media(max-width:350px){#locationDialog{width:calc(100vw - 38px)}#zalety.benefit-strip strong{font-size:11px}}
+
 </style>
 </head>
 <body>
