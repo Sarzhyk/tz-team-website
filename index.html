@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.6">
+<meta name="tzteam-version" content="13.7">
 <title>TZ TEAM — Remonty i wykończenia</title>
 
 <style>
@@ -283,6 +283,17 @@ html{color-scheme:dark}
 @media(max-width:760px){.hero .lead{margin-bottom:10px;line-height:1.5}.hero-services{gap:6px;margin-bottom:1px}.hero-services li{padding:5px 8px;font-size:11px;gap:5px}.hero-services .ico{width:14px;height:14px}.hero .cta{margin-top:12px}}
 @media(max-width:350px){.hero-services li{padding:5px 7px;font-size:10.5px;gap:4px}}
 
+
+/* v13.7 — service links open the corresponding calculator sections */
+.hero-services li{padding:0;border:0;border-radius:999px;background:none}
+.hero-services a{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;min-height:34px;border:1px solid rgba(233,163,101,.27);border-radius:999px;background:rgba(23,22,21,.25);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.hero-services a:active{background:rgba(233,163,101,.13);border-color:var(--accent)}
+.hero-services a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(hover:hover){.hero-services a:hover{border-color:var(--accent);background:rgba(233,163,101,.1)}}
+@media(max-width:760px){.hero-services a{min-height:32px;padding:5px 8px;gap:5px}}
+@media(max-width:350px){.hero-services a{padding:5px 7px;gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-services a{transition:none}}
+
 </style>
 </head>
 <body>
@@ -330,7 +341,7 @@ html{color-scheme:dark}
     <div class="eyebrow" data-pl="Remonty · wykończenia wnętrz" data-ua="Ремонти · оздоблення інтер'єрів">Remonty · wykończenia wnętrz</div>
     <h1><span data-pl="Remont od A do Z." data-ua="Ремонт від А до Я.">Remont od A do Z.</span><br><span class="accent" data-pl="Z uwagą do detali." data-ua="З увагою до деталей.">Z uwagą do detali.</span></h1>
     <p class="lead" data-pl="Kompleksowe remonty mieszkań i wykończenia wnętrz — od przygotowania po montaż." data-ua="Комплексний ремонт квартир та оздоблення інтер'єрів — від підготовки до монтажу.">Kompleksowe remonty mieszkań i wykończenia wnętrz — od przygotowania po montaż.</p>
-    <ul class="hero-services" aria-label="Zakres usług / Напрямки послуг"><li><svg class="ico" aria-hidden="true"><use href="#bath"/></svg><span data-pl="Łazienki" data-ua="Ванні кімнати">Łazienki</span></li><li><svg class="ico" aria-hidden="true"><use href="#floor"/></svg><span data-pl="Podłogi" data-ua="Підлоги">Podłogi</span></li><li><svg class="ico" aria-hidden="true"><use href="#paint"/></svg><span data-pl="Ściany i sufity" data-ua="Стіни та стелі">Ściany i sufity</span></li><li><svg class="ico" aria-hidden="true"><use href="#furniture"/></svg><span data-pl="Meble i oświetlenie" data-ua="Меблі та освітлення">Meble i oświetlenie</span></li></ul>
+    <ul class="hero-services" aria-label="Zakres usług / Напрямки послуг"><li><a href="#kalkulator" data-calc-target="cat-bath"><svg class="ico" aria-hidden="true"><use href="#bath"/></svg><span data-pl="Łazienki" data-ua="Ванні кімнати">Łazienki</span></a></li><li><a href="#kalkulator" data-calc-target="cat-floor"><svg class="ico" aria-hidden="true"><use href="#floor"/></svg><span data-pl="Podłogi" data-ua="Підлоги">Podłogi</span></a></li><li><a href="#kalkulator" data-calc-target="cat-walls"><svg class="ico" aria-hidden="true"><use href="#paint"/></svg><span data-pl="Ściany i sufity" data-ua="Стіни та стелі">Ściany i sufity</span></a></li><li><a href="#kalkulator" data-calc-target="cat-lights cat-furniture"><svg class="ico" aria-hidden="true"><use href="#hammer"/></svg><span data-pl="Prace montażowe" data-ua="Монтажні роботи">Prace montażowe</span></a></li></ul>
     <div class="cta">
       <a class="btn primary" href="#kalkulator"><svg class="ico"><use href="#calc"/></svg><span data-pl="Oblicz koszt remontu" data-ua="Розрахувати вартість">Oblicz koszt remontu</span></a>
       <a class="btn secondary" href="#kontakt"><svg class="ico"><use href="#phone"/></svg><span data-pl="Skontaktuj się z nami" data-ua="Зв'язатися з нами">Skontaktuj się z nami</span></a>
@@ -431,6 +442,17 @@ photoItems.forEach((item,i)=>item.addEventListener('click',()=>{renderPhoto(i);$
 $('photoClose').onclick=()=>$('photoDialog').close();$('photoPrev').onclick=()=>renderPhoto(photoCurrent-1);$('photoNext').onclick=()=>renderPhoto(photoCurrent+1);
 $('photoDialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();renderPhoto(photoCurrent+(e.key==='ArrowRight'?1:-1))}});
 $('photoDialog').addEventListener('click',e=>{if(e.target===$('photoDialog'))$('photoDialog').close()});
+
+
+// Service shortcuts only reveal fields; no prices or selected values are changed.
+document.querySelectorAll('.hero-services [data-calc-target]').forEach(link=>{
+ link.addEventListener('click',()=>{
+  for(const id of link.dataset.calcTarget.split(' ')){
+   const category=document.getElementById(id);
+   if(category)category.open=true;
+  }
+ });
+});
 
 try{setLang(localStorage.getItem('tz-lang')==='ua'?'ua':'pl')}catch(e){setLang('pl')}
 </script>
