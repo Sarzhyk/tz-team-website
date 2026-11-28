@@ -1205,6 +1205,9 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
 
 /* Prevent accidental selection of the main headline. */
 .hero .hero-title,.hero .hero-title *{-webkit-user-select:none;user-select:none}
+
+/* Keep the logo clickable without accidental selection or image dragging. */
+.hero .brand,.hero .brand img{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -1241,7 +1244,7 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
 <div class="wrap"><div class="page">
 <section class="hero" id="top">
   <div class="topbar">
-    <a class="brand" href="#top" aria-label="TZ TEAM"><img src="./assets/logo-refined.svg" width="512" height="375" fetchpriority="high" decoding="async" alt="TZ TEAM"></a>
+    <a class="brand" href="#top" aria-label="TZ TEAM"><img draggable="false" src="./assets/logo-refined.svg" width="512" height="375" fetchpriority="high" decoding="async" alt="TZ TEAM"></a>
     <div class="controls">
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Wybierz język">
         <button class="lang-trigger" id="langTrigger" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="Wybierz język"><span id="langCurrent">PL</span></button>
