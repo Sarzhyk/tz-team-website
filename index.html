@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.27">
+<meta name="tzteam-version" content="13.28">
 <title>TZ TEAM — Remonty i wykończenia</title>
 
 <style>
@@ -617,6 +617,13 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 .location-actions .btn{width:100%;min-height:44px;font-size:13px;white-space:normal;text-align:center;box-shadow:none}
 @media(max-width:760px){.hero-services .location-tag{min-height:28px;padding:4px 7px}.location-card{padding:15px}.location-card h3{font-size:20px}}
 @media(max-width:350px){.hero-services .location-tag{padding:4px 6px}}
+
+
+/* v13.28 — understated accent for the service-area shortcut only */
+.hero-services .location-tag{background:rgba(233,163,101,.13);border-color:rgba(233,163,101,.58);color:var(--accent);font-weight:600}
+.hero-services .location-tag .ico{color:var(--accent)}
+.hero-services .location-tag:active{background:rgba(233,163,101,.22);border-color:var(--accent)}
+@media(hover:hover){.hero-services .location-tag:hover{background:rgba(233,163,101,.20);border-color:var(--accent)}}
 
 </style>
 </head>
