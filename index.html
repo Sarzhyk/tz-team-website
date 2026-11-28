@@ -886,6 +886,16 @@ dialog[id] button.dialog-close:focus-visible,#photoDialog #photoClose.dialog-clo
 @keyframes lang-open{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.lang-menu{animation:none}.lang-trigger .ico{transition:none}}
 
+
+/* Align language switch near the top-right and normalize Safari sizing. */
+.hero .topbar .controls{align-self:flex-start;margin-top:4px;flex:0 0 auto}
+.hero .lang-switch,.hero .lang-switch *{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hero .lang-switch{box-sizing:border-box;width:76px;height:46px;flex:0 0 76px;align-items:center;justify-content:center}
+.hero .lang-switch button{-webkit-appearance:none;appearance:none;margin:0;box-sizing:border-box;font-family:inherit;line-height:1.2;letter-spacing:normal;white-space:nowrap}
+.hero .lang-trigger{width:66px;min-width:66px;max-width:66px;height:36px;min-height:36px;max-height:36px;flex:0 0 66px;padding:0 10px;font-size:14px}
+.hero .lang-trigger .ico{flex:0 0 14px}
+.hero .lang-menu button{width:100%;font-size:12px}
+@media(max-width:760px){.hero .topbar .controls{margin-top:4px}}
 </style>
 </head>
 <body>
