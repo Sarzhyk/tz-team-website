@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.25">
+<meta name="tzteam-version" content="13.26">
 <title>TZ TEAM — Remonty i wykończenia</title>
 
 <style>
@@ -590,6 +590,12 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 #opinie .review-card{border-radius:13px}
 #opinie .review-link{border-radius:11px}
 @media(max-width:760px){#opinie{border-radius:20px;padding:11px;gap:9px}#opinie .review-head{padding:0 1px}#opinie .review-head h2{font-size:21px}#opinie .review-track{gap:8px;padding-bottom:0}#opinie .review-card{border-radius:11px}#opinie .review-fb{width:32px;height:32px}}
+
+
+/* v13.26 — quiet service-area label without badge decoration */
+.topbar .service-area{background:none;border:0;border-radius:0;padding:2px 3px;margin:0;gap:5px;transform:translateY(3px);font-size:11px;font-weight:400;color:var(--muted);opacity:1}
+.topbar .service-area .ico{width:13px;height:13px;color:var(--muted);stroke-width:1.6}
+@media(max-width:760px){.topbar .service-area{font-size:10px;padding:2px;gap:4px}.topbar .service-area .ico{width:12px;height:12px}}
 
 </style>
 </head>
