@@ -938,9 +938,13 @@ function renderPhoto(index){
   if(i===photoCurrent)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
  });
  const fb=$('photoFacebook');fb.hidden=true;fb.removeAttribute('href');
- if(p.facebookUrl){
-  try{const link=new URL(p.facebookUrl);if(link.protocol==='https:'&&['facebook.com','www.facebook.com','m.facebook.com','fb.watch'].includes(link.hostname)){fb.href=link.href;fb.hidden=false}}catch(e){}
- }
+ // Use the company Facebook page until individual project posts are available.
+ const projectFacebookUrl=p.facebookUrl||"https://www.facebook.com/share/1Gb2gmWPMG/?mibextid=wwXIfr";
+ const fbLabel=fb.querySelector('span');
+ fbLabel.dataset.pl=p.facebookUrl?'Zobacz realizację na Facebooku':'Odwiedź nas na Facebooku';
+ fbLabel.dataset.ua=p.facebookUrl?'Переглянути роботу у Facebook':'Відвідати нашу сторінку у Facebook';
+ fbLabel.textContent=fbLabel.dataset[lang]||fbLabel.dataset.pl;
+ try{const link=new URL(projectFacebookUrl);if(link.protocol==='https:'&&['facebook.com','www.facebook.com','m.facebook.com','fb.watch'].includes(link.hostname)){fb.href=link.href;fb.hidden=false}}catch(e){}
 }
 document.querySelectorAll('#realizacje [data-project]').forEach(btn=>btn.addEventListener('click',()=>{photoProject=Number(btn.dataset.project);renderPhoto(0);$('photoDialog').showModal()}));
 $('photoClose').onclick=()=>$('photoDialog').close();$('photoPrev').onclick=()=>renderPhoto(photoCurrent-1);$('photoNext').onclick=()=>renderPhoto(photoCurrent+1);
