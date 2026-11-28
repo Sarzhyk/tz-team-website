@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.11">
+<meta name="tzteam-version" content="13.12">
 <title>TZ TEAM — Remonty i wykończenia</title>
 
 <style>
@@ -383,6 +383,21 @@ html{color-scheme:dark}
  #kalkulator .result .btn{font-size:14px}
 }
 @media(max-width:350px){#kalkulator .calc-heading h2{font-size:18px}#kalkulator .calc-wrap{padding:9px}#kalkulator .result .amount{font-size:24px}}
+
+
+/* v13.12 — restore a little vertical breathing room */
+#kalkulator .calc-heading{padding-block:15px}
+#kalkulator .calc-wrap{padding-block:15px;row-gap:14px}
+#kalkulator .v12-category>summary,#kalkulator .v12-category[open]>summary,#kalkulator .v12-category>summary:active,#kalkulator .v12-category>summary:hover,#kalkulator .v12-category>summary:focus{min-height:48px;padding-block:8px}
+#kalkulator .result{gap:8px}
+#kalkulator .result .price{padding-block:12px}
+#kalkulator .result .price:disabled{min-height:53px}
+#kalkulator .result .btn{min-height:48px}
+@media(max-width:760px){
+ #kalkulator .calc-heading{padding-block:12px}
+ #kalkulator .calc-wrap{padding-block:12px 14px;row-gap:11px}
+ #kalkulator .result .price{padding-block:11px}
+}
 
 </style>
 </head>
