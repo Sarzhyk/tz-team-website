@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.16">
+<meta name="tzteam-version" content="13.17">
 <title>TZ TEAM — Remonty i wykończenia</title>
 
 <style>
@@ -437,6 +437,29 @@ footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
  dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
  #leadDialog{max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
  #photoDialog{max-height:calc(100dvh - 22px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+
+
+/* v13.17 — seamless hero-to-portfolio transition */
+html[data-theme=dark] .hero{
+ background:
+ linear-gradient(180deg,rgba(13,12,11,.44) 0%,rgba(13,12,11,.56) 42%,rgba(23,22,21,.84) 75%,var(--bg) 100%),
+ linear-gradient(0deg,rgba(23,22,21,.30),rgba(23,22,21,.30)),
+ url('./assets/hero.webp') center/cover no-repeat;
+ box-shadow:none;
+}
+html[data-theme=dark] .hero::before{
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 62%,transparent 100%);
+ mask-image:linear-gradient(to bottom,#000 0%,#000 62%,transparent 100%);
+}
+html[data-theme=dark] .hero::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:64px;
+ background:linear-gradient(to bottom,transparent 0%,rgba(23,22,21,.45) 48%,var(--bg) 100%);
+ pointer-events:none;z-index:0;
+}
+@media(max-width:760px){
+ html[data-theme=dark] .hero{padding-bottom:24px}
+ html[data-theme=dark] .hero::after{height:52px}
 }
 
 </style>
