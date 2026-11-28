@@ -7,8 +7,18 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.28">
+<meta name="tzteam-version" content="13.29">
 <title>TZ TEAM — Remonty i wykończenia</title>
+<meta name="description" content="TZ TEAM — remonty i wykończenia wnętrz w Warszawie i okolicach. Zobacz realizacje i oblicz orientacyjny koszt robocizny.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="TZ TEAM — Remonty i wykończenia wnętrz">
+<meta property="og:description" content="Warszawa i okolice. Zobacz nasze realizacje i oblicz orientacyjny koszt remontu.">
+<meta property="og:url" content="https://tz-team-website.andrijsarzovskij.workers.dev/">
+<meta property="og:image" content="https://tz-team-website.andrijsarzovskij.workers.dev/assets/hero.webp">
+<meta property="og:image:alt" content="TZ TEAM — remonty i wykończenia wnętrz">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="tz-meta-pixel" content="">
 
 <style>
 :root{--bg:#f4f0ea;--card:#ffffff;--ink:#22201d;--muted:#6d675f;--line:#e5ded6;--accent:#d6803d;--accent-2:#bf5d20;--shadow:0 10px 28px rgba(68,43,20,.08);--radius:24px;--max:1080px;color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
@@ -625,6 +635,23 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 .hero-services .location-tag:active{background:rgba(233,163,101,.22);border-color:var(--accent)}
 @media(hover:hover){.hero-services .location-tag:hover{background:rgba(233,163,101,.20);border-color:var(--accent)}}
 
+
+/* v13.29 — optional marketing consent and privacy controls */
+.cookie-banner[hidden]{display:none!important}
+.cookie-banner{position:fixed;z-index:30;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:15px;background:#211f1d;border:1px solid var(--line);border-radius:17px;color:var(--ink);box-shadow:0 12px 40px #0008;display:grid;gap:10px}
+.cookie-heading{display:flex;align-items:center;gap:8px}.cookie-heading .ico{width:20px;height:20px;color:var(--accent)}
+.cookie-heading h2{margin:0;font-size:16px;line-height:1.25}
+.cookie-banner p,.privacy-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cookie-actions button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:44px;padding:7px;border-radius:9px;font:inherit;font-size:12px;font-weight:600;white-space:normal;cursor:pointer}
+.cookie-actions button:hover,.cookie-actions button:focus-visible{border-color:var(--accent)}
+.cookie-text{font:inherit;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:4px;cursor:pointer}
+#privacyDialog{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 28px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px}
+.privacy-card{padding:16px;display:grid;gap:12px}
+.privacy-card .modal-head{align-items:center;margin:0}.privacy-card h3{font-size:19px;margin:0}
+.privacy-card a{color:var(--accent);text-decoration:underline}
+.privacy-card .privacy-draft{color:var(--accent);font-size:11px}
+
 </style>
 </head>
 <body>
@@ -645,7 +672,7 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 <symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3c0 .28-.01.55-.01.83A7.5 7.5 0 0 0 20.17 12c.28 0 .55-.01.83-.01Z"/></symbol>
 <symbol id="fb" viewBox="0 0 24 24"><path d="M15 21v-8h3l.5-4H15V7c0-1 .5-2 2-2h2V2h-3c-3 0-5 2-5 5v2H8v4h3v8"/></symbol>
 <symbol id="tt" viewBox="0 0 24 24"><path d="M14 3v12a5 5 0 1 1-5-5m5-7c1 3 3 4 6 4v3c-2 0-4-.5-6-2"/></symbol>
-<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="reset-category" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/></symbol><symbol id="area-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="area-ruler" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21Z M8 11l3 3m1-7 3 3m-11 5 3 3"/></symbol><symbol id="project-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m2 0h3"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="reset-category" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/></symbol><symbol id="area-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="privacy-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="area-ruler" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21Z M8 11l3 3m1-7 3 3m-11 5 3 3"/></symbol><symbol id="project-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m2 0h3"/></symbol>
 <symbol id="wc" viewBox="0 0 24 24"><rect x="5" y="3" width="6" height="9" rx="1.5"/><path d="M11 10h8a1 1 0 0 1 1 1v1a7 7 0 0 1-5 6l1 3H7l2-4a6 6 0 0 1-4-5M8 6h.01"/></symbol>
 <symbol id="sink" viewBox="0 0 24 24"><path d="M3 12h18a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7Zm9 7v3M12 12V6a3 3 0 0 1 6 0v1"/></symbol>
 <symbol id="shower" viewBox="0 0 24 24"><path d="M5 21V7a4 4 0 0 1 8 0v2M10 12a3 3 0 0 1 6 0v1h-6zM10 16v1m3-1v2m3-2v1M3 21h18"/></symbol>
@@ -689,10 +716,12 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 <section class="section" id="opinie" aria-labelledby="reviewTitle"><div class="review-head"><div><h2 id="reviewTitle"><span data-pl="Opinie klientów" data-ua="Відгуки клієнтів">Opinie klientów</span></h2><p class="section-sub"><span data-pl="Podgląd sekcji — opinie nie zostały jeszcze opublikowane." data-ua="Попередній вигляд блоку — відгуки ще не опубліковані.">Podgląd sekcji — opinie nie zostały jeszcze opublikowane.</span></p></div><span class="review-fb"><svg class="ico" aria-hidden="true"><use href="#fb"/></svg></span></div><div class="review-track" tabindex="0" role="region" aria-label="Opinie — podgląd / Відгуки — перегляд"><article class="review-card"><div class="review-photo"><img src="./assets/work-1.webp" loading="lazy" decoding="async" alt="TZ TEAM — realizacja 1"><span class="review-tag"><span data-pl="Podgląd" data-ua="Демо">Podgląd</span></span></div><div class="review-content"><h3><span data-pl="Płytki drewnopodobne" data-ua="Плитка під дерево">Płytki drewnopodobne</span></h3><p><span data-pl="Tutaj pojawi się opinia klienta o jakości wykonania, kontakcie z ekipą i przebiegu remontu." data-ua="Тут буде відгук клієнта про якість робіт, спілкування з майстрами та перебіг ремонту.">Tutaj pojawi się opinia klienta o jakości wykonania, kontakcie z ekipą i przebiegu remontu.</span></p><div class="review-author"><span class="review-avatar"><svg class="ico" aria-hidden="true"><use href="#review-user"/></svg></span><span><strong><span data-pl="Miejsce na opinię" data-ua="Місце для відгуку">Miejsce na opinię</span></strong><small><span data-pl="Dane autora po uzyskaniu zgody" data-ua="Дані автора після отримання згоди">Dane autora po uzyskaniu zgody</span></small></span></div></div></article><article class="review-card"><div class="review-photo"><img src="./assets/work-2.webp" loading="lazy" decoding="async" alt="TZ TEAM — realizacja 2"><span class="review-tag"><span data-pl="Podgląd" data-ua="Демо">Podgląd</span></span></div><div class="review-content"><h3><span data-pl="Czarne detale i drewno" data-ua="Чорні акценти й текстура дерева">Czarne detale i drewno</span></h3><p><span data-pl="Tutaj pojawi się autentyczna opinia o efekcie końcowym i współpracy z TZ TEAM." data-ua="Тут буде справжній відгук про кінцевий результат та співпрацю з TZ TEAM.">Tutaj pojawi się autentyczna opinia o efekcie końcowym i współpracy z TZ TEAM.</span></p><div class="review-author"><span class="review-avatar"><svg class="ico" aria-hidden="true"><use href="#review-user"/></svg></span><span><strong><span data-pl="Miejsce na opinię" data-ua="Місце для відгуку">Miejsce na opinię</span></strong><small><span data-pl="Dane autora po uzyskaniu zgody" data-ua="Дані автора після отримання згоди">Dane autora po uzyskaniu zgody</span></small></span></div></div></article></div><a class="review-link" href="https://www.facebook.com/share/1Gb2gmWPMG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#fb"/></svg><span data-pl="Profil TZ TEAM na Facebooku" data-ua="Сторінка TZ TEAM у Facebook">Profil TZ TEAM na Facebooku</span><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></section>
 
 <section class="section" id="kontakt"><div><div class="eyebrow" data-pl="Kontakt" data-ua="Контакти">Kontakt</div><h2 data-pl="Porozmawiajmy o Twoim remoncie" data-ua="Обговоримо ваш ремонт">Porozmawiajmy o Twoim remoncie</h2><p class="section-sub" data-pl="Jeśli chcesz otrzymać dokładniejszą wycenę, zadzwoń lub napisz. Ustalimy zakres prac i dalsze kroki." data-ua="Якщо хочете отримати точніший кошторис — подзвоніть або напишіть. Узгодимо обсяг робіт і наступні кроки.">Jeśli chcesz otrzymać dokładniejszą wycenę, zadzwoń lub napisz. Ustalimy zakres prac i dalsze kroki.</p></div><div class="contacts"><a class="panel contact" href="tel:+48732778433"><svg class="ico"><use href="#phone"/></svg><span><strong data-pl="Telefon" data-ua="Телефон">Telefon</strong><small>+48 732 778 433</small></span></a><a class="panel contact" href="mailto:tzteam.pl@gmail.com"><svg class="ico"><use href="#mail"/></svg><span><strong>E-mail</strong><small>tzteam.pl@gmail.com</small></span></a><a class="panel contact" href="https://www.facebook.com/share/1Gb2gmWPMG/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg class="ico"><use href="#fb"/></svg><span><strong>Facebook</strong><small data-pl="Aktualności i kontakt" data-ua="Оновлення та контакт">Aktualności i kontakt</small></span></a><a class="panel contact" href="https://www.tiktok.com/@tzteam.pl" target="_blank" rel="noopener"><svg class="ico"><use href="#tt"/></svg><span><strong>TikTok</strong><small data-pl="Nasze realizacje" data-ua="Наші реалізації">Nasze realizacje</small></span></a></div></section>
-<footer>© 2026 TZ TEAM · <a href="mailto:tzteam.pl@gmail.com">tzteam.pl@gmail.com</a></footer>
+<footer>© 2026 TZ TEAM · <a href="mailto:tzteam.pl@gmail.com">tzteam.pl@gmail.com</a> · <button type="button" id="privacyOpen" class="cookie-text"><span data-pl="Prywatność i cookies" data-ua="Конфіденційність та cookies">Prywatność i cookies</span></button></footer>
 </div></div>
 <dialog id="modal"><div class="modal-card"><div class="modal-head"><div><h3 data-pl="Szczegóły orientacyjnej wyceny" data-ua="Деталі орієнтовного розрахунку">Szczegóły orientacyjnej wyceny</h3></div><button id="close" class="close" type="button" aria-label="Zamknij">✕</button></div><p id="modalSummary" class="summary"></p><div id="items" class="detail-list"></div><div class="total"><small data-pl="Razem (robocizna)" data-ua="Разом (роботи)">Razem (robocizna)</small><strong id="modalAmount">—</strong></div><p class="hint" style="margin-top:12px" data-pl="To orientacyjna wycena. Ostateczny koszt zależy od standardu wykończenia, typu płytek oraz zakresu prac." data-ua="Це орієнтовний розрахунок. Остаточна вартість залежить від рівня оздоблення, типу плитки та обсягу робіт.">To orientacyjna wycena. Ostateczny koszt zależy od standardu wykończenia, typu płytek oraz zakresu prac.</p></div></dialog>
 <dialog id="leadDialog" aria-labelledby="leadTitle"><div class="modal-card lead-card"><div class="modal-head"><h3 id="leadTitle"><span data-pl="Zapytanie o wycenę" data-ua="Запит на точний кошторис">Zapytanie o wycenę</span></h3><button id="leadClose" type="button" class="close" aria-label="Zamknij">×</button></div><div class="lead-estimate"><small><span data-pl="Twój orientacyjny koszt robocizny" data-ua="Ваша орієнтовна вартість робіт">Twój orientacyjny koszt robocizny</span></small><strong id="leadAmount">—</strong><p id="leadScope"></p></div><form id="leadForm"><div class="lead-fields"><label class="lead-field"><span data-pl="Imię" data-ua="Ім’я">Imię</span><input id="leadName" type="text" autocomplete="given-name" maxlength="80" required></label><label class="lead-field"><span data-pl="Numer telefonu" data-ua="Номер телефону">Numer telefonu</span><input id="leadPhone" type="tel" autocomplete="tel" maxlength="32" required></label><label class="lead-field"><span data-pl="Miejscowość" data-ua="Місто">Miejscowość</span><input id="leadCity" type="text" autocomplete="address-level2" maxlength="100" required></label><label class="lead-field"><span data-pl="Dodatkowe informacje (opcjonalnie)" data-ua="Додаткова інформація (необов’язково)">Dodatkowe informacje (opcjonalnie)</span><textarea id="leadNotes" maxlength="500" rows="2"></textarea></label></div><p class="lead-info"><span data-pl="Wersja testowa: dane nie są zapisywane przez stronę. Przycisk otwiera gotową wiadomość w Twojej poczcie; wysyłkę potwierdzasz samodzielnie." data-ua="Тестова версія: сайт не зберігає дані. Кнопка відкриває готовий лист у вашій пошті; надсилання ви підтверджуєте самостійно.">Wersja testowa: dane nie są zapisywane przez stronę. Przycisk otwiera gotową wiadomość w Twojej poczcie; wysyłkę potwierdzasz samodzielnie.</span></p><button class="btn primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg><span data-pl="Otwórz wiadomość e-mail" data-ua="Відкрити готовий лист">Otwórz wiadomość e-mail</span></button><button class="btn secondary" type="button" id="leadCopy"><span data-pl="Kopiuj treść zapytania" data-ua="Скопіювати текст заявки">Kopiuj treść zapytania</span></button><p id="leadStatus" role="status" aria-live="polite"></p><textarea id="leadManual" class="lead-manual" readonly hidden aria-label="Treść zapytania"></textarea></form></div></dialog>
+<aside id="cookieBanner" class="cookie-banner" aria-labelledby="cookieTitle" hidden><div class="cookie-heading"><svg class="ico" aria-hidden="true"><use href="#privacy-shield"/></svg><h2 id="cookieTitle"><span data-pl="Twoja prywatność" data-ua="Ваша конфіденційність">Twoja prywatność</span></h2></div><p><span data-pl="Zapisujemy ustawienia języka i kalkulatora. Za Twoją zgodą możemy używać narzędzi Meta do pomiaru skuteczności reklam. Możesz odmówić bez ograniczenia funkcji strony." data-ua="Зберігаємо налаштування мови та калькулятора. За вашою згодою можемо використовувати інструменти Meta для оцінки реклами. Відмова не обмежує функції сайту.">Zapisujemy ustawienia języka i kalkulatora. Za Twoją zgodą możemy używać narzędzi Meta do pomiaru skuteczności reklam. Możesz odmówić bez ograniczenia funkcji strony.</span></p><div class="cookie-actions"><button type="button" id="cookieReject"><span data-pl="Tylko niezbędne" data-ua="Лише необхідні">Tylko niezbędne</span></button><button type="button" id="cookieAccept"><span data-pl="Akceptuję marketing" data-ua="Дозволити маркетинг">Akceptuję marketing</span></button></div><button type="button" id="cookieMore" class="cookie-text"><span data-pl="Szczegóły i ustawienia" data-ua="Деталі та налаштування">Szczegóły i ustawienia</span></button></aside>
+<dialog id="privacyDialog" aria-labelledby="privacyTitle"><div class="privacy-card"><div class="modal-head"><h3 id="privacyTitle"><span data-pl="Prywatność i pliki cookies" data-ua="Конфіденційність та cookies">Prywatność i pliki cookies</span></h3><button type="button" class="close" id="privacyClose" aria-label="Zamknij / Закрити">×</button></div><p class="privacy-draft"><span data-pl="Wersja testowa — informacja wstępna, nie pełna polityka prywatności." data-ua="Тестова версія — попередня інформація, не повна політика конфіденційності.">Wersja testowa — informacja wstępna, nie pełna polityka prywatności.</span></p><p><span data-pl="Niezbędne: ustawienia języka, zapis kalkulatora i zapamiętanie Twojego wyboru w przeglądarce. Nie są przesyłane do Meta." data-ua="Необхідні: мова, збереження калькулятора та вашого вибору в браузері. Ці налаштування не передаються Meta.">Niezbędne: ustawienia języka, zapis kalkulatora i zapamiętanie Twojego wyboru w przeglądarce. Nie są przesyłane do Meta.</span></p><p><span data-pl="Opcjonalny marketing: po wyrażeniu zgody i włączeniu Meta Pixel narzędzie może przekazywać Meta informacje o odwiedzinach i działaniach, adres IP, dane przeglądarki i identyfikatory reklamowe. Służą do pomiaru reklam i tworzenia odbiorców. Nie przesyłamy treści formularza ani cen z kalkulatora w zdarzeniach Pixel." data-ua="Необов’язковий маркетинг: після згоди й активації Meta Pixel інструмент може передавати Meta інформацію про відвідування та дії, IP-адресу, дані браузера й рекламні ідентифікатори. Це потрібно для вимірювання реклами та формування аудиторій. У подіях Pixel не передаємо текст форми або ціни калькулятора.">Opcjonalny marketing: po wyrażeniu zgody i włączeniu Meta Pixel narzędzie może przekazywać Meta informacje o odwiedzinach i działaniach, adres IP, dane przeglądarki i identyfikatory reklamowe. Służą do pomiaru reklam i tworzenia odbiorców. Nie przesyłamy treści formularza ani cen z kalkulatora w zdarzeniach Pixel.</span></p><p><span data-pl="Parametry kampanii UTM możemy zapamiętać w bieżącej karcie po zgodzie i dołączyć do przygotowanego zapytania. Wybór marketingu możesz zmienić w stopce w każdej chwili. Zmiana dotyczy przyszłego śledzenia." data-ua="UTM-мітки після згоди можемо запам’ятати в поточній вкладці й додати до підготовленого запиту. Вибір маркетингу можна змінити внизу сайту будь-коли. Зміна стосується подальшого відстеження.">Parametry kampanii UTM możemy zapamiętać w bieżącej karcie po zgodzie i dołączyć do przygotowanego zapytania. Wybór marketingu możesz zmienić w stopce w każdej chwili. Zmiana dotyczy przyszłego śledzenia.</span></p><p><span data-pl="Wiadomość z formularza wysyłasz samodzielnie pocztą lub kopiujesz. Kontakt: tzteam.pl@gmail.com. Więcej o przetwarzaniu przez Meta:" data-ua="Лист із форми надсилаєте самостійно поштою або копіюєте. Контакт: tzteam.pl@gmail.com. Докладніше про обробку даних Meta:">Wiadomość z formularza wysyłasz samodzielnie pocztą lub kopiujesz. Kontakt: tzteam.pl@gmail.com. Więcej o przetwarzaniu przez Meta:</span> <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta Privacy Policy</a>.</p><div class="cookie-actions"><button id="privacyReject" type="button"><span data-pl="Tylko niezbędne" data-ua="Лише необхідні">Tylko niezbędne</span></button><button id="privacyAccept" type="button"><span data-pl="Akceptuję marketing" data-ua="Дозволити маркетинг">Akceptuję marketing</span></button></div></div></dialog>
 <dialog id="locationDialog" aria-labelledby="locationTitle"><div class="location-card"><div class="modal-head"><span class="location-icon"><svg class="ico" aria-hidden="true"><use href="#area-pin"/></svg></span><button type="button" class="close" id="locationClose" aria-label="Zamknij / Закрити">×</button></div><h3 id="locationTitle"><span data-pl="Warszawa i okolice" data-ua="Варшава та околиці">Warszawa i okolice</span></h3><p><span data-pl="Realizujemy remonty w Warszawie i okolicznych miejscowościach. Napisz lub zadzwoń, aby ustalić szczegóły i dostępność w Twojej lokalizacji." data-ua="Виконуємо ремонтні роботи у Варшаві та навколишніх населених пунктах. Напишіть або зателефонуйте нам, щоб уточнити деталі й можливість виїзду до вас.">Realizujemy remonty w Warszawie i okolicznych miejscowościach. Napisz lub zadzwoń, aby ustalić szczegóły i dostępność w Twojej lokalizacji.</span></p><div class="location-actions"><button type="button" id="locationCalc" class="btn primary"><svg class="ico" aria-hidden="true"><use href="#calc"/></svg><span data-pl="Oblicz koszt remontu" data-ua="Розрахувати вартість ремонту">Oblicz koszt remontu</span></button><button type="button" id="locationContact" class="btn secondary"><svg class="ico" aria-hidden="true"><use href="#phone"/></svg><span data-pl="Skontaktuj się z nami" data-ua="Зв’язатися з нами">Skontaktuj się z nami</span></button></div></div></dialog>
 <dialog id="areaDialog" aria-labelledby="areaTitle"><div class="area-card"><div class="modal-head"><h3 id="areaTitle"><span data-pl="Oblicz powierzchnię" data-ua="Розрахунок площі">Oblicz powierzchnię</span></h3><button id="areaClose" class="close" type="button" aria-label="Zamknij / Закрити">×</button></div><p class="area-explain"><span data-pl="Dla prostokątnego pomieszczenia. Powierzchnię otworów w strefie okładziny wpisz opcjonalnie." data-ua="Для прямокутної кімнати. Площу прорізів у зоні облицювання можна вказати за потреби.">Dla prostokątnego pomieszczenia. Powierzchnię otworów w strefie okładziny wpisz opcjonalnie.</span></p><form id="areaForm"><div class="area-fields"><label class="area-field"><span class="area-field-label"><span data-pl="Długość" data-ua="Довжина">Długość</span> <small><span data-pl="m" data-ua="м">m</span></small></span><input id="areaLength" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="2,5"></label><label class="area-field"><span class="area-field-label"><span data-pl="Szerokość" data-ua="Ширина">Szerokość</span> <small><span data-pl="m" data-ua="м">m</span></small></span><input id="areaWidth" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="2"></label><label class="area-field"><span class="area-field-label"><span data-pl="Wysokość okładziny" data-ua="Висота облицювання">Wysokość okładziny</span> <small><span data-pl="m" data-ua="м">m</span></small></span><input id="areaHeight" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="2,6"></label><label class="area-field"><span class="area-field-label"><span data-pl="Otwory" data-ua="Прорізи">Otwory</span> <small><span data-pl="m²" data-ua="м²">m²</span></small></span><input id="areaOpenings" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0"></label></div><div class="area-preview"><div><small><span data-pl="Podłoga" data-ua="Підлога">Podłoga</span></small><strong id="areaFloor">—</strong></div><div><small><span data-pl="Ściany" data-ua="Стіни">Ściany</span></small><strong id="areaWalls">—</strong></div></div><p id="areaError" role="status" aria-live="polite"></p><button class="btn primary" id="areaApply" type="submit" disabled><span data-pl="Użyj w kalkulatorze" data-ua="Застосувати в калькуляторі">Użyj w kalkulatorze</span></button></form></div></dialog>
 <dialog id="photoDialog" aria-labelledby="photoTitle"><div class="photo-frame"><div class="photo-head"><p id="photoTitle"></p><button id="photoClose" class="close" type="button" aria-label="Zamknij / Закрити">×</button></div><img id="photoLarge" alt=""><div class="photo-nav"><button id="photoPrev" type="button" aria-label="Poprzednie zdjęcie / Попереднє фото">‹</button><span id="photoIndex" aria-live="polite"></span><button id="photoNext" type="button" aria-label="Następne zdjęcie / Наступне фото">›</button></div><p id="photoDescription"></p></div></dialog>
@@ -757,7 +786,7 @@ function refreshLead(){
 }
 function leadMessage(){
  if(!leadEstimate)return '';
- return ['Zapytanie o remont — TZ TEAM','Imię: '+$('leadName').value.trim(),'Telefon: '+$('leadPhone').value.trim(),'Miejscowość: '+$('leadCity').value.trim(),...($('leadNotes').value.trim()?['Uwagi: '+$('leadNotes').value.trim()]:[]),'',leadEstimate.msg].join('\n');
+ return ['Zapytanie o remont — TZ TEAM','Imię: '+$('leadName').value.trim(),'Telefon: '+$('leadPhone').value.trim(),'Miejscowość: '+$('leadCity').value.trim(),...($('leadNotes').value.trim()?['Uwagi: '+$('leadNotes').value.trim()]:[]),'',leadEstimate.msg,...(campaignLine()?['',campaignLine()]:[])].join('\n');
 }
 function validateLead(){
  if(!leadEstimate)return false;
@@ -894,6 +923,79 @@ restoreCalc();saveCalc();
   const r=e.target.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
  });
+
+
+ // Meta advertising integration: deliberately disabled until a real Pixel ID is configured.
+ const metaId=document.querySelector('meta[name="tz-meta-pixel"]').content.trim();
+ const consentKey='tz-privacy-v1',sourceKey='tz-campaign-v1';
+ let marketing=false,pixelStarted=false,estimateTracked=false,calcTracked=false;
+ function storedChoice(){try{const v=JSON.parse(localStorage.getItem(consentKey)||'null');return v&&typeof v.allow==='boolean'&&Date.now()-v.at<180*86400000?v.allow:null}catch(e){return null}}
+ function campaignSource(){
+  if(!marketing)return {};
+  const q=new URLSearchParams(location.search),out={};
+  for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']){
+   const v=q.get(k);
+   if(v&&/^[a-zA-Z0-9_ .-]{1,120}$/.test(v))out[k]=v;
+  }
+  try{if(Object.keys(out).length)sessionStorage.setItem(sourceKey,JSON.stringify(out));else return JSON.parse(sessionStorage.getItem(sourceKey)||'{}')}catch(e){}
+  return out;
+ }
+ function campaignLine(){const a=campaignSource();return Object.keys(a).length?'Źródło kampanii: '+Object.entries(a).map(([k,v])=>k+'='+v).join('; '):''}
+ function startPixel(){
+  if(!marketing||pixelStarted||!/^\d{5,25}$/.test(metaId))return;
+  if(!window.fbq){
+   const f=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};
+   f.push=f;f.loaded=true;f.version='2.0';f.queue=[];window.fbq=f;window._fbq=f;
+   const script=document.createElement('script');script.async=true;script.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(script);
+  }
+  pixelStarted=true;
+  window.fbq('consent','grant');window.fbq('set','autoConfig',false,metaId);window.fbq('init',metaId);window.fbq('track','PageView');
+ }
+ function metaEvent(name,custom=false,params={}){
+  if(marketing&&pixelStarted&&typeof window.fbq==='function')window.fbq(custom?'trackCustom':'track',name,params);
+ }
+ function clearMarketing(){
+  try{sessionStorage.removeItem(sourceKey)}catch(e){}
+  if(pixelStarted&&window.fbq)window.fbq('consent','revoke');
+  for(const name of ['_fbp','_fbc']){
+   document.cookie=name+'=; Max-Age=0; path=/';
+   document.cookie=name+'=; Max-Age=0; path=/; domain='+location.hostname;
+   if(location.hostname==='www.tzteam.pl'||location.hostname==='tzteam.pl')document.cookie=name+'=; Max-Age=0; path=/; domain=.tzteam.pl';
+  }
+ }
+ function chooseMarketing(allow){
+  const wasStarted=pixelStarted;
+  marketing=allow;try{localStorage.setItem(consentKey,JSON.stringify({allow,at:Date.now()}))}catch(e){}
+  $('cookieBanner').hidden=true;
+  if($('privacyDialog').open)$('privacyDialog').close();
+  if(allow){campaignSource();startPixel()}else{clearMarketing();if(wasStarted)location.reload()}
+ }
+ function setupPrivacy(){
+  const choice=storedChoice();
+  marketing=choice===true;
+  $('cookieBanner').hidden=choice!==null;
+  if(marketing){campaignSource();startPixel()}
+ }
+ $('cookieAccept').onclick=$('privacyAccept').onclick=()=>chooseMarketing(true);
+ $('cookieReject').onclick=$('privacyReject').onclick=()=>chooseMarketing(false);
+ $('cookieMore').onclick=$('privacyOpen').onclick=()=>$('privacyDialog').showModal();
+ $('privacyClose').onclick=()=>$('privacyDialog').close();
+ function trackCalculator(){
+  if(!marketing||!pixelStarted)return;
+  if(!calcTracked){calcTracked=true;metaEvent('CalculatorStart',true)}
+  if(leadEstimate&&!estimateTracked){estimateTracked=true;metaEvent('EstimateCompleted',true)}
+ }
+ form.addEventListener('input',trackCalculator);
+ form.addEventListener('change',trackCalculator);
+ $('areaForm').addEventListener('submit',trackCalculator);
+ $('resetAll').addEventListener('click',()=>{if(!leadEstimate){estimateTracked=false;calcTracked=false}});
+ document.querySelectorAll('[data-calc-target],a[href="#kalkulator"],#locationCalc').forEach(el=>el.addEventListener('click',()=>{if(marketing&&pixelStarted&&!calcTracked){calcTracked=true;metaEvent('CalculatorStart',true)}}));
+ document.querySelectorAll('.project-detail,.project-cover').forEach(el=>el.addEventListener('click',()=>metaEvent('ViewContent',false,{content_category:'portfolio'})));
+ document.querySelectorAll('#kontakt a,.review-link,#locationContact').forEach(el=>el.addEventListener('click',()=>metaEvent('Contact')));
+ $('send').addEventListener('click',()=>{if(leadEstimate)metaEvent('EstimateInquiryOpened',true)});
+ $('leadForm').addEventListener('submit',()=>{if(leadEstimate&&validateLead())metaEvent('EmailInquiryOpened',true)});
+ // No Lead event until a future server confirms actual receipt. No name, phone or message in event payloads.
+ setupPrivacy();
 
 try{setLang(localStorage.getItem('tz-lang')==='ua'?'ua':'pl')}catch(e){setLang('pl')}
 </script>
