@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.35">
+<meta name="tzteam-version" content="13.36">
 <title>TZ TEAM — Remonty i wykończenia</title>
 <meta name="description" content="TZ TEAM — remonty i wykończenia wnętrz w Warszawie i okolicach. Zobacz realizacje i oblicz orientacyjny koszt robocizny.">
 <meta property="og:type" content="website">
@@ -638,68 +638,35 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 @media(hover:hover){.hero-services .location-tag:hover{background:rgba(233,163,101,.20);border-color:var(--accent)}}
 
 
-/* v13.29 — optional marketing consent and privacy controls */
+
+/* v13.36 — unified rounded privacy card; compact, accessible decisions */
 .cookie-banner[hidden]{display:none!important}
-.cookie-banner{position:fixed;z-index:30;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:15px;background:#211f1d;border:1px solid var(--line);border-radius:17px;color:var(--ink);box-shadow:0 12px 40px #0008;display:grid;gap:10px}
-.cookie-heading{display:flex;align-items:center;gap:8px}.cookie-heading .ico{width:20px;height:20px;color:var(--accent)}
-.cookie-heading h2{margin:0;font-size:16px;line-height:1.25}
+.cookie-banner{position:fixed;z-index:30;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(350px,calc(100% - 24px));box-sizing:border-box;padding:9px 11px 10px;gap:5px;background:#211f1d;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:20px;color:var(--ink);box-shadow:0 12px 40px #0008;display:grid}
+.cookie-heading{display:flex;align-items:center;gap:5px}.cookie-heading .ico{width:16px;height:16px;flex:none;color:var(--accent)}
+.cookie-heading h2{margin:0;font-size:13px;line-height:1.25;flex:1}
 .cookie-banner p,.privacy-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.cookie-banner p{font-size:11px;line-height:1.4;letter-spacing:-.015em}
 .cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.cookie-actions button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:44px;padding:7px;border-radius:9px;font:inherit;font-size:12px;font-weight:600;white-space:normal;cursor:pointer}
-.cookie-actions button:hover,.cookie-actions button:focus-visible{border-color:var(--accent)}
+.cookie-actions button{background:#211f1d;color:#f2ba86;border:1px solid #d99a60;min-height:44px;padding:5px 6px;border-radius:13px;font:inherit;font-size:12px;font-weight:600;line-height:1.25;white-space:normal;cursor:pointer}
+.cookie-actions button:is(#cookieAccept,#privacyAccept){background:#e7a05f;border-color:#e7a05f;color:#211a14}
+.cookie-actions button:focus-visible,.cookie-text:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cookie-banner .cookie-actions{gap:6px}
+.cookie-banner .cookie-actions button{font-size:11.5px}
 .cookie-text{font:inherit;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:4px;cursor:pointer}
-#privacyDialog{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 28px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px}
+.cookie-heading .cookie-text{font-size:11px;min-height:24px;padding:2px 0 2px 6px}
+#privacyDialog{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 28px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:24px}
 .privacy-card{padding:16px;display:grid;gap:12px}
 .privacy-card .modal-head{align-items:center;margin:0}.privacy-card h3{font-size:19px;margin:0}
 .privacy-card a{color:var(--accent);text-decoration:underline}
 .privacy-card .privacy-draft{color:var(--accent);font-size:11px}
-
-
-/* v13.30 — compact consent bar, equal prominence for both choices */
-.cookie-banner{width:min(410px,calc(100% - 24px));padding:11px 12px 8px;gap:7px;border-radius:14px}
-.cookie-heading{gap:6px}.cookie-heading h2{font-size:14px}.cookie-heading .ico{width:16px;height:16px}
-.cookie-banner p{font-size:12px;line-height:1.4}
-.cookie-banner .cookie-actions{gap:6px}
-.cookie-banner .cookie-actions button{min-height:40px;padding:5px 6px;font-size:11px;font-weight:600;border-radius:8px}
-.cookie-banner>.cookie-text{font-size:11px;padding:2px;min-height:24px;justify-self:center}
-
-
-/* v13.31 — smaller consent notice, same accessible choices */
-.cookie-banner{width:min(350px,calc(100% - 24px));padding:9px 10px 6px;gap:5px;border-radius:12px}
-.cookie-heading h2{font-size:13px}
-.cookie-banner p{font-size:12px;line-height:1.35}
-.cookie-banner .cookie-actions button{min-height:40px;padding:4px 5px;font-size:11px}
-.cookie-banner>.cookie-text{padding:0;min-height:24px}
-
-
-/* v13.32 — compact brand-styled consent, both choices directly available */
-.cookie-actions button{border-color:#d99a60;color:#f2ba86;background:#211f1d;min-height:44px}
-.cookie-actions button:is(#cookieAccept,#privacyAccept){background:#e7a05f;border-color:#e7a05f;color:#211a14}
-.cookie-actions button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.cookie-banner .cookie-actions button{min-height:44px;font-size:12px;line-height:1.25;padding:5px 6px}
-.cookie-banner p{font-size:12px;line-height:1.4}
-
-
-/* v13.33 — smaller consent banner and granular privacy settings */
-.cookie-banner{width:min(350px,calc(100% - 24px));padding:8px 10px;gap:6px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
-.cookie-heading{gap:5px}.cookie-heading h2{font-size:13px;flex:1}
-.cookie-heading .cookie-text{font-size:11px;min-height:24px;padding:2px 0 2px 6px}
-.cookie-banner p{font-size:11.5px;line-height:1.35}
-.cookie-banner .cookie-actions{gap:6px}
-.cookie-banner .cookie-actions button{min-height:44px;font-size:11.5px}
-.consent-option{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);padding:10px;border-radius:10px}
+.consent-option{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);padding:10px;border-radius:12px}
 .consent-option strong{display:block;font-size:13px;margin-bottom:3px}
 .consent-option input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
 .consent-always{font-size:11px;color:var(--muted)}
-#privacySave{min-height:44px;width:100%}
+#privacySave{min-height:44px;width:100%;border-radius:13px}
+@media(min-width:761px){.cookie-banner{border-radius:24px}}
 
-
-/* v13.34 — concise, single-line consent description on normal mobile screens */
-.cookie-banner p{font-size:11px;line-height:1.4;letter-spacing:-.015em}
-.cookie-banner{gap:5px;padding:8px 10px}
-@media(min-width:360px){.cookie-banner p{font-size:11px}}
-@media(max-width:359px){.cookie-banner p{font-size:11px;overflow-wrap:normal}}
-
+/* End privacy styles */
 </style>
 </head>
 <body>
@@ -846,7 +813,7 @@ function validateLead(){
 $('send').addEventListener('click',()=>{if(!leadEstimate)return;refreshLead();$('leadStatus').textContent='';$('leadManual').hidden=true;$('leadDialog').showModal()});
 $('leadClose').addEventListener('click',()=>$('leadDialog').close());
 $('leadForm').addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('');$('leadStatus').textContent='';$('leadManual').hidden=true});
-$('leadForm').addEventListener('submit',e=>{e.preventDefault();if(!validateLead())return;const body=leadMessage();$('leadStatus').textContent=tr('Otwieramy pocztę. Jeśli nie działa, skopiuj treść zapytania.','Відкриваємо пошту. Якщо не працює, скопіюйте текст заявки.');location.href='mailto:tzteam.pl@gmail.com?subject='+encodeURIComponent('Zapytanie o remont — TZ TEAM')+'&body='+encodeURIComponent(body)});
+$('leadForm').addEventListener('submit',e=>{e.preventDefault();if(!validateLead())return;const body=leadMessage();trackSite('EmailInquiryOpened','email_inquiry_opened',true);$('leadStatus').textContent=tr('Otwieramy pocztę. Jeśli nie działa, skopiuj treść zapytania.','Відкриваємо пошту. Якщо не працює, скопіюйте текст заявки.');location.href='mailto:tzteam.pl@gmail.com?subject='+encodeURIComponent('Zapytanie o remont — TZ TEAM')+'&body='+encodeURIComponent(body)});
 $('leadCopy').addEventListener('click',async()=>{if(!validateLead())return;const body=leadMessage();try{await navigator.clipboard.writeText(body);$('leadStatus').textContent=tr('Skopiowano. Wklej wiadomość w wybranym komunikatorze lub poczcie.','Скопійовано. Вставте заявку у потрібний месенджер або пошту.')}catch(e){$('leadManual').value=body;$('leadManual').hidden=false;$('leadManual').focus();$('leadManual').select();$('leadStatus').textContent=tr('Skopiuj zaznaczony tekst.','Скопіюйте виділений текст.')}});
 
 function setLang(l){try{localStorage.setItem('tz-lang',l)}catch(e){} lang=l; document.documentElement.lang=l==='ua'?'uk':'pl'; document.querySelectorAll('[data-pl][data-ua]').forEach(e=>e.textContent=e.dataset[l]); $('pl').setAttribute('aria-pressed', String(l==='pl')); $('ua').setAttribute('aria-pressed', String(l==='ua')); calculate();}
@@ -977,7 +944,9 @@ restoreCalc();saveCalc();
  const metaValue=name=>document.querySelector('meta[name="'+name+'"]').content.trim();
  const metaId=metaValue('tz-meta-pixel'),gaId=metaValue('tz-ga4'),adsId=metaValue('tz-google-ads');
  const consentKey='tz-privacy-v2',sourceKey='tz-campaign-v1';
- let analytics=false,marketing=false,pixelStarted=false,googleStarted=false,gaStarted=false,adsStarted=false,estimateTracked=false,calcTracked=false,consentBannerTimer=null;
+ let analytics=false,marketing=false,pixelStarted=false,googleStarted=false,gaStarted=false,adsStarted=false,consentBannerTimer=null;
+ const tracked={meta:new Set(),ga:new Set()};
+ let lastGoogleConsent='',lastGaMarketing=null;
  const validGa=/^G-[A-Z0-9]+$/.test(gaId),validAds=/^AW-\d+$/.test(adsId);
  const denied={ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
  window.dataLayer=window.dataLayer||[];
@@ -1007,16 +976,20 @@ restoreCalc();saveCalc();
   pixelStarted=true;
   window.fbq('consent','grant');window.fbq('set','autoConfig',false,metaId);window.fbq('init',metaId);window.fbq('track','PageView');
  }
+ function updateGoogleConsent(){
+  const state={analytics_storage:analytics?'granted':'denied',ad_storage:marketing?'granted':'denied',ad_user_data:marketing?'granted':'denied',ad_personalization:marketing?'granted':'denied'};
+  const key=JSON.stringify(state);if(key!==lastGoogleConsent){gtag('consent','update',state);lastGoogleConsent=key}
+ }
  function startGoogle(){
   const ga=analytics&&validGa,ads=marketing&&validAds;
   if(!ga&&!ads)return;
-  gtag('consent','update',{analytics_storage:analytics?'granted':'denied',ad_storage:marketing?'granted':'denied',ad_user_data:marketing?'granted':'denied',ad_personalization:marketing?'granted':'denied'});
+  updateGoogleConsent();
   if(!googleStarted){
    googleStarted=true;gtag('js',new Date());
    const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga?gaId:adsId);document.head.appendChild(script);
   }
-  if(ga&&!gaStarted){gaStarted=true;gtag('config',gaId,{send_page_view:false,allow_google_signals:marketing,allow_ad_personalization_signals:marketing});gtag('event','page_view',{send_to:gaId})}
-  if(gaStarted&&ga)gtag('config',gaId,{update:true,send_page_view:false,allow_google_signals:marketing,allow_ad_personalization_signals:marketing});
+  if(ga&&!gaStarted){gaStarted=true;lastGaMarketing=marketing;gtag('config',gaId,{send_page_view:false,allow_google_signals:marketing,allow_ad_personalization_signals:marketing});gtag('event','page_view',{send_to:gaId})}
+  if(ga&&gaStarted&&lastGaMarketing!==marketing){lastGaMarketing=marketing;gtag('config',gaId,{update:true,send_page_view:false,allow_google_signals:marketing,allow_ad_personalization_signals:marketing})}
   if(ads&&!adsStarted){adsStarted=true;gtag('config',adsId,{send_page_view:false})}
  }
  function trackSite(metaName,gaName,custom=false,params={}){
@@ -1046,17 +1019,21 @@ restoreCalc();saveCalc();
   if(!marketing)clearMarketing();
   if(!analytics)deleteCookies(n=>/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(n));
   if(revoke&&googleStarted){
-   gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:m?'granted':'denied',ad_user_data:m?'granted':'denied',ad_personalization:m?'granted':'denied'});
+   updateGoogleConsent();
    if(gaStarted&&!a)window['ga-disable-'+gaId]=true;
   }
   if(revoke&&loaded&&saved){location.reload();return}
+  if(gaStarted&&a)window['ga-disable-'+gaId]=false;
+  if(pixelStarted&&m&&window.fbq)window.fbq('consent','grant');
   if(marketing){campaignSource();startPixel()}
   startGoogle();
  }
  function setupPrivacy(){
   const choice=storedChoice();analytics=choice?.analytics===true;marketing=choice?.marketing===true;
   $('cookieBanner').hidden=true;
-  if(!choice){clearMarketing();deleteCookies(n=>/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(n));consentBannerTimer=setTimeout(()=>{consentBannerTimer=null;$('cookieBanner').hidden=false},3000)}
+  if(!marketing)clearMarketing();
+  if(!analytics)deleteCookies(n=>/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(n));
+  if(!choice)consentBannerTimer=setTimeout(()=>{consentBannerTimer=null;$('cookieBanner').hidden=false},3000);
   if(marketing){campaignSource();startPixel()}startGoogle();
  }
  $('cookieAccept').onclick=$('privacyAccept').onclick=()=>chooseConsent(true,true);
@@ -1064,20 +1041,24 @@ restoreCalc();saveCalc();
  $('privacySave').onclick=()=>chooseConsent($('consentAnalytics').checked,$('consentMarketing').checked);
  $('cookieMore').onclick=$('privacyOpen').onclick=()=>{$('consentAnalytics').checked=analytics;$('consentMarketing').checked=marketing;$('privacyDialog').showModal()};
  $('privacyClose').onclick=()=>$('privacyDialog').close();
+ function trackOnce(metaName,gaName){
+  if(marketing&&pixelStarted&&!tracked.meta.has(metaName)){tracked.meta.add(metaName);window.fbq('trackCustom',metaName)}
+  if(analytics&&gaStarted&&!tracked.ga.has(gaName)){tracked.ga.add(gaName);gtag('event',gaName,{send_to:gaId})}
+ }
+ function trackCalculatorStart(){trackOnce('CalculatorStart','calculator_start')}
  function trackCalculator(){
-  if(!(marketing&&pixelStarted)&&!(analytics&&gaStarted))return;
-  if(!calcTracked){calcTracked=true;trackSite('CalculatorStart','calculator_start',true)}
-  if(leadEstimate&&!estimateTracked){estimateTracked=true;trackSite('EstimateCompleted','estimate_completed',true)}
+  trackCalculatorStart();
+  if(leadEstimate)trackOnce('EstimateCompleted','estimate_completed');
  }
  form.addEventListener('input',trackCalculator);
  form.addEventListener('change',trackCalculator);
  $('areaForm').addEventListener('submit',trackCalculator);
- $('resetAll').addEventListener('click',()=>{if(!leadEstimate){estimateTracked=false;calcTracked=false}});
- document.querySelectorAll('[data-calc-target],a[href="#kalkulator"],#locationCalc').forEach(el=>el.addEventListener('click',()=>{if(!calcTracked&&((marketing&&pixelStarted)||(analytics&&gaStarted))){calcTracked=true;trackSite('CalculatorStart','calculator_start',true)}}));
+ $('resetAll').addEventListener('click',()=>{if(!leadEstimate){tracked.meta.clear();tracked.ga.clear()}});
+ document.querySelectorAll('[data-calc-target],a[href="#kalkulator"],#locationCalc').forEach(el=>el.addEventListener('click',trackCalculatorStart));
  document.querySelectorAll('.project-detail,.project-cover').forEach(el=>el.addEventListener('click',()=>trackSite('ViewContent','portfolio_view',false,{content_category:'portfolio'})));
  document.querySelectorAll('#kontakt a,.review-link,#locationContact').forEach(el=>el.addEventListener('click',()=>trackSite('Contact','contact_click')));
  $('send').addEventListener('click',()=>{if(leadEstimate)trackSite('EstimateInquiryOpened','estimate_inquiry_opened',true)});
- $('leadForm').addEventListener('submit',()=>{if(leadEstimate&&validateLead())trackSite('EmailInquiryOpened','email_inquiry_opened',true)});
+ // Email intent is emitted by the validated original submit handler.
  // Actual Lead / generate_lead / Google Ads conversion require confirmed receipt and real conversion label.
  setupPrivacy();
 
