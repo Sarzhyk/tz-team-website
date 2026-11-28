@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.9">
+<meta name="tzteam-version" content="13.10">
 <title>TZ TEAM — Remonty i wykończenia</title>
 
 <style>
@@ -329,6 +329,21 @@ html{color-scheme:dark}
 @media(max-width:760px){.brand{width:119px}#kalkulator .v12-body{padding:10px 4px 12px}#kalkulator .v12-field{grid-template-columns:minmax(0,1fr) 78px}#kalkulator .v12-category>summary{min-height:50px}#kalkulator .v12-field input{min-height:44px}}
 @media(max-width:350px){.brand{width:105px}#kalkulator .v12-field{grid-template-columns:minmax(0,1fr) 68px}}
 
+
+/* v13.10 — neutral accordion, consistent rounded geometry */
+#kalkulator{border-radius:24px;overflow:hidden}
+#kalkulator .v12-form{gap:4px}
+#kalkulator .v12-category,#kalkulator .v12-category:first-of-type{background:transparent;border:1px solid transparent;border-bottom-color:var(--line);border-radius:12px;overflow:hidden}
+#kalkulator .v12-category[open]{background:transparent;border:1px solid var(--line);border-radius:12px}
+#kalkulator .v12-category>summary,#kalkulator .v12-category[open]>summary,#kalkulator .v12-category>summary:active,#kalkulator .v12-category>summary:hover,#kalkulator .v12-category>summary:focus{background:transparent;box-shadow:none;border-radius:11px;padding:10px 9px}
+#kalkulator .v12-category[open]>summary{border-radius:11px 11px 0 0}
+#kalkulator .v12-category .v12-body{background:transparent;border-top:1px solid var(--line);border-radius:0 0 11px 11px;padding:12px 10px}
+#kalkulator .v12-category>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#kalkulator .result{border-radius:16px}
+#kalkulator .result .price{border-radius:13px}
+#kalkulator .result .btn{border-radius:12px}
+@media(max-width:760px){#kalkulator{border-radius:20px}#kalkulator .v12-category>summary{padding:9px 6px}#kalkulator .v12-category .v12-body{padding:10px 7px}#kalkulator .result{border-radius:14px}}
+
 </style>
 </head>
 <body>
@@ -364,7 +379,7 @@ html{color-scheme:dark}
 <div class="wrap"><div class="page">
 <section class="hero" id="top">
   <div class="topbar">
-    <a class="brand" href="#top" aria-label="TZ TEAM"><img src="./assets/logo-flat.svg" width="512" height="375" fetchpriority="high" decoding="async" alt="TZ TEAM"></a>
+    <a class="brand" href="#top" aria-label="TZ TEAM"><img src="./assets/logo-refined.svg" width="512" height="375" fetchpriority="high" decoding="async" alt="TZ TEAM"></a>
     <div class="controls">
       <div class="pill" role="group" aria-label="Language switcher">
         <button id="pl" type="button" aria-pressed="true">PL</button>
