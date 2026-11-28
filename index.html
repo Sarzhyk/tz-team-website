@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#171615">
 <link rel="preload" as="image" href="./assets/hero.webp">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.12">
+<meta name="tzteam-version" content="13.13">
 <title>TZ TEAM — Remonty i wykończenia</title>
 
 <style>
@@ -399,6 +399,15 @@ html{color-scheme:dark}
  #kalkulator .result .price{padding-block:11px}
 }
 
+
+/* v13.13 — direct service headline, without duplicate marketing copy */
+.hero{min-height:0;justify-content:flex-start;gap:18px}
+.hero .hero-body{max-width:690px;padding-top:0}
+.hero .hero-title{font-size:clamp(30px,3.8vw,44px);line-height:1.15;letter-spacing:-.035em;margin:0 0 15px;font-weight:750;text-wrap:balance}
+.hero .hero-bottom{margin-top:0}
+@media(max-width:760px){.hero{gap:13px}.hero .hero-title{font-size:clamp(26px,6.6vw,32px);margin-bottom:13px;line-height:1.18}}
+@media(max-width:350px){.hero .hero-title{font-size:25px}}
+
 </style>
 </head>
 <body>
@@ -443,9 +452,7 @@ html{color-scheme:dark}
     </div>
   </div>
   <div class="hero-body">
-    <div class="eyebrow" data-pl="Remonty · wykończenia wnętrz" data-ua="Ремонти · оздоблення інтер'єрів">Remonty · wykończenia wnętrz</div>
-    <h1><span data-pl="Remont od A do Z." data-ua="Ремонт від А до Я.">Remont od A do Z.</span><br><span class="accent" data-pl="Z uwagą do detali." data-ua="З увагою до деталей.">Z uwagą do detali.</span></h1>
-    <p class="lead" data-pl="Kompleksowe remonty mieszkań i wykończenia wnętrz — od przygotowania po montaż." data-ua="Комплексний ремонт квартир та оздоблення інтер'єрів — від підготовки до монтажу.">Kompleksowe remonty mieszkań i wykończenia wnętrz — od przygotowania po montaż.</p>
+    <h1 class="hero-title"><span data-pl="Kompleksowe remonty mieszkań" data-ua="Комплексний ремонт квартир">Kompleksowe remonty mieszkań</span> <span class="accent" data-pl="i wykończenia wnętrz" data-ua="та оздоблення інтер'єрів">i wykończenia wnętrz</span></h1>
     <ul class="hero-services" aria-label="Zakres usług / Напрямки послуг"><li><a href="#kalkulator" data-calc-target="cat-bath"><svg class="ico" aria-hidden="true"><use href="#bath"/></svg><span data-pl="Łazienki" data-ua="Ванні кімнати">Łazienki</span></a></li><li><a href="#kalkulator" data-calc-target="cat-floor" data-calc-cover="tiles"><svg class="ico" aria-hidden="true"><use href="#grid"/></svg><span data-pl="Układanie płytek" data-ua="Укладання плитки">Układanie płytek</span></a></li><li><a href="#kalkulator" data-calc-target="cat-floor"><svg class="ico" aria-hidden="true"><use href="#floor"/></svg><span data-pl="Podłogi" data-ua="Підлоги">Podłogi</span></a></li><li><a href="#kalkulator" data-calc-target="cat-walls"><svg class="ico" aria-hidden="true"><use href="#paint"/></svg><span data-pl="Ściany i sufity" data-ua="Стіни та стелі">Ściany i sufity</span></a></li><li><a href="#kalkulator" data-calc-target="cat-mount"><svg class="ico" aria-hidden="true"><use href="#mount-drill"/></svg><span data-pl="Montaż" data-ua="Монтаж">Montaż</span></a></li></ul>
     <div class="cta">
       <a class="btn primary" href="#kalkulator"><svg class="ico"><use href="#calc"/></svg><span data-pl="Oblicz koszt remontu" data-ua="Розрахувати вартість">Oblicz koszt remontu</span></a>
