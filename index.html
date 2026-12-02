@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://images.pexels.com" crossorigin>
 <link rel="dns-prefetch" href="//images.pexels.com">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.48">
+<meta name="tzteam-version" content="13.49">
 <meta name="tz-lead-endpoint" content="">
 <meta name="tz-turnstile-sitekey" content="">
 <title>TZ TEAM — Remonty i wykończenia wnętrz | Warszawa</title>
@@ -1469,6 +1469,24 @@ html[data-theme=dark] .hero .hero-service-label{color:#bfb7ae}
 /* Compact the title-to-services spacing without changing the hero typography. */
 .hero .hero-title{margin-bottom:7px}
 @media(max-width:760px){.hero .hero-title{margin-bottom:5px}}
+
+/* Compact calculator controls to leave more room for the reviews below. */
+#kalkulator .result .price{padding:9px 11px}
+#kalkulator .result .price:disabled{min-height:45px}
+#kalkulator .result .price-top{margin-bottom:3px}
+#kalkulator .result .price-top .ico,#kalkulator .result .price-row>.ico{width:16px;height:16px}
+#kalkulator .v12-form>.area-open{min-height:44px;padding-block:5px;gap:8px}
+#kalkulator .area-open-icon{width:29px;height:29px}
+#kalkulator .area-open-icon .ico{width:16px;height:16px}
+@media(max-width:760px){
+ #kalkulator .result .price{padding:7px 10px}
+ #kalkulator .result .price:disabled{min-height:44px}
+ #kalkulator .result .price:disabled .price-top{margin:0}
+ #kalkulator .result .amount{font-size:23px}
+ #kalkulator .v12-form>.area-open{min-height:40px;padding-block:3px}
+ #kalkulator .area-open-icon{width:26px;height:26px}
+}
+@media(max-width:350px){#kalkulator .result .amount{font-size:22px}}
 
 </style>
 </head>
