@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://images.pexels.com" crossorigin>
 <link rel="dns-prefetch" href="//images.pexels.com">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.43">
+<meta name="tzteam-version" content="13.44">
 <meta name="tz-lead-endpoint" content="">
 <meta name="tz-turnstile-sitekey" content="">
 <title>TZ TEAM — Remonty i wykończenia wnętrz | Warszawa</title>
@@ -1453,6 +1453,16 @@ html[data-theme=dark] .hero{
  .hero .hero-service-label .ico{width:clamp(11px,3.2vw,14px);height:clamp(11px,3.2vw,14px)}
 }
 @media(max-width:350px){.hero .hero-services{column-gap:4px}.hero .hero-service-label{gap:2px}.hero .hero-services li:not(.hero-location-row){font-size:10px}}
+
+/* Slightly stronger service-area label, without adding a pill or divider. */
+.hero .hero-services .hero-location-row{font-size:14px;margin-top:3px}
+.hero .hero-services .location-tag{font-size:inherit;font-weight:650;letter-spacing:.005em;gap:7px;min-height:30px}
+.hero .hero-services .location-tag .ico{width:17px;height:17px}
+.hero .hero-services .location-tag .location-chevron{width:14px;height:14px;opacity:.85}
+@media(max-width:760px){
+ .hero .hero-services .hero-location-row{font-size:13px;margin-top:2px}
+ .hero .hero-services .location-tag{min-height:29px;gap:6px}
+}
 
 </style>
 </head>
