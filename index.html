@@ -1379,16 +1379,15 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
 html[data-theme=dark] .hero{
  background-image:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--bg) 10%,transparent) 52%,color-mix(in srgb,var(--bg) 38%,transparent) 70%,color-mix(in srgb,var(--bg) 80%,transparent) 88%,var(--bg) 100%),linear-gradient(180deg,rgba(13,12,11,.12),rgba(13,12,11,.18) 55%,transparent 100%),url('./assets/hero-tzteam-spa-v6.webp');
 }
-/* Mobile only: crop the ceiling, keep the bath on the right and fade the actual photo edge. */
+/* Mobile only: lift the photo above the ceiling line and complete the fade before the image edge. */
 @media(max-width:760px){
  .hero,html[data-theme=dark] .hero{
-  --tz-photo-height:65vw;
-  background-size:100% var(--tz-photo-height),100% 100%,128% auto;
-  background-position:center top,center top,clamp(-9px,-2vw,-6px) -7vw;
-  background-image:linear-gradient(180deg,transparent 24%,color-mix(in srgb,var(--bg) 8%,transparent) 39%,color-mix(in srgb,var(--bg) 24%,transparent) 54%,color-mix(in srgb,var(--bg) 50%,transparent) 70%,color-mix(in srgb,var(--bg) 83%,transparent) 85%,var(--bg) 98%,var(--bg) 100%),linear-gradient(180deg,rgba(248,245,241,.36),rgba(248,245,241,.78) 85%,var(--bg)),url('./assets/hero-tzteam-spa-v6.webp');
+  background-size:100% 100%,100% 100%,128% auto;
+  background-position:center top,center top,clamp(-9px,-2vw,-6px) -11.5vw;
+  background-image:linear-gradient(180deg,transparent 0%,transparent min(12vw,20%),color-mix(in srgb,var(--bg) 7%,transparent) min(20vw,34%),color-mix(in srgb,var(--bg) 25%,transparent) min(30vw,52%),color-mix(in srgb,var(--bg) 58%,transparent) min(41vw,71%),color-mix(in srgb,var(--bg) 87%,transparent) min(51vw,88%),var(--bg) min(58vw,98%),var(--bg) 100%),linear-gradient(180deg,rgba(248,245,241,.36),rgba(248,245,241,.78) 85%,var(--bg)),url('./assets/hero-tzteam-spa-v6.webp');
  }
  html[data-theme=dark] .hero{
-  background-image:linear-gradient(180deg,transparent 24%,color-mix(in srgb,var(--bg) 8%,transparent) 39%,color-mix(in srgb,var(--bg) 24%,transparent) 54%,color-mix(in srgb,var(--bg) 50%,transparent) 70%,color-mix(in srgb,var(--bg) 83%,transparent) 85%,var(--bg) 98%,var(--bg) 100%),linear-gradient(180deg,rgba(13,12,11,.12),rgba(13,12,11,.18) 55%,transparent 100%),url('./assets/hero-tzteam-spa-v6.webp');
+  background-image:linear-gradient(180deg,transparent 0%,transparent min(12vw,20%),color-mix(in srgb,var(--bg) 7%,transparent) min(20vw,34%),color-mix(in srgb,var(--bg) 25%,transparent) min(30vw,52%),color-mix(in srgb,var(--bg) 58%,transparent) min(41vw,71%),color-mix(in srgb,var(--bg) 87%,transparent) min(51vw,88%),var(--bg) min(58vw,98%),var(--bg) 100%),linear-gradient(180deg,rgba(13,12,11,.12),rgba(13,12,11,.18) 55%,transparent 100%),url('./assets/hero-tzteam-spa-v6.webp');
  }
 }
 
