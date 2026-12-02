@@ -1137,6 +1137,25 @@ dialog[id] button.dialog-close:focus-visible,#photoDialog #photoClose.dialog-clo
 }
 
 
+/* Language dropdown: independently blur the photo, not the parent glass layer. */
+.hero .lang-switch{
+ background:none;border-color:transparent;box-shadow:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.hero .lang-switch::before{
+ content:"";position:absolute;inset:-1px;border-radius:999px;pointer-events:none;
+ border:1px solid rgba(255,255,255,.26);
+ background:linear-gradient(145deg,rgba(255,255,255,.07803),rgba(255,255,255,.0162562) 48%,rgba(255,255,255,.0422662));
+ -webkit-backdrop-filter:blur(9px) saturate(145%);backdrop-filter:blur(9px) saturate(145%);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 1px rgba(255,255,255,.08),0 3px 12px rgba(0,0,0,.10);
+}
+.hero .lang-switch .lang-trigger{position:relative;z-index:1}
+.hero .lang-menu{
+ background:linear-gradient(145deg,rgba(255,255,255,.07803),rgba(255,255,255,.0162562) 48%,rgba(255,255,255,.0422662)),rgba(28,22,17,.16);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);
+}
+@media(max-width:760px){.hero .lang-switch::before{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}}
+
 /* Compact service area details — no maps or external scripts. */
 #locationDialog{width:min(410px,calc(100vw - 24px));border-color:var(--line);border-radius:18px;box-shadow:0 16px 48px #0005}
 #locationDialog .location-card{gap:15px;padding:18px}
