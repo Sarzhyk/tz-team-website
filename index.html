@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://images.pexels.com" crossorigin>
 <link rel="dns-prefetch" href="//images.pexels.com">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.60">
+<meta name="tzteam-version" content="13.61">
 <meta name="tz-lead-endpoint" content="">
 <meta name="tz-turnstile-sitekey" content="">
 <title>TZ TEAM — Remonty i wykończenia wnętrz | Warszawa</title>
@@ -1509,14 +1509,17 @@ html[data-theme=dark] .hero .hero-service-label{color:#bfb7ae}
 #kontakt .contact-social .contact{display:flex;align-items:center;justify-content:center;min-height:52px;gap:8px;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 #kontakt .contact-social .contact-symbol{width:27px;height:27px;flex-basis:27px;background:none;border:0}
 #kontakt .contact-social .contact-brand-icon{width:21px;height:21px;fill:currentColor;stroke:none}
-#kontakt .contact-social .contact-messenger .contact-symbol{color:#0866ff}
-#kontakt .contact-social .contact-wa .contact-symbol{color:#25d366}
-#kontakt .contact-social .contact-wa{color:var(--ink);cursor:default;opacity:1;box-shadow:none;text-align:center;font:inherit}
+#kontakt .contact-social a.contact-messenger{background:#0866ff;border-color:#0866ff;color:#fff;box-shadow:none}
+#kontakt .contact-social button.contact-wa{background:#128344;border-color:#128344;color:#fff;cursor:default;opacity:1;box-shadow:none;text-align:center;font:inherit}
+#kontakt .contact-social .contact-messenger .contact-symbol,#kontakt .contact-social .contact-wa .contact-symbol{color:#fff}
+#kontakt .contact-social .contact-copy strong{color:inherit}
+@media(hover:hover){#kontakt .contact-social a.contact-messenger:hover{background:#0759dd;border-color:#0759dd}}
+#kontakt .contact-social button.contact-wa:disabled{opacity:1;-webkit-text-fill-color:#fff}
 #kontakt .contact-social .contact-copy{flex:0 1 auto}
 #kontakt .contact-social .contact-copy strong{font-size:13px;font-weight:600}
 #opinie .review-link .review-facebook-mark{width:27px;height:27px;flex:0 0 27px;background:none;border:0;box-shadow:none;border-radius:0;color:#1877f2}
 #opinie .review-link .review-facebook-mark .contact-brand-icon{width:21px;height:21px;color:#1877f2;fill:currentColor;stroke:none;margin:0}
-@media(hover:hover){#kontakt a.contact-phone:hover{background:#efa967;border-color:#efa967}#kontakt a.contact-mail:hover,#kontakt .contact-social a.contact:hover{border-color:var(--accent)}}
+@media(hover:hover){#kontakt a.contact-phone:hover{background:#efa967;border-color:#efa967}#kontakt a.contact-mail:hover{border-color:var(--accent)}}
 @media(max-width:760px){#kontakt{padding-top:19px;gap:12px}}
 
 /* Slightly richer warm orange for major calls to action. */
