@@ -1296,6 +1296,20 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
  #kalkulator .result .calc-contact-actions>.btn{font-size:12px;padding-inline:5px;gap:4px}
  #kalkulator .calc-heading h2{font-size:18px}
 }
+/* Give the bathroom photo more breathing room before the headline. */
+.hero .topbar .brand{margin-top:clamp(32px,5vw,56px)}
+.hero .hero-body{padding-top:4px}
+.hero .hero-title{font-size:clamp(28px,3.6vw,42px);line-height:1.15;text-wrap:balance}
+@media(min-width:761px){
+ .hero,html[data-theme=dark] .hero{--winter-image-height:min(calc((100vw - 44px) * .49),440px)}
+}
+@media(max-width:760px){
+ .hero .topbar .brand{margin-top:clamp(42px,13vw,64px)}
+ .hero .hero-title{font-size:clamp(24px,6.1vw,30px);line-height:1.17}
+ .hero,html[data-theme=dark] .hero{padding-bottom:12px}
+}
+@media(max-width:350px){.hero .topbar .brand{margin-top:36px}.hero .hero-title{font-size:23px}}
+
 </style>
 </head>
 <body>
@@ -1354,7 +1368,7 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
       <a class="btn secondary" href="#kontakt"><svg class="ico"><use href="#phone"/></svg><span data-pl="Skontaktuj się z nami" data-ua="Зв'язатися з нами">Skontaktuj się z nami</span></a>
     </div>
   </div>
-  <div class="hero-bottom"><div class="hero-note"><strong data-pl="Bezpłatnie" data-ua="Безкоштовно">Bezpłatnie</strong> <span data-pl="· Bez rejestracji" data-ua="· Без реєстрації">· Bez rejestracji</span></div></div>
+  
 </section>
 
 
