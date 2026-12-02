@@ -1367,23 +1367,23 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
  html[data-theme=dark] .hero{background-position:center,center,center top;background-size:auto,auto,100% auto}
 }
 
-/* Dark-stone bathroom: center the tub, preserve its proportions and fade into the page. */
+/* Frame the original photograph from the left so the bath moves right
+   and the vanity leaves the visible frame. No image changes. */
 .hero,html[data-theme=dark] .hero{
- --tz-photo-height:min(100%,calc((100vw - 44px) * .5628),530px);
- background-position:center top,center top,center top;
+ background-position:center,center,left 58%;
  background-repeat:no-repeat;
- background-size:100% var(--tz-photo-height),100% 100%,100% auto;
+ background-size:100% 100%,100% 100%,128% auto;
  background-color:var(--bg);
- background-image:linear-gradient(180deg,transparent 52%,var(--bg) 100%),linear-gradient(180deg,rgba(248,245,241,.36),rgba(248,245,241,.86) 76%,var(--bg)),url('./assets/hero-tzteam-dark-v5.webp');
+ background-image:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--bg) 10%,transparent) 52%,color-mix(in srgb,var(--bg) 38%,transparent) 70%,color-mix(in srgb,var(--bg) 80%,transparent) 88%,var(--bg) 100%),linear-gradient(180deg,rgba(248,245,241,.36),rgba(248,245,241,.78) 85%,var(--bg)),url('./assets/hero-tzteam-dark-v5.webp');
 }
 html[data-theme=dark] .hero{
- background-image:linear-gradient(180deg,transparent 52%,var(--bg) 100%),linear-gradient(180deg,rgba(13,12,11,.12),rgba(13,12,11,.22) 55%,var(--bg) 100%),url('./assets/hero-tzteam-dark-v5.webp');
+ background-image:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--bg) 10%,transparent) 52%,color-mix(in srgb,var(--bg) 38%,transparent) 70%,color-mix(in srgb,var(--bg) 80%,transparent) 88%,var(--bg) 100%),linear-gradient(180deg,rgba(13,12,11,.12),rgba(13,12,11,.18) 55%,transparent 100%),url('./assets/hero-tzteam-dark-v5.webp');
 }
 @media(max-width:760px){
  .hero,html[data-theme=dark] .hero{
-  --tz-photo-height:min(100%,72vw);
+  --tz-photo-height:72vw;
   background-size:100% var(--tz-photo-height),100% 100%,128% auto;
-  background-position:center top,center top,center top;
+  background-position:center top,center top,left top;
  }
 }
 
