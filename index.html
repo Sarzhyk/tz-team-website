@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://images.pexels.com" crossorigin>
 <link rel="dns-prefetch" href="//images.pexels.com">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.69">
+<meta name="tzteam-version" content="13.70">
 <meta name="tz-lead-endpoint" content="">
 <meta name="tz-turnstile-sitekey" content="">
 <title>TZ TEAM — Remonty i wykończenia wnętrz | Warszawa</title>
@@ -1530,6 +1530,15 @@ html[data-theme=dark] .hero .cta .btn.primary,html[data-theme=dark] #kalkulator 
 #kalkulator .result .calc-contact-actions #messengerEstimate .contact-symbol{width:21px;height:21px;flex:0 0 21px}
 #kalkulator .result .calc-contact-actions #messengerEstimate .contact-copy strong{font-size:inherit;font-weight:inherit}
 @media(max-width:350px){#kalkulator .result .calc-contact-actions>:is(#send,#messengerEstimate){font-size:12px;padding-inline:4px;gap:4px}}
+
+/* Matching hero actions: bronze primary and warm graphite secondary. */
+.hero .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px}
+.hero .cta>.btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:48px;padding:8px 12px;border-radius:14px;gap:10px;font-size:14px;font-weight:600;line-height:1.25;text-align:center;box-shadow:none}
+.hero .cta>.btn>.ico{width:24px;height:24px;flex:0 0 24px;stroke-width:1.8}
+html[data-theme=dark] .hero .cta>.btn.secondary{background:#302c27;border:1px solid #51473c;color:#f5f2ee;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-theme=dark] .hero .cta>.btn.secondary>.ico{color:var(--accent)}
+@media(hover:hover){html[data-theme=dark] .hero .cta>.btn.secondary:hover{background:#39332c;border-color:#6c5742}}
+@media(max-width:760px){.hero .cta{grid-template-columns:minmax(0,1fr)}.hero .cta>.btn{height:48px}}
 </style>
 </head>
 <body>
