@@ -1310,19 +1310,25 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
 }
 @media(max-width:350px){.hero .topbar .brand{margin-top:36px}.hero .hero-title{font-size:23px}}
 
-/* Keep the stray right-edge fairy lights outside the hero crop.
-   Preserve the source photograph, colors, gradients and layout. */
+/* Restore the original photo framing, with a slightly wider field of view on phones. */
 @media(max-width:560px){
- .hero{background-position:center,center,center,78% top}
- html[data-theme=dark] .hero{background-position:center,center,78% top}
-}
-@media(min-width:561px) and (max-width:760px){
- .hero{background-position:center,center,center,left top;background-size:auto,auto,auto,105.5% auto}
- html[data-theme=dark] .hero{background-position:center,center,left top;background-size:auto,auto,105.5% auto}
+ .hero,html[data-theme=dark] .hero{
+  --hero-mobile-lift:clamp(94px,27vw,120px);
+ }
 }
 @media(min-width:761px){
- .hero{background-position:center,center,center,left top;background-size:auto,auto,auto,105.5% auto}
- html[data-theme=dark] .hero{background-position:center,center,left top;background-size:auto,auto,105.5% auto}
+ .hero .hero-title{max-width:66%;font-size:clamp(28px,3.6vw,42px);text-wrap:wrap}
+}
+/* Identical neutral frosted glass on desktop and mobile.
+   Avoid a second saturated backdrop on the selected language. */
+.hero .lang-switch::before{
+ -webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important;
+}
+.hero .lang-switch .lang-trigger,.hero .lang-menu button[aria-pressed=true]{
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.hero .lang-menu{
+ -webkit-backdrop-filter:blur(22px)!important;backdrop-filter:blur(22px)!important;
 }
 
 </style>
