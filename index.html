@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://images.pexels.com" crossorigin>
 <link rel="dns-prefetch" href="//images.pexels.com">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.82">
+<meta name="tzteam-version" content="13.83">
 <meta name="tz-lead-endpoint" content="">
 <meta name="tz-turnstile-sitekey" content="">
 <title>TZ TEAM — Remonty i wykończenia wnętrz | Warszawa</title>
@@ -29,7 +29,7 @@
 
 <style>
 :root{--bg:#f4f0ea;--card:#ffffff;--ink:#22201d;--muted:#6d675f;--line:#e5ded6;--accent:#c58b52;--accent-2:#85552f;--shadow:0 10px 28px rgba(68,43,20,.08);--radius:24px;--max:1080px;color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
-html[data-theme=dark]{--bg:#1c1a18;--card:#25221f;--ink:#f5f2ee;--muted:#b9b0a6;--line:#40372e;--accent:#c58b52;--accent-2:#b37b46;--shadow:0 12px 30px rgba(0,0,0,.28);color-scheme:dark}
+html[data-theme=dark]{--bg:#1c1a18;--card:#25221f;--ink:#fafafa;--muted:#b9b0a6;--line:#40372e;--accent:#c58b52;--accent-2:#b37b46;--shadow:0 12px 30px rgba(0,0,0,.28);color-scheme:dark}
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink)} img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button,input{font:inherit;color:inherit} button{cursor:pointer;background:none;border:0} .wrap{max-width:var(--max);margin:0 auto;padding:20px} .page{display:grid;gap:28px}
 .hero{position:relative;overflow:hidden;border-radius:32px;min-height:660px;background:
 linear-gradient(180deg,rgba(248,245,241,.14) 0%, rgba(248,245,241,.78) 50%, rgba(248,245,241,.98) 78%),
@@ -1575,6 +1575,15 @@ html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .conta
 /* Calculator Messenger: muted blue filled mark with white lightning. */
 #kalkulator #messengerEstimate .contact-brand-icon path:first-child{fill:#356fcc;stroke:none}
 #kalkulator #messengerEstimate .contact-brand-icon path:last-child{fill:#fff;stroke:none}
+
+/* Readability hierarchy: neutral near-white for primary content,
+   warm muted grey for descriptions, hints and secondary actions. */
+html[data-theme=dark] :is(.hero h1,.section h2,.section h3,.modal-head h3,.service h3,.review-author strong,.project-facts-grid strong){color:var(--ink)}
+html[data-theme=dark] #kalkulator :is(.v12-name,.v12-label,.field-title,.calc-subheading,.property-type legend,.price-field-copy,.mount-sub>summary,.estimate-caption){color:var(--ink)}
+html[data-theme=dark] #kalkulator :is(.price-field-copy small,.v12-note,.v12-field small,.calc-heading p,.hint,.calc-save-note,.opt small){color:var(--muted)}
+html[data-theme=dark] #kalkulator .price-field-copy .price-unit{color:var(--accent)}
+html[data-theme=dark] .review-content p{color:var(--ink)}
+html[data-theme=dark] :is(.lead,.section-sub,.hero-note,.contact-intro,.review-author small,.project-facts p,.project-copy p,.lead-info,.footer-region){color:var(--muted)}
 </style>
 </head>
 <body>
