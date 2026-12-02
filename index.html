@@ -1331,6 +1331,22 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
  -webkit-backdrop-filter:blur(22px)!important;backdrop-filter:blur(22px)!important;
 }
 
+/* Transfer the spare space after the contact CTA to the photo above the logo.
+   Keep the next section at the same vertical position and preserve the image crop. */
+.hero .topbar .brand{margin-top:calc(clamp(32px,5vw,56px) + 14px)}
+.hero+#realizacje{margin-top:-29px}
+@media(max-width:760px){
+ .hero .topbar .brand{margin-top:calc(clamp(42px,13vw,64px) + 14px)}
+ .hero,html[data-theme=dark] .hero{--hero-mobile-lift:calc(clamp(65px,20vw,90px) + 14px)}
+}
+@media(max-width:560px){
+ .hero,html[data-theme=dark] .hero{--hero-mobile-lift:calc(clamp(94px,27vw,120px) + 14px)}
+}
+@media(max-width:350px){
+ .hero .topbar .brand{margin-top:50px}
+ .hero+#realizacje{margin-top:-25px}
+}
+
 </style>
 </head>
 <body>
