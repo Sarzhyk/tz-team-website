@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#22201e">
+<meta name="theme-color" content="#1f1d1b">
 <link rel="icon" type="image/svg+xml" href="./assets/logo-refined.svg?v=2" sizes="any">
 <link rel="preload" as="image" href="./assets/hero-tzteam-spa-v6.webp" fetchpriority="high">
 <link rel="preconnect" href="https://images.pexels.com" crossorigin>
 <link rel="dns-prefetch" href="//images.pexels.com">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.49">
+<meta name="tzteam-version" content="13.50">
 <meta name="tz-lead-endpoint" content="">
 <meta name="tz-turnstile-sitekey" content="">
 <title>TZ TEAM — Remonty i wykończenia wnętrz | Warszawa</title>
@@ -29,7 +29,7 @@
 
 <style>
 :root{--bg:#f4f0ea;--card:#ffffff;--ink:#22201d;--muted:#6d675f;--line:#e5ded6;--accent:#d6803d;--accent-2:#bf5d20;--shadow:0 10px 28px rgba(68,43,20,.08);--radius:24px;--max:1080px;color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
-html[data-theme=dark]{--bg:#22201e;--card:#2b2825;--ink:#f5f2ee;--muted:#b9b0a6;--line:#423c35;--accent:#f09a53;--accent-2:#d97730;--shadow:0 12px 30px rgba(0,0,0,.28);color-scheme:dark}
+html[data-theme=dark]{--bg:#1f1d1b;--card:#272421;--ink:#f5f2ee;--muted:#b9b0a6;--line:#3b3630;--accent:#f09a53;--accent-2:#d97730;--shadow:0 12px 30px rgba(0,0,0,.28);color-scheme:dark}
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink)} img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button,input{font:inherit;color:inherit} button{cursor:pointer;background:none;border:0} .wrap{max-width:var(--max);margin:0 auto;padding:20px} .page{display:grid;gap:28px}
 .hero{position:relative;overflow:hidden;border-radius:32px;min-height:660px;background:
 linear-gradient(180deg,rgba(248,245,241,.14) 0%, rgba(248,245,241,.78) 50%, rgba(248,245,241,.98) 78%),
@@ -293,7 +293,7 @@ html{color-scheme:dark}
 /* v13.6 — integrate service directions into the hero, without a separate section */
 .hero .lead{margin:0 0 12px;max-width:560px}
 .hero-services{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;list-style:none;padding:0;margin:0 0 3px;max-width:570px}
-.hero-services li{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid rgba(233,163,101,.20);border-radius:999px;background:rgba(34,32,30,.25);font-size:12px;font-weight:500;line-height:1.3;color:var(--ink);white-space:nowrap}
+.hero-services li{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid rgba(233,163,101,.20);border-radius:999px;background:rgba(31,29,27,.25);font-size:12px;font-weight:500;line-height:1.3;color:var(--ink);white-space:nowrap}
 .hero-services .ico{color:var(--accent);width:15px;height:15px;stroke-width:1.7}
 .hero .cta{margin-top:14px}
 @media(max-width:760px){.hero .lead{margin-bottom:10px;line-height:1.5}.hero-services{gap:6px;margin-bottom:1px}.hero-services li{padding:5px 8px;font-size:11px;gap:5px}.hero-services .ico{width:14px;height:14px}.hero .cta{margin-top:12px}}
@@ -302,7 +302,7 @@ html{color-scheme:dark}
 
 /* v13.7 — service links open the corresponding calculator sections */
 .hero-services li{padding:0;border:0;border-radius:999px;background:none}
-.hero-services a{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;min-height:34px;border:1px solid rgba(233,163,101,.27);border-radius:999px;background:rgba(34,32,30,.25);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.hero-services a{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;min-height:34px;border:1px solid rgba(233,163,101,.27);border-radius:999px;background:rgba(31,29,27,.25);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
 .hero-services a:active{background:rgba(233,163,101,.13);border-color:var(--accent)}
 .hero-services a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(hover:hover){.hero-services a:hover{border-color:var(--accent);background:rgba(233,163,101,.1)}}
@@ -469,7 +469,7 @@ html[data-theme=dark] .hero::before{
 }
 html[data-theme=dark] .hero::after{
  content:"";position:absolute;left:0;right:0;bottom:0;height:64px;
- background:linear-gradient(to bottom,transparent 0%,rgba(34,32,30,.45) 48%,var(--bg) 100%);
+ background:linear-gradient(to bottom,transparent 0%,rgba(31,29,27,.45) 48%,var(--bg) 100%);
  pointer-events:none;z-index:0;
 }
 @media(max-width:760px){
@@ -580,7 +580,7 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 .topbar{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;column-gap:12px;row-gap:5px;align-items:center}
 .topbar .brand{grid-column:1;grid-row:1/3;align-self:center}
 .topbar .controls{grid-column:2;grid-row:1;justify-self:end;align-self:center}
-.topbar .service-area{grid-column:2;grid-row:2;justify-self:start;align-self:end;order:initial;display:inline-flex;align-items:center;gap:6px;margin:0 0 2px;padding:5px 8px;border:1px solid rgba(233,163,101,.22);border-radius:999px;background:rgba(34,32,30,.28);color:var(--ink);font-size:12px;font-weight:500;line-height:1.3;white-space:nowrap}
+.topbar .service-area{grid-column:2;grid-row:2;justify-self:start;align-self:end;order:initial;display:inline-flex;align-items:center;gap:6px;margin:0 0 2px;padding:5px 8px;border:1px solid rgba(233,163,101,.22);border-radius:999px;background:rgba(31,29,27,.28);color:var(--ink);font-size:12px;font-weight:500;line-height:1.3;white-space:nowrap}
 .topbar .service-area .ico{width:16px;height:16px;flex:none;color:var(--accent)}
 @media(max-width:760px){.topbar{column-gap:8px;row-gap:4px}.topbar .service-area{font-size:11px;padding:4px 7px;margin-bottom:0;gap:5px}.topbar .service-area .ico{width:15px;height:15px}}
 @media(max-width:350px){.topbar{column-gap:6px}.topbar .service-area{font-size:10px;padding:4px 5px;gap:4px}}
@@ -588,7 +588,7 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 
 /* v13.24 — smaller, more opaque location label and tighter hero spacing */
 .hero{gap:12px}
-.topbar .service-area{gap:4px;padding:3px 7px;margin:0;transform:translateY(3px);font-size:11px;line-height:1.25;font-weight:550;background:rgba(34,32,30,.72);border-color:rgba(233,163,101,.28);color:var(--ink)}
+.topbar .service-area{gap:4px;padding:3px 7px;margin:0;transform:translateY(3px);font-size:11px;line-height:1.25;font-weight:550;background:rgba(31,29,27,.72);border-color:rgba(233,163,101,.28);color:var(--ink)}
 .topbar .service-area .ico{width:13px;height:13px}
 @media(max-width:760px){.hero{gap:7px}.topbar .service-area{font-size:10px;padding:3px 6px;gap:4px}.topbar .service-area .ico{width:12px;height:12px}}
 @media(max-width:350px){.topbar .service-area{font-size:10px;padding:3px 5px}}
@@ -616,7 +616,7 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 /* v13.27 — location belongs to the compact service shortcuts */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .topbar .controls{display:flex;flex-direction:row;align-items:center;justify-content:flex-end}
-.hero-services .location-tag{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:29px;padding:4px 8px;border:1px solid rgba(233,163,101,.27);border-radius:999px;background:rgba(34,32,30,.25);color:var(--ink);font:inherit;line-height:1.3;white-space:nowrap;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.hero-services .location-tag{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:29px;padding:4px 8px;border:1px solid rgba(233,163,101,.27);border-radius:999px;background:rgba(31,29,27,.25);color:var(--ink);font:inherit;line-height:1.3;white-space:nowrap;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
 .hero-services .location-tag::after{content:"";position:absolute;inset:-2px;pointer-events:auto}
 .hero-services .location-tag:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .hero-services .location-tag:active{background:rgba(233,163,101,.13);border-color:var(--accent)}
@@ -770,12 +770,12 @@ html[data-theme=dark] .hero{padding-bottom:15px}
 #realizacje .project-nav button:disabled{opacity:.26;cursor:default}
 #realizacje #projectIndex{display:flex;align-items:center;justify-content:center;gap:4px;min-width:29px;font-size:12px;font-weight:400;color:var(--muted)}
 #realizacje #projectIndex strong{font-weight:650;color:var(--accent)}
-#realizacje .gallery-zoom{top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(34,32,30,.66);backdrop-filter:blur(5px);color:#fff}
+#realizacje .gallery-zoom{top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(31,29,27,.66);backdrop-filter:blur(5px);color:#fff}
 #realizacje .gallery-zoom .ico{width:15px;height:15px;stroke-width:1.7}
-#realizacje .project-photo-count{bottom:8px;left:8px;gap:4px;padding:4px 7px;border-radius:999px;background:rgba(34,32,30,.68);backdrop-filter:blur(5px);font-size:10px;line-height:1.4;font-weight:500}
+#realizacje .project-photo-count{bottom:8px;left:8px;gap:4px;padding:4px 7px;border-radius:999px;background:rgba(31,29,27,.68);backdrop-filter:blur(5px);font-size:10px;line-height:1.4;font-weight:500}
 #realizacje .project-photo-count .ico{width:13px;height:13px;stroke-width:1.6}
 #realizacje .project-detail .ico{width:15px;height:15px;stroke-width:1.7}
-@media(hover:hover){#realizacje .project-nav button:not(:disabled):hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}#realizacje .project-cover:hover .gallery-zoom{background:rgba(34,32,30,.9)}}
+@media(hover:hover){#realizacje .project-nav button:not(:disabled):hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}#realizacje .project-cover:hover .gallery-zoom{background:rgba(31,29,27,.9)}}
 @media(max-width:760px){#realizacje .project-nav button{width:36px;height:40px}#realizacje .project-nav{gap:1px}}
 @media(max-width:350px){#realizacje .project-nav button{width:30px}}
 
@@ -991,10 +991,10 @@ dialog[id] button.dialog-close:focus-visible,#photoDialog #photoClose.dialog-clo
 /* Header-free gallery: controls float on the image, details remain below. */
 #photoDialog .photo-stage{position:relative}
 #photoDialog .photo-overlay{position:absolute;top:7px;left:7px;right:7px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none;z-index:2}
-#photoDialog .photo-overlay .photo-project-nav{display:flex;align-items:center;gap:2px;width:auto;padding:1px 3px;background:rgba(34,32,30,.72);border:1px solid rgba(255,255,255,.15);border-radius:999px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);pointer-events:auto}
+#photoDialog .photo-overlay .photo-project-nav{display:flex;align-items:center;gap:2px;width:auto;padding:1px 3px;background:rgba(31,29,27,.72);border:1px solid rgba(255,255,255,.15);border-radius:999px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);pointer-events:auto}
 #photoDialog .photo-overlay .photo-project-nav button{width:34px;height:36px;min-height:36px;flex:0 0 34px;color:var(--accent)}
 #photoDialog .photo-overlay #photoProjectCount{font-size:11px;color:#fff}
-#photoDialog .photo-overlay #photoClose.dialog-close{pointer-events:auto;flex:0 0 40px;width:40px;height:40px;min-width:40px;min-height:40px;border-radius:11px;background:rgba(34,32,30,.72);border:1px solid rgba(255,255,255,.15);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#photoDialog .photo-overlay #photoClose.dialog-close{pointer-events:auto;flex:0 0 40px;width:40px;height:40px;min-width:40px;min-height:40px;border-radius:11px;background:rgba(31,29,27,.72);border:1px solid rgba(255,255,255,.15);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 #photoDialog .photo-info{gap:5px}
 #photoDialog .photo-info #photoTitle{margin:0;font-size:14px;line-height:1.3;font-weight:650;color:var(--ink)}
 #photoDialog .photo-facebook-mark{width:30px;height:30px;flex:none;border:0;border-radius:8px;background:#1877f2;color:#fff;font:bold 25px/1 Arial,sans-serif;box-shadow:none;display:grid;place-items:center}
@@ -1018,11 +1018,11 @@ dialog[id] button.dialog-close:focus-visible,#photoDialog #photoClose.dialog-clo
 #photoDialog .photo-stage{position:relative;height:clamp(180px,calc(100dvh - 190px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),560px);grid-template: minmax(0,1fr)/minmax(0,1fr);overflow:hidden}
 #photoDialog #photoLarge{width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center;margin:0;border-radius:0;transition:none}
 #photoDialog .photo-overlay{top:8px;left:8px;right:8px;align-items:center;gap:8px}
-#photoDialog .photo-overlay .photo-project-nav{flex:0 0 auto;width:max-content;max-width:calc(100% - 44px);min-width:0;gap:1px;padding:1px 2px;justify-content:center;background:rgba(34,32,30,.58);border:1px solid rgba(255,255,255,.19);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#photoDialog .photo-overlay .photo-project-nav{flex:0 0 auto;width:max-content;max-width:calc(100% - 44px);min-width:0;gap:1px;padding:1px 2px;justify-content:center;background:rgba(31,29,27,.58);border:1px solid rgba(255,255,255,.19);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 #photoDialog .photo-overlay .photo-project-nav button{flex:0 0 29px;width:29px;min-width:29px;height:29px;min-height:29px;padding:0;display:grid;place-items:center}
 #photoDialog .photo-overlay .photo-project-nav .ico{width:13px;height:13px}
 #photoDialog .photo-overlay #photoProjectCount{flex:0 0 auto;width:auto;white-space:nowrap;font-size:11px;font-weight:650;line-height:1.2;letter-spacing:0;margin:0}
-#photoDialog .photo-overlay #photoClose.dialog-close{position:relative;flex:0 0 32px;width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border-radius:9px;background:rgba(34,32,30,.58)}
+#photoDialog .photo-overlay #photoClose.dialog-close{position:relative;flex:0 0 32px;width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border-radius:9px;background:rgba(31,29,27,.58)}
 #photoDialog .photo-overlay #photoClose.dialog-close::after{content:"";position:absolute;inset:-5px}
 #photoDialog .photo-overlay #photoClose.dialog-close .ico{width:15px;height:15px}
 #photoDialog .photo-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;min-height:78px}
@@ -1062,7 +1062,7 @@ dialog[id] button.dialog-close:focus-visible,#photoDialog #photoClose.dialog-clo
 #realizacje .project-copy h3{font-size:17px;font-weight:650;line-height:1.3;letter-spacing:-.015em}
 #realizacje .project-copy p{font-size:13px;line-height:1.5}
 #realizacje .project-detail{min-height:40px;margin-top:auto;border-top:0;padding:8px 0 0;font-weight:550;font-size:12px}
-#realizacje .project-photo-count{background:rgba(34,32,30,.64);border-radius:7px}
+#realizacje .project-photo-count{background:rgba(31,29,27,.64);border-radius:7px}
 #realizacje .project-nav button{width:36px;height:40px}
 #kalkulator{border-color:rgba(255,255,255,.12);border-radius:20px;box-shadow:none}
 #kalkulator .calc-heading{background:var(--card);border-bottom:1px solid var(--line);padding:18px 20px;gap:12px}
@@ -1122,7 +1122,7 @@ dialog[id] button.dialog-close:focus-visible,#photoDialog #photoClose.dialog-clo
  .hero .btn.secondary{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(26,24,22,.88)}
  .hero .lang-switch{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
  .hero .lang-switch .lang-trigger,.hero .lang-menu button[aria-pressed=true]{-webkit-backdrop-filter:none;backdrop-filter:none}
- #realizacje .gallery-zoom,#realizacje .project-photo-count{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(34,32,30,.82)}
+ #realizacje .gallery-zoom,#realizacje .project-photo-count{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(31,29,27,.82)}
  #realizacje .project-card,#opinie .review-card{box-shadow:none}
 }
 
@@ -1377,7 +1377,7 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
  background-image:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--bg) 10%,transparent) 52%,color-mix(in srgb,var(--bg) 38%,transparent) 70%,color-mix(in srgb,var(--bg) 80%,transparent) 88%,var(--bg) 100%),linear-gradient(180deg,rgba(248,245,241,.36),rgba(248,245,241,.78) 85%,var(--bg)),url('./assets/hero-tzteam-spa-v6.webp');
 }
 html[data-theme=dark] .hero{
- background-image:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--bg) 10%,transparent) 52%,color-mix(in srgb,var(--bg) 38%,transparent) 70%,color-mix(in srgb,var(--bg) 80%,transparent) 88%,var(--bg) 100%),linear-gradient(180deg,rgba(13,12,11,.096),rgba(13,12,11,.144) 55%,transparent 100%),url('./assets/hero-tzteam-spa-v6.webp');
+ background-image:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--bg) 10%,transparent) 52%,color-mix(in srgb,var(--bg) 38%,transparent) 70%,color-mix(in srgb,var(--bg) 80%,transparent) 88%,var(--bg) 100%),linear-gradient(180deg,rgba(13,12,11,.106),rgba(13,12,11,.158) 55%,transparent 100%),url('./assets/hero-tzteam-spa-v6.webp');
 }
 /* Mobile only: lift the photo above the ceiling line and complete the fade before the image edge. */
 @media(max-width:760px){
@@ -1387,7 +1387,7 @@ html[data-theme=dark] .hero{
   background-image:linear-gradient(180deg,transparent 0%,transparent min(12vw,20%),color-mix(in srgb,var(--bg) 7%,transparent) min(20vw,34%),color-mix(in srgb,var(--bg) 25%,transparent) min(30vw,52%),color-mix(in srgb,var(--bg) 58%,transparent) min(41vw,71%),color-mix(in srgb,var(--bg) 87%,transparent) min(51vw,88%),var(--bg) min(58vw,98%),var(--bg) 100%),linear-gradient(180deg,rgba(248,245,241,.36),rgba(248,245,241,.78) 85%,var(--bg)),url('./assets/hero-tzteam-spa-v6.webp');
  }
  html[data-theme=dark] .hero{
-  background-image:linear-gradient(180deg,transparent 0%,transparent min(12vw,20%),color-mix(in srgb,var(--bg) 7%,transparent) min(20vw,34%),color-mix(in srgb,var(--bg) 25%,transparent) min(30vw,52%),color-mix(in srgb,var(--bg) 58%,transparent) min(41vw,71%),color-mix(in srgb,var(--bg) 87%,transparent) min(51vw,88%),var(--bg) min(58vw,98%),var(--bg) 100%),linear-gradient(180deg,rgba(13,12,11,.096),rgba(13,12,11,.144) 55%,transparent 100%),url('./assets/hero-tzteam-spa-v6.webp');
+  background-image:linear-gradient(180deg,transparent 0%,transparent min(12vw,20%),color-mix(in srgb,var(--bg) 7%,transparent) min(20vw,34%),color-mix(in srgb,var(--bg) 25%,transparent) min(30vw,52%),color-mix(in srgb,var(--bg) 58%,transparent) min(41vw,71%),color-mix(in srgb,var(--bg) 87%,transparent) min(51vw,88%),var(--bg) min(58vw,98%),var(--bg) 100%),linear-gradient(180deg,rgba(13,12,11,.106),rgba(13,12,11,.158) 55%,transparent 100%),url('./assets/hero-tzteam-spa-v6.webp');
  }
 }
 
