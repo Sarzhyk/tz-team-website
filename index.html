@@ -1310,6 +1310,21 @@ footer .footer-region{font-size:11px;line-height:1.5;margin:0 0 7px;color:var(--
 }
 @media(max-width:350px){.hero .topbar .brand{margin-top:36px}.hero .hero-title{font-size:23px}}
 
+/* Keep the stray right-edge fairy lights outside the hero crop.
+   Preserve the source photograph, colors, gradients and layout. */
+@media(max-width:560px){
+ .hero{background-position:center,center,center,78% top}
+ html[data-theme=dark] .hero{background-position:center,center,78% top}
+}
+@media(min-width:561px) and (max-width:760px){
+ .hero{background-position:center,center,center,left top;background-size:auto,auto,auto,105.5% auto}
+ html[data-theme=dark] .hero{background-position:center,center,left top;background-size:auto,auto,105.5% auto}
+}
+@media(min-width:761px){
+ .hero{background-position:center,center,center,left top;background-size:auto,auto,auto,105.5% auto}
+ html[data-theme=dark] .hero{background-position:center,center,left top;background-size:auto,auto,105.5% auto}
+}
+
 </style>
 </head>
 <body>
