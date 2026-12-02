@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://images.pexels.com" crossorigin>
 <link rel="dns-prefetch" href="//images.pexels.com">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.44">
+<meta name="tzteam-version" content="13.45">
 <meta name="tz-lead-endpoint" content="">
 <meta name="tz-turnstile-sitekey" content="">
 <title>TZ TEAM — Remonty i wykończenia wnętrz | Warszawa</title>
@@ -1444,7 +1444,7 @@ html[data-theme=dark] .hero{
 /* Informational service labels: no pills, no interactive affordance, one compact line. */
 .hero .hero-services{column-gap:clamp(6px,2vw,14px);row-gap:3px;align-items:center;max-width:100%}
 .hero .hero-services li:not(.hero-location-row){min-width:0;padding:0;border:0;background:none;border-radius:0;flex:0 0 auto;font-size:12px;font-weight:550}
-.hero .hero-service-label{display:inline-flex;align-items:center;gap:5px;min-height:26px;line-height:1.25;color:var(--ink);letter-spacing:-.015em;font-family:inherit;font-weight:550;cursor:default}
+.hero .hero-service-label{display:inline-flex;align-items:center;gap:5px;min-height:26px;line-height:1.25;color:color-mix(in srgb,var(--ink) 68%,var(--muted));letter-spacing:-.015em;font-family:inherit;font-weight:500;cursor:default}
 .hero .hero-service-label .ico{width:15px;height:15px;flex:none;color:var(--accent)}
 @media(max-width:760px){
  .hero .hero-services{column-gap:clamp(4px,1.65vw,10px);row-gap:1px}
@@ -1464,6 +1464,8 @@ html[data-theme=dark] .hero{
  .hero .hero-services .location-tag{min-height:29px;gap:6px}
 }
 
+.hero .hero-service-label .ico{color:color-mix(in srgb,var(--accent) 82%,var(--muted))}
+html[data-theme=dark] .hero .hero-service-label{color:#bfb7ae}
 </style>
 </head>
 <body>
