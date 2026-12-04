@@ -1820,6 +1820,28 @@ html[data-theme=dark] #kontakt .contact-social .contact-copy strong{font-size:13
  }
 }
 
+
+/* Consistent interface typography — native modern sans, no third-party requests. */
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-synthesis:none}
+button,input,select,textarea{font-family:inherit}
+
+/* Shared TZ TEAM language control — bronze architectural frame and dropdown. */
+html[data-theme] .hero .lang-switch{box-sizing:border-box!important;width:68px!important;flex:0 0 68px!important;height:44px!important;padding:0!important;border:1px solid transparent!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme] .hero .lang-switch::before{content:"";position:absolute;inset:-1px;border:1px solid rgba(197,139,82,.53)!important;border-radius:4px!important;background:rgba(23,22,21,.78)!important;box-shadow:none!important;backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important;pointer-events:none}
+html[data-theme] .hero .lang-switch .lang-trigger{position:relative;display:flex!important;align-items:center;justify-content:center;gap:6px;width:100%!important;height:100%!important;min-height:42px!important;padding:0 5px!important;border:0!important;border-radius:3px!important;background:transparent!important;box-shadow:none!important;color:#e1ac77!important;font:650 14px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:.035em;text-shadow:none!important;cursor:pointer;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme] .hero .lang-switch .lang-trigger::after{content:"";display:block;width:6px;height:6px;flex:0 0 6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transform-origin:center;pointer-events:none}
+html[data-theme] .hero .lang-switch .lang-trigger[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+html[data-theme] .hero .lang-switch .lang-menu{box-sizing:border-box!important;position:absolute;top:calc(100% + 5px);right:-1px!important;width:68px!important;display:grid;gap:3px;padding:3px!important;border:1px solid rgba(197,139,82,.53)!important;border-radius:4px!important;background:#26231f!important;box-shadow:0 8px 20px rgba(0,0,0,.22)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform-origin:top center}
+html[data-theme] .hero .lang-switch .lang-menu[hidden]{display:none!important}
+html[data-theme] .hero .lang-switch .lang-menu button{box-sizing:border-box!important;position:relative;width:100%!important;height:44px!important;min-height:44px!important;padding:0!important;border:1px solid transparent!important;border-radius:2px!important;background:transparent!important;box-shadow:none!important;color:#ede8e3!important;font:600 14px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme] .hero .lang-switch .lang-menu button[aria-pressed=true]{background:rgba(197,139,82,.12)!important;border-color:rgba(197,139,82,.24)!important;color:#e1ac77!important}
+html[data-theme] .hero .lang-switch .lang-menu button[aria-pressed=true]::before{content:"";position:absolute;left:2px;top:9px;bottom:9px;width:2px;background:#c58b52;pointer-events:none}
+html[data-theme] .hero .lang-switch button:focus-visible{outline:2px solid #e1ac77!important;outline-offset:-3px}
+@media(hover:hover){html[data-theme] .hero .lang-switch:hover::before{border-color:#c58b52!important}html[data-theme] .hero .lang-switch .lang-menu button:hover{background:rgba(197,139,82,.10)!important}}
+@media(prefers-reduced-motion:no-preference){@keyframes tzLangArchitecturalOpen{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}html[data-theme] .hero .lang-switch .lang-menu:not([hidden]){animation:tzLangArchitecturalOpen .19s ease-out both}html[data-theme] .hero .lang-switch .lang-trigger::after{transition:transform .18s ease}html[data-theme] .hero .lang-switch::before,html[data-theme] .hero .lang-switch .lang-menu button{transition:background-color .18s,border-color .18s}}
+@media(prefers-reduced-motion:reduce){html[data-theme] .hero .lang-switch .lang-menu,html[data-theme] .hero .lang-switch .lang-trigger::after{animation:none!important;transition:none!important}}
+
+
 </style>
 </head>
 <body>
