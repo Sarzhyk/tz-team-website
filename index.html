@@ -1717,6 +1717,109 @@ html[data-theme=dark] :is(.hero,#realizacje,#kalkulator,#kontakt) :is(a,button):
  outline:2px solid var(--accent);outline-offset:3px;
 }
 
+
+/* TZ TEAM — architectural section rhythm and compact contact area.
+   CSS-only follow-up: preserve forms, values, localized text and links. */
+html[data-theme=dark] #kalkulator,
+html[data-theme=dark] #opinie,
+html[data-theme=dark] #kontakt{
+ border:0;border-top:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));
+ border-radius:0;background:transparent;box-shadow:none;
+}
+html[data-theme=dark] #kalkulator{gap:0;overflow:visible}
+html[data-theme=dark] #kalkulator .calc-heading{
+ padding:16px 0 12px;background:transparent;border:0;gap:10px;align-items:flex-start;
+}
+html[data-theme=dark] #kalkulator .calc-heading-icon,
+html[data-theme=dark] #kontakt .contact-heading-icon{
+ background:transparent;color:var(--accent);border:1px solid rgba(197,139,82,.28);
+ border-radius:3px;width:32px;height:32px;flex:0 0 32px;margin-top:0;
+}
+html[data-theme=dark] #kalkulator .calc-heading-icon .ico,
+html[data-theme=dark] #kontakt .contact-heading-icon .ico{width:18px;height:18px}
+html[data-theme=dark] #kalkulator .calc-heading h2,
+html[data-theme=dark] #opinie .review-head h2,
+html[data-theme=dark] #kontakt .contact-heading h2{
+ font-size:clamp(23px,3vw,30px);font-weight:650;letter-spacing:-.025em;line-height:1.2;
+}
+html[data-theme=dark] #kalkulator .calc-heading-copy,
+html[data-theme=dark] #opinie .review-head>div,
+html[data-theme=dark] #kontakt .contact-heading-copy{position:relative;min-width:0}
+html[data-theme=dark] #kalkulator .calc-heading-copy::before,
+html[data-theme=dark] #opinie .review-head>div::before,
+html[data-theme=dark] #kontakt .contact-heading-copy::before{
+ content:"";display:block;width:38px;height:2px;margin-bottom:8px;background:var(--accent);
+ transform-origin:left center;pointer-events:none;
+}
+html[data-theme=dark] #kalkulator .calc-wrap{
+ padding:14px;gap:14px;border:1px solid rgba(197,139,82,.21);border-radius:4px;background:var(--card);
+}
+html[data-theme=dark] #kalkulator .v12-form{min-width:0}
+html[data-theme=dark] #kalkulator .v12-form>.area-open{border-radius:4px;min-height:44px}
+html[data-theme=dark] #kalkulator .area-open-icon{border-radius:3px}
+html[data-theme=dark] #kalkulator .property-type .opt>span{border-radius:4px}
+html[data-theme=dark] #kalkulator .v12-category[open]{
+ border-radius:4px;border-color:rgba(197,139,82,.25);box-shadow:none;
+}
+html[data-theme=dark] #kalkulator .v12-category>summary{border-radius:3px}
+html[data-theme=dark] #kalkulator .v12-category .v12-body{border-radius:0}
+html[data-theme=dark] #kalkulator :is(.mount-sub,.price-field input:not([type=checkbox]):not([type=radio])){border-radius:4px}
+html[data-theme=dark] #kalkulator .result .price{border-radius:4px}
+html[data-theme=dark] #opinie{padding:16px 0 0;gap:12px}
+html[data-theme=dark] #opinie .review-head{padding:0}
+html[data-theme=dark] #opinie .review-card{border:1px solid rgba(197,139,82,.20);border-radius:4px}
+html[data-theme=dark] #opinie .review-photo{overflow:hidden;border-radius:0}
+html[data-theme=dark] #opinie .review-tag{border-radius:3px}
+html[data-theme=dark] #opinie .review-link{border-radius:4px;background:transparent;border-color:rgba(197,139,82,.24);min-height:44px}
+html[data-theme=dark] #kontakt{padding:16px 0 0;gap:10px}
+html[data-theme=dark] #kontakt>.contact-heading{gap:9px}
+html[data-theme=dark] #kontakt .contact-intro{margin:3px 0 0;font-size:13.8px;line-height:1.35}
+html[data-theme=dark] #kontakt .contacts{gap:6px}
+html[data-theme=dark] #kontakt a.contact-phone{
+ min-height:48px;padding:6px 10px;gap:8px;border-radius:4px;box-shadow:none;
+ background:rgba(197,139,82,.09);border-color:var(--accent);color:var(--ink);
+}
+html[data-theme=dark] #kontakt a.contact-phone .contact-copy strong{font-size:17.25px;font-weight:700;color:var(--ink)}
+html[data-theme=dark] #kontakt a.contact-phone .contact-sub{font-size:12px;line-height:1.15;margin:0;font-weight:500;color:var(--muted)}
+html[data-theme=dark] #kontakt a.contact-phone :is(.contact-symbol,.contact-chevron){color:var(--accent)}
+html[data-theme=dark] #kontakt a.contact-phone .contact-symbol .ico{width:20px;height:20px}
+html[data-theme=dark] #kontakt a.contact-mail{min-height:44px;padding:6px 10px;gap:8px;border-radius:4px}
+html[data-theme=dark] #kontakt a.contact-mail .contact-copy strong{font-size:14.95px}
+html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail) .contact-symbol{width:24px;height:24px;flex-basis:24px}
+html[data-theme=dark] #kontakt .contact-chevron{width:14px;height:14px}
+html[data-theme=dark] #kontakt .contact-social{gap:6px}
+html[data-theme=dark] #kontakt .contact-social .contact{min-height:44px;padding:5px 7px;gap:6px;border-radius:4px}
+html[data-theme=dark] #kontakt .contact-social .contact-symbol{width:20px;height:20px;flex-basis:20px}
+html[data-theme=dark] #kontakt .contact-social .contact-brand-icon{width:18px;height:18px}
+html[data-theme=dark] #kontakt .contact-social .contact-copy strong{font-size:13.8px}
+@media(min-width:761px){
+ html[data-theme=dark] #kontakt .contacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-theme=dark] #kontakt .contact-social{grid-column:1/-1}
+}
+@media(max-width:760px){
+ html[data-theme=dark] #kalkulator .calc-heading{padding:12px 0 10px;gap:8px}
+ html[data-theme=dark] #kalkulator .calc-wrap{padding:9px;gap:8px}
+ html[data-theme=dark] #opinie,html[data-theme=dark] #kontakt{padding-top:12px}
+ html[data-theme=dark] #kalkulator .calc-heading-copy::before,
+ html[data-theme=dark] #opinie .review-head>div::before,
+ html[data-theme=dark] #kontakt .contact-heading-copy::before{width:30px;margin-bottom:6px}
+}
+@media(hover:hover){
+ html[data-theme=dark] #kontakt a.contact-phone:hover{background:rgba(197,139,82,.16);border-color:var(--accent)}
+ html[data-theme=dark] #kalkulator .v12-category>summary:hover{background:rgba(197,139,82,.045)}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-theme=dark] #opinie .review-photo img{transition:transform .42s cubic-bezier(.2,.7,.2,1)}
+ @media(hover:hover){html[data-theme=dark] #opinie .review-card:hover .review-photo img{transform:scale(1.035)}}
+ @supports (animation-timeline:view()){
+  html[data-theme=dark] #kalkulator .calc-heading-copy::before,
+  html[data-theme=dark] #opinie .review-head>div::before,
+  html[data-theme=dark] #kontakt .contact-heading-copy::before{
+   animation:tzArchLine 1s linear both;animation-timeline:view();animation-range:entry 0% entry 100%;
+  }
+ }
+}
+
 </style>
 </head>
 <body>
