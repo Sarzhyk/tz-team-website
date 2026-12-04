@@ -1957,6 +1957,13 @@ html[data-theme=dark] #photoDialog button:focus-visible{outline:2px solid var(--
 }
 #opinie .review-link .review-facebook-mark .contact-brand-icon{width:21px;height:21px;color:#fff;fill:currentColor}
 
+
+/* Equal-size property choices in both languages, even when one label wraps. */
+#kalkulator .property-type .v12-options{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#kalkulator .property-type .v12-options>.opt{display:flex;align-items:stretch;min-width:0;width:100%;margin:0;box-sizing:border-box}
+#kalkulator .property-type .v12-options>.opt>span{display:flex;flex:1 1 auto;width:100%;height:auto;min-width:0;box-sizing:border-box;align-items:center;justify-content:center;text-align:center}
+#kalkulator .property-type .v12-options>.opt>span>span{min-width:0;max-width:100%;overflow-wrap:break-word}
+
 </style>
 </head>
 <body>
