@@ -1964,6 +1964,12 @@ html[data-theme=dark] #photoDialog button:focus-visible{outline:2px solid var(--
 #kalkulator .property-type .v12-options>.opt>span{display:flex;flex:1 1 auto;width:100%;height:auto;min-width:0;box-sizing:border-box;align-items:center;justify-content:center;text-align:center}
 #kalkulator .property-type .v12-options>.opt>span>span{min-width:0;max-width:100%;overflow-wrap:break-word}
 
+
+/* Prevent native image/link long-press menus on the logo only. Asset stays replaceable. */
+.hero button.brand{appearance:none;-webkit-appearance:none;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.hero button.brand img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.hero button.brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
 </style>
 </head>
 <body>
@@ -2000,7 +2006,7 @@ html[data-theme=dark] #photoDialog button:focus-visible{outline:2px solid var(--
 <div class="wrap"><div class="page">
 <section class="hero" id="top">
   <div class="topbar">
-    <a class="brand" href="#top" aria-label="TZ TEAM"><img draggable="false" src="./assets/logo-refined.svg?v=7" width="512" height="375" fetchpriority="high" loading="eager" decoding="sync" alt="TZ TEAM"></a>
+    <button type="button" class="brand" id="brandHome" aria-label="TZ TEAM"><img draggable="false" src="./assets/logo-refined.svg?v=7" width="512" height="375" fetchpriority="high" loading="eager" decoding="sync" alt="TZ TEAM"></button>
     <div class="controls">
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Wybierz język">
         <button class="lang-trigger" id="langTrigger" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="Wybierz język"><span id="langCurrent">PL</span></button>
@@ -2043,6 +2049,12 @@ html[data-theme=dark] #photoDialog button:focus-visible{outline:2px solid var(--
 <dialog id="photoDialog" aria-labelledby="photoTitle"><div class="photo-frame"><div class="photo-viewer"><div class="photo-stage"><img id="photoLarge" alt="" draggable="false"><div class="photo-overlay"><div class="photo-project-nav" role="group" aria-label="Realizacje / Роботи"><button id="photoProjectPrev" type="button" aria-label="Poprzednia realizacja / Попередня робота"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button><span id="photoProjectCount" aria-live="polite"></span><button id="photoProjectNext" type="button" aria-label="Następna realizacja / Наступна робота"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button></div><button id="photoClose" type="button" aria-label="Zamknij / Закрити" class="dialog-close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="photo-nav"><button id="photoPrev" type="button" aria-label="Poprzednie zdjęcie / Попереднє фото"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button><div id="photoDots" class="photo-indicators" role="group" aria-label="Zdjęcia / Фото"></div><span id="photoIndex" aria-live="polite"></span><button id="photoNext" type="button" aria-label="Następne zdjęcie / Наступне фото"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button></div></div><div class="photo-info"><div class="photo-info-copy"><p id="photoTitle"></p><p id="photoDescription"></p></div><a id="photoSource" class="photo-source" target="_blank" rel="noopener noreferrer" hidden>Pexels</a><a id="photoFacebook" class="photo-facebook" target="_blank" rel="noopener noreferrer" hidden><span class="photo-facebook-mark" aria-hidden="true">f</span><span class="photo-facebook-copy"><strong id="photoFacebookTitle">Zobacz post na Facebooku</strong><small id="photoFacebookMeta"></small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></dialog>
 <script>
 const $=id=>document.getElementById(id),form=$('form');let lang='pl',leadEstimate=null;
+
+const brandHome=$('brandHome');
+brandHome.addEventListener('contextmenu',e=>e.preventDefault());
+brandHome.addEventListener('dragstart',e=>e.preventDefault());
+brandHome.addEventListener('click',()=>$('top').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));
+
 const tr=(pl,ua)=>lang==='ua'?ua:pl;
 const nf=new Intl.NumberFormat('pl-PL',{maximumFractionDigits:2});
 const icon=n=>'<svg class="ico" aria-hidden="true"><use href="#'+n+'"/></svg>';
