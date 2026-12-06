@@ -2432,6 +2432,8 @@ function moveGallery(delta){
 }
 function movePhotoProject(delta){photoProject=(photoProject+delta+projectData.length)%projectData.length;renderPhoto(0);}
 function currentProject(){
+ const max=Math.max(0,track.scrollWidth-track.clientWidth);
+ if(max>2&&track.scrollLeft>=max-2)return projectCards.length-1;
  const start=track.getBoundingClientRect().left;
  let best=0,distance=Infinity;
  for(let i=0;i<projectCards.length;i++){const d=Math.abs(projectCards[i].getBoundingClientRect().left-start);if(d<distance){best=i;distance=d;}}
@@ -2445,8 +2447,9 @@ function syncProjects(){
 }
 function queueProjectSync(){if(projectScrollFrame)return;projectScrollFrame=requestAnimationFrame(()=>{projectScrollFrame=0;syncProjects();});}
 function moveProject(delta){
- const next=Math.max(0,Math.min(projectCards.length-1,currentProject()+delta));
- const left=track.scrollLeft+projectCards[next].getBoundingClientRect().left-track.getBoundingClientRect().left;
+ const max=Math.max(0,track.scrollWidth-track.clientWidth),start=track.getBoundingClientRect().left;
+ const stops=[...new Set(projectCards.map(card=>Math.round(Math.max(0,Math.min(max,track.scrollLeft+card.getBoundingClientRect().left-start)))))].sort((a,b)=>a-b);
+ const left=delta>0?(stops.find(x=>x>track.scrollLeft+2)??max):([...stops].reverse().find(x=>x<track.scrollLeft-2)??0);
  track.scrollTo({left,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 track.addEventListener('scroll',queueProjectSync,{passive:true});
