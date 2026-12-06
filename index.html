@@ -2158,9 +2158,7 @@ function setCalcMode(mode){
  $('detailMode').setAttribute('aria-pressed',String(form.dataset.calcMode==='detail'));
  calculate();
 }
-$('quickMode').addEventListener('click',()=>setCalcMode('quick'));
-$('detailMode').addEventListener('click',()=>setCalcMode('detail'));
-$('quickClear').addEventListener('click',()=>{$('quickArea').value='';calculate();$('quickArea').focus()});
+
 
 function calculate(){
  const property=form.querySelector('[name=property]:checked')?.value||'new';
@@ -2257,6 +2255,9 @@ $('langTrigger').onclick=()=>{const open=$('langMenu').hidden;$('langMenu').hidd
 for(const key of ['pl','ua'])$(key).onclick=()=>{setLang(key);$('langTrigger').focus();};
 document.addEventListener('click',e=>{if(!$('langSwitch').contains(e.target))closeLangMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('langMenu').hidden){closeLangMenu();$('langTrigger').focus();}});
+$('quickMode').addEventListener('click',()=>setCalcMode('quick'));
+$('detailMode').addEventListener('click',()=>setCalcMode('detail'));
+$('quickClear').addEventListener('click',()=>{$('quickArea').value='';calculate();$('quickArea').focus()});
 form.addEventListener('input',calculate);
 form.addEventListener('change',e=>{const x=e.target;if(x.hasAttribute('data-numeric')&&x.value.trim()!==''&&Number.isFinite(readNumber(x))){const n=val(x.id,+x.dataset.min,+x.dataset.max);x.value=String(x.dataset.step==='1'?Math.round(n):n)}calculate()});
 form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.hasAttribute('data-numeric')){e.preventDefault();e.target.blur()}});
