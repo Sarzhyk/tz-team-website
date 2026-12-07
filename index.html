@@ -2110,8 +2110,12 @@ html[data-theme=dark] #realizacje .process-card{border:0;box-shadow:none;backgro
 #realizacje .project-cover,#realizacje .process-card .process-cover{width:100%;height:auto;min-height:0;aspect-ratio:3/4;flex:none}
 #realizacje .process-card .project-copy{flex:1;justify-content:flex-start}
 @media(max-width:760px){
- #realizacje .project-cover,#realizacje .process-card .process-cover{aspect-ratio:9/16}
- #realizacje .process-card .project-copy{padding:11px 13px 13px}
+ #realizacje .project-track{grid-auto-columns:min(72%,240px);gap:10px}
+ #realizacje .project-cover,#realizacje .process-card .process-cover{aspect-ratio:4/5;max-height:300px}
+ #realizacje .project-copy,#realizacje .process-card .project-copy{padding:10px 11px;gap:4px}
+ #realizacje .project-copy h3{font-size:16px;line-height:1.25}
+ #realizacje .project-copy p{font-size:13px;line-height:1.4}
+ #realizacje .project-detail{min-height:36px;padding-top:5px;font-size:13px}
 }
 
 </style>
