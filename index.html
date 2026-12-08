@@ -2156,19 +2156,19 @@ html[data-theme=dark] #photoDialog #photoMovie{grid-column:1;grid-row:2;width:au
 @media(max-height:450px) and (orientation:landscape){html[data-theme=dark] #photoDialog #photoMovie{max-height:48dvh}}
 
 /* v13.97 — consistent gallery control geometry and aligned navigation edges. */
-html #photoDialog .photo-overlay{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:6px;padding:0;min-height:44px}
-html #photoDialog .photo-overlay .photo-project-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;justify-items:center;box-sizing:border-box;width:100%;max-width:none;min-width:0;height:44px;min-height:44px;padding:0;gap:0;border-radius:4px}
-html #photoDialog .photo-overlay .photo-project-nav button{box-sizing:border-box;display:grid;place-items:center;width:44px;height:42px;min-width:44px;min-height:42px;padding:0;margin:0;border-radius:3px}
-html #photoDialog .photo-overlay #photoProjectCount{justify-self:center;text-align:center;margin:0;line-height:1.2}
-html #photoDialog .photo-overlay #photoClose.dialog-close,
-html #photoDialog .photo-nav :is(#photoPrev,#photoNext){box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;border:1px solid var(--line);border-radius:4px;background:transparent;box-shadow:none}
+html:is([data-theme],:root) #photoDialog .photo-overlay{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:6px;padding:0;min-height:44px}
+html:is([data-theme],:root) #photoDialog .photo-overlay .photo-project-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;justify-items:center;box-sizing:border-box;width:100%;max-width:none;min-width:0;height:44px;min-height:44px;padding:0;gap:0;border-radius:4px}
+html:is([data-theme],:root) #photoDialog .photo-overlay .photo-project-nav button{box-sizing:border-box;display:grid;place-items:center;width:44px;height:42px;min-width:44px;min-height:42px;padding:0;margin:0;border-radius:3px}
+html:is([data-theme],:root) #photoDialog .photo-overlay #photoProjectCount{justify-self:center;text-align:center;margin:0;line-height:1.2}
+html:is([data-theme],:root) #photoDialog .photo-overlay #photoClose.dialog-close,
+html:is([data-theme],:root) #photoDialog .photo-nav :is(#photoPrev,#photoNext){box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;border:1px solid var(--line);border-radius:4px;background:transparent;box-shadow:none}
 html[data-theme=dark] #photoDialog .photo-overlay #photoClose.dialog-close,
 html[data-theme=dark] #photoDialog .photo-nav :is(#photoPrev,#photoNext){border-color:rgba(197,139,82,.24)}
-html #photoDialog .photo-overlay .ico,html #photoDialog .photo-nav :is(#photoPrev,#photoNext) .ico{width:18px;height:18px;stroke-width:1.8}
-html #photoDialog .photo-nav{box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:22px 22px;align-items:center;justify-items:center;min-height:48px;padding:4px 0 0;gap:0}
-html #photoDialog .photo-indicators{align-self:center;justify-self:center}
-html #photoDialog .photo-indicators .photo-dot{width:24px;height:22px}
-html #photoDialog #photoIndex{align-self:center;justify-self:center;text-align:center;line-height:1.2}
+html:is([data-theme],:root) #photoDialog .photo-overlay .ico,html:is([data-theme],:root) #photoDialog .photo-nav :is(#photoPrev,#photoNext) .ico{width:18px;height:18px;stroke-width:1.8}
+html:is([data-theme],:root) #photoDialog .photo-nav{box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:22px 22px;align-items:center;justify-items:center;min-height:48px;padding:4px 0 0;gap:0}
+html:is([data-theme],:root) #photoDialog .photo-indicators{align-self:center;justify-self:center}
+html:is([data-theme],:root) #photoDialog .photo-indicators .photo-dot{width:24px;height:22px}
+html:is([data-theme],:root) #photoDialog #photoIndex{align-self:center;justify-self:center;text-align:center;line-height:1.2}
 </style>
 </head>
 <body>
