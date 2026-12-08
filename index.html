@@ -2316,12 +2316,13 @@ function calculateQuick(property){
  leadEstimate=valid?{total,msg,rows:[],scope:summary+' · '+scope[lang]}:null;
  if($('leadDialog').open)refreshLead();
 }
-function setCalcMode(mode){
+function setCalcMode(mode,{persist=true,recalculate=true}={}){
  form.dataset.calcMode=mode==='detail'?'detail':'quick';
  $('kalkulator').dataset.estimateMode=form.dataset.calcMode;
  $('quickMode').setAttribute('aria-pressed',String(form.dataset.calcMode==='quick'));
  $('detailMode').setAttribute('aria-pressed',String(form.dataset.calcMode==='detail'));
- calculate();
+ if(recalculate)calculate();
+ if(persist)saveCalc();
 }
 
 
@@ -2422,7 +2423,7 @@ document.addEventListener('click',e=>{if(!$('langSwitch').contains(e.target))clo
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('langMenu').hidden){closeLangMenu();$('langTrigger').focus();}});
 $('quickMode').addEventListener('click',()=>setCalcMode('quick'));
 $('detailMode').addEventListener('click',()=>setCalcMode('detail'));
-$('quickClear').addEventListener('click',()=>{$('quickArea').value='';calculate();$('quickArea').focus()});
+$('quickClear').addEventListener('click',()=>{$('quickArea').value='';calculate();saveCalc();$('quickArea').focus()});
 document.querySelectorAll('[data-quick-room]').forEach(b=>b.addEventListener('click',()=>{if($('quickRoom').value===b.dataset.quickRoom)return;$('quickRoom').value=b.dataset.quickRoom;$('quickRoom').dispatchEvent(new Event('input',{bubbles:true}));}));
 $('quickPresets').addEventListener('click',e=>{const b=e.target.closest('[data-quick-area]');if(!b)return;$('quickArea').value=b.dataset.quickArea;$('quickArea').dispatchEvent(new Event('input',{bubbles:true}));});
 
@@ -2607,10 +2608,10 @@ $('areaOpen').onclick=()=>{previewArea();$('areaDialog').showModal()};
 $('areaClose').onclick=()=>$('areaDialog').close();
 $('areaForm').addEventListener('input',previewArea);
 $('areaForm').addEventListener('change',previewArea);
-$('areaForm').addEventListener('submit',e=>{e.preventDefault();const a=previewArea();if(!a)return;if(form.dataset.calcMode==='quick'){$('quickArea').value=String(a.floor);calculate();$('areaDialog').close();return;}const quantities=tileAreaQuantities(a,...areaFormatFields.map(id=>$(id).value),areaFormatIds);if(!Object.keys(quantities).length)return;const changed=areaFormatIds.some(id=>val(id,0,2000)>0&&Math.abs(val(id,0,2000)-(quantities[id]||0))>0.001);if(changed&&!window.confirm(tr('Zastąpić wcześniej wpisane powierzchnie formatów płytek? Pozostałe prace pozostaną bez zmian.','Замінити раніше введені площі форматів плитки? Інші роботи залишаться без змін.')))return;for(const id of areaFormatIds)$(id).value=quantities[id]?String(quantities[id]):'';openCategory('cat-floor');$('prices-tile').open=true;calculate();saveCalc();$('areaDialog').close()});
+$('areaForm').addEventListener('submit',e=>{e.preventDefault();const a=previewArea();if(!a)return;if(form.dataset.calcMode==='quick'){$('quickArea').value=String(a.floor);calculate();saveCalc();$('areaDialog').close();return;}const quantities=tileAreaQuantities(a,...areaFormatFields.map(id=>$(id).value),areaFormatIds);if(!Object.keys(quantities).length)return;const changed=areaFormatIds.some(id=>val(id,0,2000)>0&&Math.abs(val(id,0,2000)-(quantities[id]||0))>0.001);if(changed&&!window.confirm(tr('Zastąpić wcześniej wpisane powierzchnie formatów płytek? Pozostałe prace pozostaną bez zmian.','Замінити раніше введені площі форматів плитки? Інші роботи залишаться без змін.')))return;for(const id of areaFormatIds)$(id).value=quantities[id]?String(quantities[id]):'';openCategory('cat-floor');$('prices-tile').open=true;calculate();saveCalc();$('areaDialog').close()});
 const calcKey='tzteam-calculator-real-prices-v2';
 function calcInputs(){return [...form.querySelectorAll('input[data-numeric],input[type=radio],input[type=checkbox]')]}
-function isCalcDirty(){return calcInputs().some(x=>x.hasAttribute('data-numeric')?x.value.trim()!=='':x.checked!==x.defaultChecked)||areaFields.some(id=>$(id).value.trim()!=='')||areaFormatFields.some(id=>$(id).value!==$(id).options[0].value)}
+function isCalcDirty(){return form.dataset.calcMode==='detail'||$('quickRoom').value!=='bath'||calcInputs().some(x=>x.hasAttribute('data-numeric')?x.value.trim()!=='':x.checked!==x.defaultChecked)||areaFields.some(id=>$(id).value.trim()!=='')||areaFormatFields.some(id=>$(id).value!==$(id).options[0].value)}
 let calcSaveTimer=null,lastSavedCalc;
 function queueCalcSave(){
  $('resetAll').disabled=!isCalcDirty();
@@ -2621,19 +2622,19 @@ function saveCalc(){
  const dirty=isCalcDirty();
  const values=calcInputs().map(x=>x.hasAttribute('data-numeric')?{id:x.id,value:x.value}:{id:x.id,name:x.name,value:x.value,checked:x.checked});
  [...areaFields,...areaFormatFields].forEach(id=>values.push({id,value:$(id).value}));
- const serialized=dirty?JSON.stringify(values):null;
+ const serialized=dirty?JSON.stringify({version:3,mode:form.dataset.calcMode==='detail'?'detail':'quick',room:$('quickRoom').value,values}):null;
  try{if(serialized!==lastSavedCalc){if(serialized!==null)localStorage.setItem(calcKey,serialized);else localStorage.removeItem(calcKey);lastSavedCalc=serialized}}catch(e){}
  $('resetAll').disabled=!dirty;
 }
 function restoreCalc(){
- try{const values=JSON.parse(localStorage.getItem(calcKey)||'[]');if(!Array.isArray(values))return;calcInputs().forEach(x=>{const v=values.find(y=>y&&((x.id&&y.id===x.id)||(!x.id&&y.name===x.name&&y.value===x.value)));if(!v)return;if(x.hasAttribute('data-numeric')){if(typeof v.value==='string'&&v.value.length<=20)x.value=v.value}else if(typeof v.checked==='boolean')x.checked=v.checked});areaFields.forEach(id=>{const v=values.find(y=>y&&y.id===id);if(v&&typeof v.value==='string'&&v.value.length<=20)$(id).value=v.value});areaFormatFields.forEach(id=>{const v=values.find(y=>y&&y.id===id);if(v&&[...$(id).options].some(o=>o.value===v.value))$(id).value=v.value})}catch(e){}
+ try{const saved=JSON.parse(localStorage.getItem(calcKey)||'[]'),values=Array.isArray(saved)?saved:saved?.version===3?saved.values:null;if(!Array.isArray(values))return;if(!Array.isArray(saved)){if(Object.prototype.hasOwnProperty.call(quickLabels,saved.room))$('quickRoom').value=saved.room;setCalcMode(saved.mode,{persist:false,recalculate:false});}calcInputs().forEach(x=>{const v=values.find(y=>y&&((x.id&&y.id===x.id)||(!x.id&&y.name===x.name&&y.value===x.value)));if(!v)return;if(x.hasAttribute('data-numeric')){if(typeof v.value==='string'&&v.value.length<=20)x.value=v.value}else if(typeof v.checked==='boolean')x.checked=v.checked});areaFields.forEach(id=>{const v=values.find(y=>y&&y.id===id);if(v&&typeof v.value==='string'&&v.value.length<=20)$(id).value=v.value});areaFormatFields.forEach(id=>{const v=values.find(y=>y&&y.id===id);if(v&&[...$(id).options].some(o=>o.value===v.value))$(id).value=v.value})}catch(e){}
 }
 form.addEventListener('input',queueCalcSave);form.addEventListener('change',saveCalc);
 $('areaForm').addEventListener('input',queueCalcSave);$('areaForm').addEventListener('change',saveCalc);
-window.addEventListener('pagehide',()=>{if(calcSaveTimer!==null)saveCalc()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&calcSaveTimer!==null)saveCalc()});
+window.addEventListener('pagehide',saveCalc);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCalc()});
 document.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',saveCalc));
-$('resetAll').onclick=()=>{if(!isCalcDirty()||!window.confirm(tr('Wyczyścić wszystkie wybrane prace i wymiary?','Очистити всі роботи та введені розміри?')))return;form.reset();$('areaForm').reset();openCategory(null);calculate();saveCalc()};
+$('resetAll').onclick=()=>{if(!isCalcDirty()||!window.confirm(tr('Wyczyścić wszystkie wybrane prace i wymiary?','Очистити всі роботи та введені розміри?')))return;form.reset();$('quickRoom').value='bath';$('areaForm').reset();openCategory(null);setCalcMode('quick',{persist:false});saveCalc()};
 restoreCalc();saveCalc();
 
 
