@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://images.pexels.com" crossorigin>
 <link rel="dns-prefetch" href="//images.pexels.com">
 <meta name="color-scheme" content="dark">
-<meta name="tzteam-version" content="13.96">
+<meta name="tzteam-version" content="13.97">
 <meta name="tz-lead-endpoint" content="">
 <meta name="tz-turnstile-sitekey" content="">
 <title>TZ TEAM — Remonty i wykończenia wnętrz | Warszawa</title>
@@ -2132,7 +2132,7 @@ html[data-theme=dark] #realizacje #processCard .project-copy{border-top-color:rg
 
 /* Compact portfolio: shared media height and individually accessible mosaic tiles. */
 #realizacje .project-card > .project-cover,
-#realizacje #processCard .process-mosaic{width:100%;aspect-ratio:1.10;min-height:0;max-height:none;height:auto;flex:none}
+#realizacje #processCard .process-mosaic{width:100%;aspect-ratio:15/16;min-height:0;max-height:none;height:auto;flex:none}
 #realizacje #processCard .process-mosaic{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);grid-template-rows:minmax(0,57fr) minmax(0,7fr) minmax(0,36fr);gap:2px;background:var(--card)}
 #realizacje #processCard .process-tile{display:block;position:relative;min-height:0;min-width:0;width:100%;height:100%;overflow:hidden;border:0;padding:0;background:var(--card);border-radius:0;cursor:zoom-in}
 #realizacje #processCard .process-tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
@@ -2146,7 +2146,7 @@ html[data-theme=dark] #realizacje #processCard .project-copy{border-top-color:rg
 #realizacje .project-card .project-copy p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 #realizacje .project-card .project-detail{min-height:32px;padding-top:4px}
 @media(max-width:760px){
- #realizacje .project-card > .project-cover,#realizacje #processCard .process-mosaic{aspect-ratio:1.15}
+ #realizacje .project-card > .project-cover,#realizacje #processCard .process-mosaic{aspect-ratio:1}
  #realizacje .project-card .project-copy{padding:8px 10px;gap:3px}
  #realizacje .project-card .project-detail{min-height:32px}
 }
@@ -2154,6 +2154,21 @@ html[data-theme=dark] #realizacje #processCard .project-copy{border-top-color:rg
 #photoDialog #photoMovie{display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-height:0;object-fit:contain;background:#111;justify-self:center;align-self:center}
 html[data-theme=dark] #photoDialog #photoMovie{grid-column:1;grid-row:2;width:auto;height:auto;max-width:100%;max-height:min(65dvh,calc(100dvh - 235px));border-radius:2px}
 @media(max-height:450px) and (orientation:landscape){html[data-theme=dark] #photoDialog #photoMovie{max-height:48dvh}}
+
+/* v13.97 — consistent gallery control geometry and aligned navigation edges. */
+html #photoDialog .photo-overlay{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:6px;padding:0;min-height:44px}
+html #photoDialog .photo-overlay .photo-project-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;justify-items:center;box-sizing:border-box;width:100%;max-width:none;min-width:0;height:44px;min-height:44px;padding:0;gap:0;border-radius:4px}
+html #photoDialog .photo-overlay .photo-project-nav button{box-sizing:border-box;display:grid;place-items:center;width:44px;height:42px;min-width:44px;min-height:42px;padding:0;margin:0;border-radius:3px}
+html #photoDialog .photo-overlay #photoProjectCount{justify-self:center;text-align:center;margin:0;line-height:1.2}
+html #photoDialog .photo-overlay #photoClose.dialog-close,
+html #photoDialog .photo-nav :is(#photoPrev,#photoNext){box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;border:1px solid var(--line);border-radius:4px;background:transparent;box-shadow:none}
+html[data-theme=dark] #photoDialog .photo-overlay #photoClose.dialog-close,
+html[data-theme=dark] #photoDialog .photo-nav :is(#photoPrev,#photoNext){border-color:rgba(197,139,82,.24)}
+html #photoDialog .photo-overlay .ico,html #photoDialog .photo-nav :is(#photoPrev,#photoNext) .ico{width:18px;height:18px;stroke-width:1.8}
+html #photoDialog .photo-nav{box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:22px 22px;align-items:center;justify-items:center;min-height:48px;padding:4px 0 0;gap:0}
+html #photoDialog .photo-indicators{align-self:center;justify-self:center}
+html #photoDialog .photo-indicators .photo-dot{width:24px;height:22px}
+html #photoDialog #photoIndex{align-self:center;justify-self:center;text-align:center;line-height:1.2}
 </style>
 </head>
 <body>
