@@ -31,7 +31,7 @@ test('static HTML has no duplicate IDs',()=>{
 });
 test('draft storage debounces typing, writes once, and clears after reset',()=>{
  let value='1',writes=0,removes=0,seq=0;const timers=new Map();const reset={disabled:true};
- const ctx={calcKey:'test',isCalcDirty:()=>value!=='',calcInputs:()=>[{id:'x',get value(){return value},hasAttribute:()=>true}],areaFields:[],areaFormatFields:[],localStorage:{setItem(){writes++},removeItem(){removes++}},$:()=>reset,setTimeout:fn=>{timers.set(++seq,fn);return seq},clearTimeout:id=>timers.delete(id)};
+ const ctx={calcKey:'test',isCalcDirty:()=>value!=='',calcInputs:()=>[{id:'x',get value(){return value},hasAttribute:()=>true}],areaFields:[],areaFormatFields:[],form:{dataset:{calcMode:'quick'}},localStorage:{setItem(){writes++},removeItem(){removes++}},$:id=>id==='quickRoom'?{value:'bath'}:reset,setTimeout:fn=>{timers.set(++seq,fn);return seq},clearTimeout:id=>timers.delete(id)};
  vm.createContext(ctx);
  vm.runInContext(part('let calcSaveTimer=','function restoreCalc()'),ctx);
  vm.runInContext('queueCalcSave();queueCalcSave();queueCalcSave()',ctx);
