@@ -2309,3 +2309,10 @@ html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .conta
 html[data-theme=dark] #kalkulator .calc-heading-icon,
 html[data-theme=dark] #kontakt .contact-heading-icon,
 html[data-theme=dark] #kalkulator .area-open-icon{border-radius:9px}
+
+/* v14.08 — compact inline area slider and exact entry */
+#kalkulator #form[data-calc-mode=quick] .quick-area-row{display:grid;grid-template-columns:minmax(0,1fr) 88px;align-items:center;gap:10px}
+#kalkulator #form[data-calc-mode=quick] .quick-area-input{align-self:center;width:100%;min-width:0}
+#kalkulator #form[data-calc-mode=quick] .quick-area-input input{height:40px;min-height:40px;font-size:18px;padding-right:25px}
+#kalkulator #form .quick-slider{width:100%;min-width:0;padding:0}
+@media(max-width:350px){#kalkulator #form[data-calc-mode=quick] .quick-area-row{grid-template-columns:minmax(0,1fr) 76px;gap:7px}}
