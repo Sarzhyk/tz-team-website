@@ -170,7 +170,7 @@ function validateLead(){
 }
 async function copyEstimate(){if(!leadEstimate)return false;const message=leadEstimate.msg;try{await navigator.clipboard.writeText(message);return true}catch(e){const t=document.createElement('textarea');t.value=message;const host=$('modal').open?$('modal'):document.body;host.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}}
 function copyFeedback(ok){const status=tr(ok?'Skopiowano wycenę. Wklej ją do wiadomości.':'Nie udało się skopiować.',''+(ok?'Розрахунок скопійовано. Вставте його в повідомлення.':'Не вдалося скопіювати.'));$('copyStatus').textContent=status;$('modalCopyStatus').textContent=status}
-function renderEstimateExtras(){const visible=Boolean(leadEstimate);$('copyEstimate').hidden=!visible;$('modalCopy').hidden=!visible;$('estimateCount').textContent=visible&&leadEstimate.rows.length?tr('Pozycje: ','Робіт: ')+leadEstimate.rows.length:'';$('copyStatus').textContent='';$('modalCopyStatus').textContent=''}
+function renderEstimateExtras(){if(typeof detailUXReady!=='undefined'&&detailUXReady)updateDetailUX();const visible=Boolean(leadEstimate);$('copyEstimate').hidden=!visible;$('modalCopy').hidden=!visible;$('estimateCount').textContent=visible&&leadEstimate.rows.length?tr('Pozycje: ','Робіт: ')+leadEstimate.rows.length:'';$('copyStatus').textContent='';$('modalCopyStatus').textContent=''}
 for(const id of ['copyEstimate','modalCopy'])$(id).addEventListener('click',async()=>copyFeedback(await copyEstimate()));
 $('messengerEstimate').addEventListener('click',()=>{if(!leadEstimate)return;const copying=copyEstimate();window.open('https://m.me/61592581974934','_blank','noopener,noreferrer');copying.then(copyFeedback);});
 $('items').addEventListener('click',e=>{const b=e.target.closest('[data-remove-work]');if(!b)return;const x=$(b.dataset.removeWork);if(x.type==='checkbox')x.checked=false;else x.value='';calculate();saveCalc();if(!leadEstimate)$('modal').close()});
@@ -619,6 +619,55 @@ restoreCalc();saveCalc();
  // Actual Lead / generate_lead / Google Ads conversion require confirmed receipt and real conversion label.
  setupPrivacy();
 
+
+ // Detail UX: explicit quantity reuse, category summaries and contextual sticky estimate.
+ const detailBar=document.createElement('button');
+ detailBar.type='button';detailBar.id='detailFloatingTotal';detailBar.hidden=true;
+ detailBar.innerHTML='<span><small id="detailFloatingLabel"></small><strong id="detailFloatingAmount"></strong></span><span id="detailFloatingAction"></span>';
+ $('kalkulator').append(detailBar);
+ detailBar.addEventListener('click',()=>{if(leadEstimate&&form.dataset.calcMode==='detail')$('modal').showModal()});
+ let reuseSource=null;
+ const reuse=document.createElement('div');reuse.className='detail-reuse';reuse.hidden=true;
+ const reuseText=document.createElement('span'),reuseCancel=document.createElement('button');reuseCancel.type='button';reuse.append(reuseText,reuseCancel);
+ form.querySelector('.property-type').after(reuse);
+ reuseCancel.addEventListener('click',()=>{reuseSource=null;updateDetailUX()});
+ for(const x of publicPrices){
+  const input=$(x.id);if(!input||input.type==='checkbox')continue;
+  const field=input.closest('.price-field');if(!field)continue;
+  const wrap=document.createElement('span');wrap.className='detail-quantity';input.before(wrap);wrap.append(input);
+  const unit=document.createElement('small');unit.className='detail-quantity-unit';unit.textContent=x.unit;wrap.append(unit);
+  if(x.unit==='m²'){
+   const btn=document.createElement('button');btn.type='button';btn.className='detail-reuse-btn';btn.hidden=true;field.append(btn);
+   btn.addEventListener('click',e=>{e.preventDefault();if(reuseSource&&reuseSource!==input&&readNumber(reuseSource)>0&&input.value.trim()===''){input.value=String(readNumber(reuseSource));input.dispatchEvent(new Event('input',{bubbles:true}));saveCalc()}else{reuseSource=reuseSource===input?null:input;updateDetailUX()}});
+  }
+ }
+ function updateFloatingDetail(){
+  const calc=$('kalkulator').getBoundingClientRect(),result=$('details').getBoundingClientRect(),height=window.innerHeight;
+  const keyboard=window.visualViewport&&window.visualViewport.height<height*.75;
+  const show=form.dataset.calcMode==='detail'&&Boolean(leadEstimate)&&calc.top<height*.55&&calc.bottom>100&&result.top>height-80&&!keyboard&&!$('modal').open&&!$('leadDialog').open&&!$('areaDialog').open;
+  detailBar.hidden=!show;document.documentElement.classList.toggle('detail-floating-visible',show);
+ }
+ function updateDetailUX(){
+  const detail=form.dataset.calcMode==='detail';
+  if(reuseSource&&(!detail||reuseSource.disabled||!Number.isFinite(readNumber(reuseSource))||readNumber(reuseSource)<=0||reuseSource.getAttribute('aria-invalid')==='true'))reuseSource=null;
+  reuse.hidden=!reuseSource||!detail;
+  if(reuseSource){reuseText.textContent=tr('Użyj powierzchni: ','Підставити площу: ')+nf.format(readNumber(reuseSource))+' m²';reuseCancel.textContent=tr('Anuluj','Скасувати')}
+  for(const x of publicPrices){
+   const input=$(x.id),field=input.closest('.price-field');if(!field)continue;
+   const filled=!input.disabled&&(input.type==='checkbox'?input.checked:input.value.trim()!==''&&readNumber(input)>0);
+   field.classList.toggle('has-quantity',filled);
+   const unit=field.querySelector('.detail-quantity-unit');if(unit)unit.textContent=lang==='ua'?(unitUA[x.unit]||x.unit):x.unit;
+   const btn=field.querySelector('.detail-reuse-btn');if(btn){const target=Boolean(reuseSource&&reuseSource!==input&&input.value.trim()===''&&!input.disabled);btn.hidden=!detail||!(target||(filled&&input.getAttribute('aria-invalid')!=='true'));btn.textContent=target?tr('Wstaw ','Підставити ')+nf.format(readNumber(reuseSource))+' m²':reuseSource===input?tr('Anuluj','Скасувати'):tr('Użyj tej powierzchni','Використати площу');}
+  }
+  for(const id of categoryIds){const el=$(id),count=publicPrices.filter(x=>x.cat===id&&!$(x.id).disabled&&($(x.id).type==='checkbox'?$(x.id).checked:readNumber($(x.id))>0)).length;el.classList.toggle('has-works',count>0);let badge=el.querySelector('.detail-category-count');if(!badge){badge=document.createElement('small');badge.className='detail-category-count';el.querySelector('.v12-name').append(badge)}badge.textContent=count?tr('Pozycje: ','Робіт: ')+count:'';const clear=el.querySelector('[data-reset]');if(clear)clear.hidden=![...el.querySelectorAll('input')].some(i=>!i.disabled&&(i.type==='checkbox'?i.checked:i.value.trim()!==''));}
+  $('detailFloatingLabel').textContent=tr('Szacunkowy koszt · ','Орієнтовна вартість · ')+(leadEstimate?.rows.length||0)+tr(' poz.',' робіт');
+  $('detailFloatingAmount').textContent=leadEstimate?.total||'—';$('detailFloatingAction').textContent=tr('Szczegóły ›','Деталі ›');
+  updateFloatingDetail();
+ }
+ window.addEventListener('scroll',updateFloatingDetail,{passive:true});window.addEventListener('resize',updateFloatingDetail);window.visualViewport?.addEventListener('resize',updateFloatingDetail);
+ for(const id of ['modal','leadDialog','areaDialog']){const dialog=$(id);dialog.addEventListener('close',updateFloatingDetail);new MutationObserver(updateFloatingDetail).observe(dialog,{attributes:true,attributeFilter:['open']})}
+
+ var detailUXReady=true;
  // Polish on first visit; preserve the visitor's explicit language choice.
  let initialLanguage='pl';
  try{if(localStorage.getItem('tz-lang')==='ua')initialLanguage='ua';}catch(e){}
