@@ -2250,3 +2250,21 @@ html[data-theme=dark] #kalkulator[data-estimate-mode=quick] .calc-wrap{padding:1
 @media(prefers-reduced-motion:reduce){
  html[data-theme=dark] #opinie .review-card{transition:none}
 }
+
+
+/* v14.02 — neutral contact actions; only the telephone outline is accented. */
+html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,.contact-social a.contact-messenger,.contact-social button.contact-wa){
+ background:transparent;border-color:var(--line);box-shadow:none;color:var(--ink);
+ font-family:inherit;font-size:14px;font-weight:500;
+}
+html[data-theme=dark] #kontakt a.contact-phone{border-color:var(--accent)}
+html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,.contact-social .contact) .contact-copy strong{
+ font-family:inherit;font-size:14px;font-weight:500;line-height:1.3;letter-spacing:0;color:var(--ink);
+}
+html[data-theme=dark] #kontakt a.contact-phone .contact-sub{font-family:inherit;font-weight:500;color:var(--muted)}
+html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,.contact-social .contact) :is(.contact-symbol,.contact-chevron){color:var(--ink);background:transparent;border:0}
+html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .contact-copy{-webkit-text-fill-color:var(--ink)}
+@media(hover:hover){
+ html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,.contact-social a.contact-messenger):hover{background:transparent;border-color:var(--line)}
+ html[data-theme=dark] #kontakt a.contact-phone:hover{border-color:var(--accent)}
+}
