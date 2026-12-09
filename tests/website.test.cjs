@@ -3,7 +3,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const html=fs.readFileSync('index.html','utf8');
-const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const script=fs.readFileSync('site.js','utf8');
+const css=fs.readFileSync('site.css','utf8');
 const part=(a,b)=>script.slice(script.indexOf(a),script.indexOf(b,script.indexOf(a)));
 const prices=JSON.parse(script.match(/const publicPrices=(\[[^\n]+\]);/)[1]);
 const api=vm.runInNewContext("const nf=new Intl.NumberFormat('pl-PL');let lang='pl';"+part('const unitUA=','function calculate()')+part('function roomAreas(','const areaFields=')+part('function tileAreaQuantities(','function areaNumber(')+";({priceRows,totals,roomAreas,tileAreaQuantities})");
@@ -39,4 +40,13 @@ test('draft storage debounces typing, writes once, and clears after reset',()=>{
  assert.equal(writes,1);
  vm.runInContext('saveCalc()',ctx);assert.equal(writes,1);
  value='';vm.runInContext('saveCalc()',ctx);assert.equal(removes,1);assert.equal(reset.disabled,true);
+});
+
+test('startup assets are external, portfolio thumbnails are local and active focus respects reduced motion',()=>{
+ assert.match(html,/href="\.\/site\.css\?v=13\.98"/);
+ assert.match(html,/src="\.\/site\.js\?v=13\.98" defer/);
+ assert.doesNotMatch(html,/<style>|<script>/);
+ for(let i=1;i<=3;i++)assert.ok(fs.existsSync('assets/portfolio-white-detail-'+i+'-thumb.jpg'));
+ assert.match(script,/classList\.toggle\('is-current',index===projectCurrent\)/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
 });

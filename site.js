@@ -1,0 +1,589 @@
+
+const $=id=>document.getElementById(id),form=$('form');let lang='pl',leadEstimate=null;
+
+const brandHome=$('brandHome');
+brandHome.addEventListener('contextmenu',e=>e.preventDefault());
+brandHome.addEventListener('dragstart',e=>e.preventDefault());
+brandHome.addEventListener('click',()=>$('top').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));
+
+const tr=(pl,ua)=>lang==='ua'?ua:pl;
+const nf=new Intl.NumberFormat('pl-PL',{maximumFractionDigits:2});
+const icon=n=>'<svg class="ico" aria-hidden="true"><use href="#'+n+'"/></svg>';
+const readNumber=x=>{const raw=x.value.trim().replace(',','.');if(!raw)return 0;return /^\d+(?:\.\d*)?$|^\.\d+$/.test(raw)?Number(raw):NaN};
+const val=(id,min,max)=>{const n=readNumber($(id));return Number.isFinite(n)?Math.max(min,Math.min(max,n)):min};
+function updateNumberHints(){
+ form.querySelectorAll('[data-numeric]').forEach(x=>{
+  const n=readNumber(x),max=Number(x.dataset.max),integer=x.dataset.step==='1';
+  let hint='';
+  if(!Number.isFinite(n))hint=tr('Wpisz liczbę.','Введіть число.');
+  else if(n>max)hint=tr('Maks. '+max+' — wycena ograniczona.','Макс. '+max+' — розрахунок обмежено.');
+  else if(integer&&!Number.isInteger(n))hint=tr('Wpisz liczbę całkowitą.','Введіть ціле число.');
+  $(x.id+'-hint').textContent=hint;x.setAttribute('aria-invalid',String(Boolean(hint)));
+ });
+}
+
+// Public rates: snapshot of the approved PWA PRICE_2026 catalog. Amounts are in grosze.
+const publicPrices=[{"id":"price2026-putty-01","category":"putty","subgroup":"price-prep","pl":"Przygotowanie ścian (usuwanie tapet, wypełnianie otworów, usuwanie ubytków itp.)","uk":"Підготовка стін (зняття шпалер, зароблення отворів, усунення дефектів тощо)","unit":"m²","cents":2500,"kind":"work","art":"plaster","cat":"cat-walls","icon":"plaster","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-putty-02","category":"putty","subgroup":"price-finish","pl":"Szpachlowanie wstępne","uk":"Стартова шпаклівка","unit":"m²","cents":3500,"kind":"work","art":"plaster","cat":"cat-walls","icon":"plaster","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-putty-03","category":"putty","subgroup":"price-finish","pl":"Szpachlowanie końcowe","uk":"Фінішна шпаклівка","unit":"m²","cents":4500,"kind":"work","art":"plaster","cat":"cat-walls","icon":"plaster","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-putty-04","category":"putty","subgroup":"price-finish","pl":"Gładź wysokiej jakości pod oświetlenie boczne","uk":"Фінішне шпаклювання високої якості під бокове освітлення","unit":"m²","cents":8000,"kind":"work","art":"plaster","priceMode":"from","cat":"cat-walls","icon":"plaster","oldOnly":false,"baseTile":false},{"id":"price2026-putty-05","category":"putty","subgroup":"price-prep","pl":"Zeskrobywanie i usuwanie starych powłok","uk":"Зішкрібання та видалення старих покриттів","unit":"m²","cents":2500,"kind":"work","art":"hammer","cat":"cat-walls","icon":"hammer","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-painting-01","category":"painting","subgroup":"price-finish","pl":"Malowanie ścian i sufitów (2 warstwy)","uk":"Фарбування стін та стелі (2 шари)","unit":"m²","cents":3200,"kind":"work","art":"roller","cat":"cat-walls","icon":"paint","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-painting-02","category":"painting","subgroup":"price-finish","pl":"Odcięcie kolorów na ścianie","uk":"Розділення кольорів на стіні","unit":"mb","cents":2000,"kind":"work","art":"roller","cat":"cat-walls","icon":"paint","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-painting-03","category":"painting","subgroup":"price-prep","pl":"Usuwanie starej farby","uk":"Видалення старої фарби","unit":"m²","cents":2000,"kind":"work","art":"hammer","cat":"cat-walls","icon":"hammer","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-painting-04","category":"painting","subgroup":"price-prep","pl":"Gruntowanie","uk":"Ґрунтування","unit":"m²","cents":1000,"kind":"work","art":"roller","cat":"cat-walls","icon":"paint","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-tile-01","category":"tile","subgroup":"price-install","pl":"Płytki 30×30 / 30×60 / 40×40","uk":"Плитка 30×30 / 30×60 / 40×40","unit":"m²","cents":18000,"kind":"work","art":"tile","cat":"cat-floor","icon":"grid","oldOnly":false,"priceMode":"fixed","baseTile":true},{"id":"price2026-tile-02","category":"tile","subgroup":"price-install","pl":"Płytki 60×60","uk":"Плитка 60×60","unit":"m²","cents":19000,"kind":"work","art":"tile","cat":"cat-floor","icon":"grid","oldOnly":false,"priceMode":"fixed","baseTile":true},{"id":"price2026-tile-03","category":"tile","subgroup":"price-install","pl":"Płytki 120×60","uk":"Плитка 120×60","unit":"m²","cents":20000,"kind":"work","art":"tile","cat":"cat-floor","icon":"grid","oldOnly":false,"priceMode":"fixed","baseTile":true},{"id":"price2026-tile-04","category":"tile","subgroup":"price-install","pl":"Mozaika 10×10 / 20×20","uk":"Мозаїка 10×10 / 20×20","unit":"m²","cents":28000,"kind":"work","art":"tile","cat":"cat-floor","icon":"grid","oldOnly":false,"priceMode":"fixed","baseTile":true},{"id":"price2026-tile-05","category":"tile","subgroup":"price-install","pl":"Płytki wielkoformatowe 120×120 i większe","uk":"Великоформатна плитка 120×120 і більше","unit":"m²","cents":25000,"kind":"work","art":"tile","priceMode":"from","cat":"cat-floor","icon":"grid","oldOnly":false,"baseTile":true},{"id":"price2026-tile-06","category":"tile","subgroup":"price-finish","pl":"Cięcie i szlifowanie pod kątem 45°","uk":"Запил та шліфування під кутом 45°","unit":"mb","cents":16000,"kind":"work","art":"tilecut","cat":"cat-floor","icon":"grid","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-tile-07","category":"tile","subgroup":"price-finish","pl":"Precyzyjne cięcie płytek","uk":"Точне різання плитки","unit":"mb","cents":5000,"kind":"work","art":"tilecut","cat":"cat-floor","icon":"grid","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-tile-08","category":"tile","subgroup":"price-finish","pl":"Wiercenie otworu w płytce","uk":"Свердління отвору в плитці","unit":"szt.","cents":5000,"kind":"work","art":"drill","cat":"cat-floor","icon":"mount-drill","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-tile-09","category":"tile","subgroup":"price-finish","pl":"Dobór i dopasowanie wzoru oraz żyłkowania","uk":"Підбір та суміщення малюнка і прожилок","unit":"kpl","cents":0,"kind":"work","art":"tile","priceMode":"percent","percent":25,"cat":"cat-floor","icon":"grid","oldOnly":false,"baseTile":false},{"id":"price2026-tile-10","category":"tile","subgroup":"price-demo","pl":"Demontaż płytek","uk":"Демонтаж плитки","unit":"m²","cents":4000,"kind":"work","art":"hammer","cat":"cat-floor","icon":"hammer","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-tile-11","category":"tile","subgroup":"price-finish","pl":"Szlifowanie krawędzi płytek","uk":"Шліфування країв плитки","unit":"mb","cents":4000,"kind":"work","art":"tilecut","cat":"cat-floor","icon":"grid","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-drywall-01","category":"drywall","subgroup":"price-install","pl":"Montaż sufitu na profilach","uk":"Монтаж стелі на профілях","unit":"m²","cents":15000,"kind":"work","art":"ceiling","cat":"cat-walls","icon":"ceiling","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-drywall-02","category":"drywall","subgroup":"price-install","pl":"Wielopoziomowy sufit podwieszany","uk":"Багаторівнева підвісна стеля","unit":"m²","cents":0,"kind":"work","art":"ceiling","priceMode":"individual","cat":"cat-walls","icon":"ceiling","oldOnly":false,"baseTile":false},{"id":"price2026-drywall-03","category":"drywall","subgroup":"price-install","pl":"Montaż płyt GK na klej (1 warstwa)","uk":"Монтаж гіпсокартону на клей (1 шар)","unit":"m²","cents":9000,"kind":"work","art":"boardwall","cat":"cat-walls","icon":"wall","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-drywall-04","category":"drywall","subgroup":"price-install","pl":"Zabudowa ścian płytami GK na profilach","uk":"Обшивка стін гіпсокартоном на профілях","unit":"m²","cents":13000,"kind":"work","art":"boardwall","cat":"cat-walls","icon":"wall","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-drywall-05","category":"drywall","subgroup":"price-install","pl":"Płyty GK + wełna mineralna","uk":"Гіпсокартон + мінеральна вата","unit":"m²","cents":16000,"kind":"work","art":"boardwall","cat":"cat-walls","icon":"wall","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-drywall-06","category":"drywall","subgroup":"price-install","pl":"Ścianka działowa z płyt GK","uk":"Перегородка з гіпсокартону","unit":"m²","cents":10000,"kind":"work","art":"boardwall","priceMode":"from","cat":"cat-walls","icon":"wall","oldOnly":false,"baseTile":false},{"id":"price2026-drywall-07","category":"drywall","subgroup":"price-install","pl":"Wnęka pod oświetlenie LED","uk":"Ніша під LED-підсвічування","unit":"mb","cents":12000,"kind":"work","art":"lamp","cat":"cat-walls","icon":"lamp","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-drywall-08","category":"drywall","subgroup":"price-finish","pl":"Szpachlowanie i spoinowanie płyt GK","uk":"Шпаклювання та обробка швів гіпсокартону","unit":"m²","cents":4000,"kind":"work","art":"plaster","cat":"cat-walls","icon":"plaster","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-drywall-09","category":"drywall","subgroup":"price-finish","pl":"Montaż narożników / profili","uk":"Монтаж кутників / профілів","unit":"mb","cents":4500,"kind":"work","art":"trim","cat":"cat-walls","icon":"floor","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-drywall-10","category":"drywall","subgroup":"price-demo","pl":"Demontaż sufitu z płyt GK","uk":"Демонтаж гіпсокартонної стелі","unit":"m²","cents":4000,"kind":"work","art":"hammer","cat":"cat-walls","icon":"hammer","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-drywall-11","category":"drywall","subgroup":"price-demo","pl":"Demontaż płyt GK ze ścian klejonych (wraz z klejem)","uk":"Демонтаж стін із гіпсокартону на клею (разом із клеєм)","unit":"m²","cents":5000,"kind":"work","art":"hammer","cat":"cat-walls","icon":"hammer","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-drywall-12","category":"drywall","subgroup":"price-demo","pl":"Demontaż ścian z płyt GK na profilach","uk":"Демонтаж стін із гіпсокартону на профілях","unit":"m²","cents":4000,"kind":"work","art":"hammer","cat":"cat-walls","icon":"hammer","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-electric-01","category":"electric","subgroup":"price-install","pl":"Montaż gniazdka","uk":"Монтаж розетки","unit":"szt.","cents":4500,"kind":"work","art":"socket","cat":"cat-mount","icon":"lamp","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-electric-02","category":"electric","subgroup":"price-install","pl":"Montaż włącznika","uk":"Монтаж вимикача","unit":"szt.","cents":4500,"kind":"work","art":"switch","cat":"cat-mount","icon":"lamp","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-electric-03","category":"electric","subgroup":"price-install","pl":"Montaż standardowej lampy","uk":"Монтаж звичайного світильника","unit":"szt.","cents":7000,"kind":"work","art":"lamp","cat":"cat-mount","icon":"lamp","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-electric-04","category":"electric","subgroup":"price-install","pl":"Montaż dużej lampy","uk":"Монтаж великого світильника","unit":"szt.","cents":12000,"kind":"work","art":"lamp","priceMode":"from","cat":"cat-mount","icon":"lamp","oldOnly":false,"baseTile":false},{"id":"price2026-electric-05","category":"electric","subgroup":"price-install","pl":"Prowadzenie kabla z bruzdowaniem","uk":"Прокладання кабелю зі штробленням","unit":"mb","cents":5500,"kind":"work","art":"wire","cat":"cat-mount","icon":"lamp","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-electric-06","category":"electric","subgroup":"price-install","pl":"Montaż rozdzielnicy elektrycznej","uk":"Монтаж електрощитка","unit":"szt.","cents":100000,"kind":"work","art":"board","priceMode":"from","cat":"cat-mount","icon":"lamp","oldOnly":false,"baseTile":false},{"id":"price2026-electric-07","category":"electric","subgroup":"price-demo","pl":"Demontaż włącznika","uk":"Демонтаж вимикача","unit":"szt.","cents":1000,"kind":"work","art":"switch","cat":"cat-mount","icon":"lamp","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-electric-08","category":"electric","subgroup":"price-demo","pl":"Demontaż gniazdka","uk":"Демонтаж розетки","unit":"szt.","cents":1000,"kind":"work","art":"socket","cat":"cat-mount","icon":"lamp","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-electric-09","category":"electric","subgroup":"price-demo","pl":"Demontaż lampy","uk":"Демонтаж світильника","unit":"szt.","cents":1500,"kind":"work","art":"lamp","cat":"cat-mount","icon":"lamp","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-electric-10","category":"electric","subgroup":"price-demo","pl":"Demontaż kabla i uzupełnienie bruzdy","uk":"Демонтаж кабелю та зароблення штроби","unit":"mb","cents":3500,"kind":"work","art":"wire","cat":"cat-mount","icon":"lamp","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-electric-11","category":"electric","subgroup":"price-demo","pl":"Demontaż rozdzielnicy elektrycznej","uk":"Демонтаж електрощитка","unit":"szt.","cents":30000,"kind":"work","art":"board","cat":"cat-mount","icon":"lamp","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-doorinstall-01","category":"doorinstall","subgroup":"price-install","pl":"Montaż drzwi wejściowych","uk":"Монтаж вхідних дверей","unit":"szt.","cents":90000,"kind":"work","art":"door","priceMode":"range","maxCents":100000,"cat":"cat-mount","icon":"mount-drill","oldOnly":false,"baseTile":false},{"id":"price2026-doorinstall-02","category":"doorinstall","subgroup":"price-install","pl":"Montaż drzwi wewnętrznych","uk":"Монтаж міжкімнатних дверей","unit":"szt.","cents":45000,"kind":"work","art":"door","priceMode":"range","maxCents":50000,"cat":"cat-mount","icon":"mount-drill","oldOnly":false,"baseTile":false},{"id":"price2026-doorinstall-03","category":"doorinstall","subgroup":"price-install","pl":"Montaż drzwi ukrytych z wykończeniem","uk":"Монтаж прихованих дверей з обробкою","unit":"szt.","cents":150000,"kind":"work","art":"door","cat":"cat-mount","icon":"mount-drill","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-doorinstall-04","category":"doorinstall","subgroup":"price-demo","pl":"Demontaż drzwi wejściowych","uk":"Демонтаж вхідних дверей","unit":"szt.","cents":10000,"kind":"work","art":"door","cat":"cat-mount","icon":"mount-drill","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-doorinstall-05","category":"doorinstall","subgroup":"price-demo","pl":"Demontaż drzwi wewnętrznych","uk":"Демонтаж міжкімнатних дверей","unit":"szt.","cents":6000,"kind":"work","art":"door","cat":"cat-mount","icon":"mount-drill","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-doorinstall-06","category":"doorinstall","subgroup":"price-demo","pl":"Demontaż drzwi ukrytych","uk":"Демонтаж прихованих дверей","unit":"szt.","cents":20000,"kind":"work","art":"door","cat":"cat-mount","icon":"mount-drill","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-floor-01","category":"floor","subgroup":"price-install","pl":"Układanie paneli laminowanych","uk":"Укладання ламінату","unit":"m²","cents":5000,"kind":"work","art":"floor","cat":"cat-floor","icon":"floor","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-floor-02","category":"floor","subgroup":"price-install","pl":"Układanie podłogi winylowej bez kleju","uk":"Укладання вінілової підлоги без клею","unit":"m²","cents":6000,"kind":"work","art":"vinyl","cat":"cat-floor","icon":"floor","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-floor-03","category":"floor","subgroup":"price-install","pl":"Układanie podłogi winylowej na klej","uk":"Укладання вінілової підлоги на клей","unit":"m²","cents":8000,"kind":"work","art":"vinyl","cat":"cat-floor","icon":"floor","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-floor-04","category":"floor","subgroup":"price-install","pl":"Układanie parkietu","uk":"Укладання паркету","unit":"m²","cents":7000,"kind":"work","art":"floor","cat":"cat-floor","icon":"floor","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-floor-05","category":"floor","subgroup":"price-install","pl":"Układanie parkietu we wzór","uk":"Укладання паркету з візерунком","unit":"m²","cents":11000,"kind":"work","art":"herringbone","priceMode":"from","cat":"cat-floor","icon":"floor","oldOnly":false,"baseTile":false},{"id":"price2026-floor-06","category":"floor","subgroup":"price-install","pl":"Układanie płytek w jodełkę","uk":"Укладання плитки «ялинкою»","unit":"m²","cents":22000,"kind":"work","art":"herringbone","priceMode":"range","maxCents":30000,"cat":"cat-floor","icon":"floor","oldOnly":false,"baseTile":true},{"id":"price2026-floor-07","category":"floor","subgroup":"price-demo","pl":"Demontaż pokrycia podłogowego","uk":"Демонтаж підлогового покриття","unit":"m²","cents":2500,"kind":"work","art":"hammer","cat":"cat-floor","icon":"hammer","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-furniture-01","category":"furniture","subgroup":"price-install","pl":"Montaż krzesła","uk":"Монтаж стільця","unit":"szt.","cents":3000,"kind":"work","art":"chair","cat":"cat-mount","icon":"furniture","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-furniture-02","category":"furniture","subgroup":"price-install","pl":"Montaż stołu / komody","uk":"Монтаж столу / комода","unit":"szt.","cents":10000,"kind":"work","art":"table","priceMode":"from","cat":"cat-mount","icon":"furniture","oldOnly":false,"baseTile":false},{"id":"price2026-furniture-03","category":"furniture","subgroup":"price-install","pl":"Montaż łóżka / sofy / regału","uk":"Монтаж ліжка / дивана / стелажа","unit":"szt.","cents":15000,"kind":"work","art":"sofa","priceMode":"from","cat":"cat-mount","icon":"furniture","oldOnly":false,"baseTile":false},{"id":"price2026-furniture-04","category":"furniture","subgroup":"price-install","pl":"Montaż szafy","uk":"Монтаж шафи","unit":"szt.","cents":20000,"kind":"work","art":"cabinet","priceMode":"from","cat":"cat-mount","icon":"furniture","oldOnly":false,"baseTile":false},{"id":"price2026-furniture-05","category":"furniture","subgroup":"price-install","pl":"Montaż dużej lub skomplikowanej szafy","uk":"Монтаж великої або складної шафи","unit":"kpl","cents":35000,"kind":"work","art":"cabinet","priceMode":"from","cat":"cat-mount","icon":"furniture","oldOnly":false,"baseTile":false},{"id":"price2026-furniture-06","category":"furniture","subgroup":"price-install","pl":"Montaż mebli (standardowy)","uk":"Монтаж меблів (стандартний)","unit":"kpl","cents":10000,"kind":"work","art":"cabinet","priceMode":"from","cat":"cat-mount","icon":"furniture","oldOnly":false,"baseTile":false},{"id":"price2026-furniture-07","category":"furniture","subgroup":"price-install","pl":"Montaż kuchni (bez wycinania otworów i podłączania AGD)","uk":"Монтаж кухні (без вирізання отворів та підключення побутової техніки)","unit":"kpl","cents":180000,"kind":"work","art":"kitchen","priceMode":"from","cat":"cat-mount","icon":"furniture","oldOnly":false,"baseTile":false},{"id":"price2026-furniture-08","category":"furniture","subgroup":"price-install","pl":"Montaż karnisza","uk":"Монтаж карниза","unit":"szt.","cents":12000,"kind":"work","art":"curtain","cat":"cat-mount","icon":"mount-drill","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-furniture-09","category":"furniture","subgroup":"price-install","pl":"Karnisz ukryty z wykonaniem wnęki","uk":"Прихований карниз із виготовленням ніші","unit":"szt.","cents":25000,"kind":"work","art":"curtain","priceMode":"from","cat":"cat-mount","icon":"mount-drill","oldOnly":false,"baseTile":false},{"id":"price2026-skirting-01","category":"skirting","subgroup":"price-install","pl":"Standardowa listwa przypodłogowa z tworzywa","uk":"Звичайний пластиковий плінтус","unit":"mb","cents":3000,"kind":"work","art":"trim","cat":"cat-floor","icon":"floor","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-skirting-02","category":"skirting","subgroup":"price-install","pl":"Listwa przypodłogowa z litego drewna","uk":"Дерев’яний плінтус із масиву","unit":"mb","cents":5500,"kind":"work","art":"trim","cat":"cat-floor","icon":"floor","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-skirting-03","category":"skirting","subgroup":"price-install","pl":"Ukryta listwa przypodłogowa","uk":"Прихований плінтус","unit":"mb","cents":20000,"kind":"work","art":"trim","priceMode":"from","cat":"cat-floor","icon":"floor","oldOnly":false,"baseTile":false},{"id":"price2026-skirting-04","category":"skirting","subgroup":"price-demo","pl":"Demontaż listwy przypodłogowej","uk":"Демонтаж плінтуса","unit":"mb","cents":1000,"kind":"work","art":"hammer","cat":"cat-floor","icon":"hammer","oldOnly":true,"priceMode":"fixed","baseTile":false},{"id":"price2026-screed-01","category":"screed","subgroup":"price-install","pl":"Wylewka samopoziomująca","uk":"Самовирівнювальна стяжка","unit":"m²","cents":5000,"kind":"work","art":"level","cat":"cat-floor","icon":"floor","oldOnly":false,"priceMode":"fixed","baseTile":false},{"id":"price2026-screed-02","category":"screed","subgroup":"price-demo","pl":"Demontaż starej wylewki","uk":"Демонтаж старої стяжки","unit":"m²","cents":5000,"kind":"work","art":"hammer","priceMode":"from","cat":"cat-floor","icon":"hammer","oldOnly":true,"baseTile":false},{"id":"inquiry-hydro","category":"sanitary","pl":"Hydroizolacja","uk":"Гідроізоляція","unit":"m²","oldOnly":false,"art":"drop","cents":0,"priceMode":"individual","cat":"cat-bath","icon":"drop","baseTile":false},{"id":"inquiry-bath","category":"sanitary","pl":"Montaż wanny","uk":"Монтаж ванни","unit":"szt.","oldOnly":false,"art":"bath","cents":0,"priceMode":"individual","cat":"cat-bath","icon":"bath","baseTile":false},{"id":"inquiry-shower","category":"sanitary","pl":"Montaż kabiny prysznicowej","uk":"Монтаж душової кабіни","unit":"szt.","oldOnly":false,"art":"shower","cents":0,"priceMode":"individual","cat":"cat-bath","icon":"shower","baseTile":false},{"id":"inquiry-wc","category":"sanitary","pl":"Montaż WC","uk":"Монтаж унітаза","unit":"szt.","oldOnly":false,"art":"wc","cents":0,"priceMode":"individual","cat":"cat-bath","icon":"wc","baseTile":false},{"id":"inquiry-tap","category":"sanitary","pl":"Montaż baterii","uk":"Монтаж змішувача","unit":"szt.","oldOnly":false,"art":"tap","cents":0,"priceMode":"individual","cat":"cat-bath","icon":"tap","baseTile":false},{"id":"inquiry-sink","category":"sanitary","pl":"Montaż umywalki","uk":"Монтаж умивальника","unit":"szt.","oldOnly":false,"art":"sink","cents":0,"priceMode":"individual","cat":"cat-bath","icon":"sink","baseTile":false},{"id":"inquiry-silicone","category":"sanitary","pl":"Wymiana silikonu","uk":"Заміна силікону","unit":"mb","oldOnly":true,"art":"drop","cents":0,"priceMode":"individual","cat":"cat-bath","icon":"drop","baseTile":false},{"id":"inquiry-regrout","category":"sanitary","pl":"Renowacja fug","uk":"Оновлення плиткових швів","unit":"m²","oldOnly":true,"art":"grid","cents":0,"priceMode":"individual","cat":"cat-bath","icon":"grid","baseTile":false},{"id":"inquiry-sanitary-demo","category":"sanitary","pl":"Demontaż sanitariatów","uk":"Демонтаж сантехніки","unit":"szt.","oldOnly":true,"art":"hammer","cents":0,"priceMode":"individual","cat":"cat-bath","icon":"hammer","baseTile":false},{"id":"inquiry-threshold","category":"floor","pl":"Montaż progów i listew przejściowych","uk":"Монтаж порогів і перехідних планок","unit":"szt.","oldOnly":false,"art":"floor","cents":0,"priceMode":"individual","cat":"cat-floor","icon":"floor","baseTile":false},{"id":"inquiry-wallpaper","category":"wall-extra","pl":"Tapetowanie","uk":"Поклейка шпалер","unit":"m²","oldOnly":false,"art":"wall","cents":0,"priceMode":"individual","cat":"cat-walls","icon":"wall","baseTile":false},{"id":"inquiry-shelf","category":"mount-extra","pl":"Montaż półki","uk":"Монтаж полиці","unit":"szt.","oldOnly":false,"art":"furniture","cents":0,"priceMode":"individual","cat":"cat-mount","icon":"furniture","baseTile":false},{"id":"inquiry-mirror","category":"mount-extra","pl":"Montaż lustra","uk":"Монтаж дзеркала","unit":"szt.","oldOnly":false,"art":"furniture","cents":0,"priceMode":"individual","cat":"cat-mount","icon":"furniture","baseTile":false},{"id":"inquiry-tile-format","category":"tile","pl":"Układanie płytek – inny format","uk":"Укладання плитки — інший формат","unit":"m²","oldOnly":false,"art":"grid","cents":0,"priceMode":"individual","cat":"cat-floor","icon":"grid","baseTile":true}];
+const categoryIds=["cat-bath","cat-floor","cat-walls","cat-mount"];
+const publicGroups=["tile","sanitary","floor","skirting","screed","putty","painting","drywall","wall-extra","electric","doorinstall","furniture","mount-extra"];
+const propertyLabels={new:{pl:'Stan deweloperski — wykończenie od podstaw',ua:'Новобудова — оздоблення з нуля'},old:{pl:'Remont istniejącego wnętrza / rynek wtórny',ua:'Ремонт готового житла / вторинне житло'}};
+const unitUA={"m²":"м²","mb":"пог. м","szt.":"шт.","kpl":"компл."};
+// Public estimates allow a modest 5% variation on fixed rates.
+// Public estimates use the actual minimum rate; no invented upper bound.
+const amountText=(lo,hi,language=lang)=>(language==='ua'?'від ':'od ')+nf.format(lo/100)+' zł';
+const totals=rows=>{const priced=rows.filter(x=>x.lo!==null);return {count:priced.length,pending:rows.length-priced.length,lo:priced.reduce((n,x)=>n+x.lo,0),hi:priced.some(x=>x.hi===null)?null:priced.reduce((n,x)=>n+x.hi,0)}};
+function priceRows(entries,quantities,property){
+ const rows=[];let tileLo=0,tileHi=0,tileCount=0;
+ const make=(x,n,lo,hi)=>({cat:x.cat,id:x.id,icon:x.icon,pl:x.pl+(x.priceMode==='percent'?' · +'+x.percent+'%':' · '+n+' '+x.unit),ua:x.uk+(x.priceMode==='percent'?' · +'+x.percent+'%':' · '+n+' '+(unitUA[x.unit]||x.unit)),lo,hi});
+ for(const x of entries){
+  if(x.oldOnly&&property!=='old'||x.priceMode==='percent')continue;
+  const n=quantities[x.id]||0;if(!(n>0))continue;
+  const lo=x.priceMode==='individual'?null:Math.round(x.cents*n);
+  const hi=null;
+  rows.push(make(x,n,lo,hi));
+  if(x.baseTile&&lo!==null){tileCount++;tileLo+=lo;tileHi=tileHi===null||hi===null?null:tileHi+hi;}
+ }
+ for(const x of entries){if(x.priceMode!=='percent'||!quantities[x.id]||(x.oldOnly&&property!=='old'))continue;rows.push(make(x,1,tileCount?Math.round(tileLo*x.percent/100):null,tileCount&&tileHi!==null?Math.round(tileHi*x.percent/100):null));}
+ return rows;
+}
+
+const quickLabels={bath:{pl:'Łazienka',ua:'Ванна кімната'},room:{pl:'Pokój',ua:'Кімната'},kitchen:{pl:'Kuchnia',ua:'Кухня'},tile:{pl:'Układanie płytek',ua:'Укладання плитки'}};
+const quickRate=id=>{const p=publicPrices.find(x=>x.id===id);if(!p||!(p.cents>0))throw Error('Missing quick rate: '+id);return p.cents};
+function quickScenario(kind,area,property){
+ const old=property==='old',r=quickRate;
+ const tile=r('price2026-tile-01'),tileLarge=r('price2026-tile-03'),tileDemo=old?r('price2026-tile-10'):0;
+ const paint=r('price2026-painting-01')+r('price2026-painting-04');
+ const prep=old?r('price2026-putty-01'):r('price2026-putty-03');
+ const laminate=r('price2026-floor-01'),vinyl=r('price2026-floor-03'),floorDemo=old?r('price2026-floor-07'):0;
+ const perimeter=4*Math.sqrt(area);
+ if(kind==='bath'){
+  const lw=Math.max(0,perimeter*2.2-2),hw=Math.max(0,perimeter*2.7-1);
+  return {lo:(area+lw)*(tile+tileDemo)+area*paint,hi:(area+hw)*(tileLarge+tileDemo)+area*(paint+prep),scope:{pl:'Płytki na podłodze i ścianach oraz malowanie sufitu. Bez hydrauliki, hydroizolacji i montażu sanitariatów.',ua:'Плитка на підлозі та стінах, фарбування стелі. Без сантехніки, гідроізоляції та монтажу санітарних приладів.'}};
+ }
+ if(kind==='kitchen'){
+  const lw=Math.max(0,perimeter*2.2-5),hw=Math.max(0,perimeter*2.7-2);
+  return {lo:area*(tile+tileDemo+paint)+lw*paint,hi:area*(tileLarge+tileDemo+paint+prep)+hw*(paint+prep),scope:{pl:'Płytki podłogowe, ściany i sufit. Bez zabudowy kuchennej, AGD i instalacji.',ua:'Плитка на підлозі, стіни та стеля. Без кухонних меблів, техніки та інженерних мереж.'}};
+ }
+ if(kind==='tile')return {lo:area*(tile+tileDemo),hi:area*(tileLarge+tileDemo),scope:{pl:'Układanie płytek w formatach 30×30–120×60 cm na podłodze lub ścianie'+(old?', z demontażem starych płytek.':'.')+' Bez przygotowania podłoża, materiałów i prac dodatkowych.',ua:'Укладання плитки форматів 30×30–120×60 см на підлозі або стіні'+(old?', з демонтажем старої плитки.':'.')+' Без підготовки основи, матеріалів і додаткових робіт.'}};
+ const lw=Math.max(0,perimeter*2.2-4),hw=Math.max(0,perimeter*2.7-2);
+ return {lo:area*(laminate+floorDemo)+(area+lw)*paint,hi:area*(vinyl+floorDemo)+(area+hw)*(paint+prep),scope:{pl:'Podłoga, ściany i sufit. Bez instalacji, mebli i prac dodatkowych.',ua:'Підлога, стіни та стеля. Без інженерних мереж, меблів і додаткових робіт.'}};
+}
+
+const quickPresets={bath:[4,6,8,10],room:[10,15,20,25],kitchen:[6,8,10,12],tile:[5,10,20,30]};
+const quickScopeItems={
+ bath:{pl:['Układanie płytek na podłodze i ścianach','Malowanie sufitu'],ua:['Укладання плитки на підлозі та стінах','Фарбування стелі'],excluded:{pl:'Bez hydrauliki, hydroizolacji i montażu sanitariatów.',ua:'Без сантехніки, гідроізоляції та монтажу санітарних приладів.'}},
+ room:{pl:['Układanie podłogi','Gruntowanie i malowanie ścian oraz sufitu'],ua:['Укладання підлоги','Ґрунтування та фарбування стін і стелі'],excluded:{pl:'Bez instalacji, mebli i prac dodatkowych.',ua:'Без інженерних мереж, меблів і додаткових робіт.'}},
+ kitchen:{pl:['Układanie płytek podłogowych','Gruntowanie i malowanie ścian oraz sufitu'],ua:['Укладання підлогової плитки','Ґрунтування та фарбування стін і стелі'],excluded:{pl:'Bez zabudowy kuchennej, AGD i instalacji.',ua:'Без кухонних меблів, техніки та інженерних мереж.'}},
+ tile:{pl:['Układanie płytek na podłodze lub ścianie','Formaty 30×30–120×60 cm'],ua:['Укладання плитки на підлозі або стіні','Формати 30×30–120×60 см'],excluded:{pl:'Bez przygotowania podłoża i prac dodatkowych.',ua:'Без підготовки основи та додаткових робіт.'}}
+};
+function refreshQuickChoices(kind,area,property){
+ const k=Object.prototype.hasOwnProperty.call(quickPresets,kind)?kind:'bath';
+ document.querySelectorAll('[data-quick-room]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quickRoom===k)));
+ $('quickAreaLabel').textContent=k==='tile'?tr('Powierzchnia płytek','Площа плитки'):tr('Powierzchnia podłogi','Площа підлоги');
+ const values=quickPresets[k];
+ $('quickPresets').querySelectorAll('button').forEach((b,i)=>{const n=values[i];b.dataset.quickArea=String(n);b.textContent=n+' m²';b.setAttribute('aria-pressed',String(area===n));});
+ const scope=quickScopeItems[k],list=scope[lang].slice();
+ if(property==='old')list.push(k==='bath'||k==='kitchen'||k==='tile'?tr('Demontaż starych płytek','Демонтаж старої плитки'):tr('Demontaż starej podłogi','Демонтаж старої підлоги'));
+ $('quickScopeList').replaceChildren(...list.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+ $('quickScopeExcluded').textContent=scope.excluded[lang]+' '+tr('Bez materiałów.','Без матеріалів.');
+}
+function updateQuickAmount(total){
+ const el=$('amount'),changed=el.textContent!==total;
+ el.textContent=total;
+ if(changed&&total!=='—'&&typeof el.animate==='function'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  el.getAnimations?.().forEach(a=>a.cancel());el.animate([{opacity:.65,transform:'translateY(2px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+ }
+}
+function calculateQuick(property){
+ const kind=$('quickRoom').value,area=readNumber($('quickArea')),known=Object.prototype.hasOwnProperty.call(quickLabels,kind),valid=Number.isFinite(area)&&area>=1&&area<=500&&known;
+ $('quickArea').setAttribute('aria-invalid',String($('quickArea').value.trim()!==''&&!valid));
+ $('quickClear').disabled=!$('quickArea').value;
+ refreshQuickChoices(kind,area,property);
+ const q=quickScenario(known?kind:'bath',valid?area:6,property),scope=q.scope;
+ $('quickHelp').textContent=$('quickArea').value.trim()&&!valid?tr('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):'';
+ let total='—',summary='',msg='';
+ if(valid){
+  const lo=kind==='tile'?Math.round(q.lo/100):Math.floor(q.lo/10000)*100,hi=kind==='tile'?Math.round(q.hi/100):Math.ceil(q.hi/10000)*100;
+  total=nf.format(Math.max(0,lo))+' – '+nf.format(hi)+' zł';
+  summary=quickLabels[kind][lang]+' · '+nf.format(area)+' m² · '+propertyLabels[property][lang];
+  msg=['Dzień dobry, proszę o wycenę remontu.','Szybka wycena: '+quickLabels[kind].pl+' · '+nf.format(area)+' m²',propertyLabels[property].pl,'Szacunkowa robocizna: '+total,scope.pl,'Bez materiałów. Przedział orientacyjny, nie jest ofertą ani limitem ceny.'].join('\n');
+ }
+ updateQuickAmount(total);$('modalAmount').textContent=total;
+ $('emptyEstimate').textContent=valid?tr('Szacunek, nie oferta cenowa.','Орієнтовно, не остаточна ціна.'):'';
+ $('modalSummary').textContent=valid?summary+'\n'+scope[lang]+'\n'+tr('Robocizna bez materiałów. Zakres i wymiary orientacyjne; przedział nie jest limitem ceny.','Роботи без матеріалів. Обсяг і розміри приблизні; діапазон не є межею ціни.'):'';
+ $('items').replaceChildren();
+ for(const id of ['details','send','messengerEstimate']){$(id).disabled=!valid;$(id).setAttribute('aria-disabled',String(!valid))}
+ leadEstimate=valid?{total,msg,rows:[],scope:summary+' · '+scope[lang]}:null;
+ if($('leadDialog').open)refreshLead();
+}
+function setCalcMode(mode,{persist=true,recalculate=true}={}){
+ form.dataset.calcMode=mode==='detail'?'detail':'quick';
+ $('kalkulator').dataset.estimateMode=form.dataset.calcMode;
+ $('quickMode').setAttribute('aria-pressed',String(form.dataset.calcMode==='quick'));
+ $('detailMode').setAttribute('aria-pressed',String(form.dataset.calcMode==='detail'));
+ if(recalculate)calculate();
+ if(persist)saveCalc();
+}
+
+
+function calculate(){
+ const property=form.querySelector('[name=property]:checked')?.value||'new';
+ form.querySelectorAll('[data-renovation-only]').forEach(el=>{el.hidden=property!=='old';el.querySelectorAll('input').forEach(x=>x.disabled=el.hidden)});
+ updateNumberHints();
+ if(form.dataset.calcMode==='quick'){calculateQuick(property);return;}
+ const quantities=Object.fromEntries(publicPrices.map(x=>{const el=$(x.id);return [x.id,el.disabled?0:x.priceMode==='percent'?Number(el.checked):el.dataset.step==='1'?Math.round(val(x.id,0,+el.dataset.max)):val(x.id,0,+el.dataset.max)]}));
+ const rows=priceRows(publicPrices,quantities,property),raw=totals(rows);
+ const pendingLabel=tr('Do wyceny','Уточнюється');
+ const total=raw.count?amountText(raw.lo,raw.hi)+(raw.pending?' + …':''):rows.length?pendingLabel:'—';
+ for(const id of publicGroups){const n=publicPrices.filter(x=>x.category===id&&quantities[x.id]>0).length;$('prices-'+id+'-count').textContent=n?String(n):'';}
+ categoryIds.forEach(id=>{const rr=rows.filter(x=>x.cat===id),t=totals(rr);$(id+'Status').textContent=t.count?amountText(t.lo,t.hi)+(t.pending?' + …':''):rr.length?pendingLabel:'';});
+ $('amount').textContent=total;$('modalAmount').textContent=total;
+ $('emptyEstimate').textContent=raw.pending?tr('Pozycje do indywidualnej wyceny: '+raw.pending+'. Nie są wliczone w sumę.','Роботи з індивідуальною ціною: '+raw.pending+'. Не враховані в сумі.'):rows.length?tr('Robocizna bez materiałów. Ostateczna wycena po ustaleniu zakresu.','Роботи без матеріалів. Остаточна ціна після уточнення обсягу.'):'';
+ $('details').disabled=!rows.length;$('send').disabled=!rows.length;$('send').setAttribute('aria-disabled',String(!rows.length));
+ $('messengerEstimate').disabled=!rows.length;$('messengerEstimate').setAttribute('aria-disabled',String(!rows.length));
+
+ $('modalSummary').textContent=propertyLabels[property][lang]+'\n'+tr('Cennik robocizny TZ TEAM · bez materiałów','Прайс робіт TZ TEAM · без матеріалів')+(raw.pending?'\n'+tr('Pozycje do indywidualnej wyceny: ','Позиції для індивідуального розрахунку: ')+raw.pending:'');
+ $('items').innerHTML=rows.map(x=>'<div class="detail">'+icon(x.icon)+'<span>'+x[lang]+'</span><strong>'+(x.lo===null?pendingLabel:amountText(x.lo,x.hi))+'</strong></div>').join('');
+ const msg=['Dzień dobry, proszę o wycenę remontu.','Rodzaj inwestycji: '+propertyLabels[property].pl,...rows.map(x=>x.pl+': '+(x.lo===null?'Do indywidualnej wyceny':amountText(x.lo,x.hi,'pl'))),...(raw.count?['Orientacyjny koszt robocizny: '+amountText(raw.lo,raw.hi,'pl')]:[]),...(raw.pending?['Pozycje do indywidualnej wyceny nie są wliczone w sumę.']:[]),'Bez kosztów materiałów.'].join('\n');
+ leadEstimate=rows.length?{total,msg,rows:rows.map(x=>({...x})),scope:propertyLabels[property][lang]+' · '+categoryIds.filter(id=>rows.some(x=>x.cat===id)).map(id=>$(id).querySelector('.v12-name').textContent.trim()).join(' · ')}:null;
+ if($('leadDialog').open)refreshLead();
+}
+document.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',()=>{const group=$(btn.dataset.reset);group.querySelectorAll('input').forEach(x=>{if(x.hasAttribute('data-numeric'))x.value='';else x.checked=x.defaultChecked});calculate();}));
+function refreshLead(){
+ $('leadAmount').textContent=leadEstimate?leadEstimate.total:'—';
+ $('leadScope').textContent=leadEstimate?leadEstimate.scope:'';
+}
+function leadMessage(){
+ if(!leadEstimate)return '';
+ return ['Zapytanie o remont — TZ TEAM','Imię: '+$('leadName').value.trim(),'Telefon: '+$('leadPhone').value.trim(),'Miejscowość: '+$('leadCity').value.trim(),...($('leadNotes').value.trim()?['Uwagi: '+$('leadNotes').value.trim()]:[]),'',leadEstimate.msg,...(campaignLine()?['',campaignLine()]:[])].join('\n');
+}
+function validateLead(){
+ if(!leadEstimate)return false;
+ const p=$('leadPhone'),digits=p.value.replace(/\D/g,'');
+ p.setCustomValidity(digits.length>=7&&digits.length<=15?'':tr('Wpisz prawidłowy numer telefonu.','Введіть коректний номер телефону.'));
+ for(const id of ['leadName','leadCity'])$(id).setCustomValidity($(id).value.trim()?'':tr('Uzupełnij pole.','Заповніть поле.'));
+ return $('leadForm').reportValidity();
+}
+$('messengerEstimate').addEventListener('click',()=>{if(!leadEstimate)return;window.open('https://m.me/61592581974934','_blank','noopener,noreferrer');});
+$('send').addEventListener('click',()=>{if(!leadEstimate)return;refreshLead();$('leadStatus').textContent='';$('leadDialog').showModal();$('leadTitle').focus({preventScroll:true});$('leadDialog').scrollTop=0});
+$('leadClose').addEventListener('click',()=>$('leadDialog').close());
+$('leadForm').addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('');$('leadStatus').textContent=''});
+
+const leadFiles=$('leadFiles'),leadEndpoint=document.querySelector('meta[name="tz-lead-endpoint"]').content.trim(),leadSitekey=document.querySelector('meta[name="tz-turnstile-sitekey"]').content.trim();
+const leadOnline=Boolean(leadEndpoint&&leadSitekey);
+$('leadForm').querySelector('.lead-attachments').hidden=!leadOnline;
+let leadWidget=null,leadToken='',leadChallengeLoading=false;
+function refreshFiles(){
+ const files=[...leadFiles.files],size=files.reduce((n,f)=>n+f.size,0);
+ const valid=files.length<=5&&size<=10000000&&files.every(f=>/\.(jpe?g|png|webp|pdf)$/i.test(f.name)&&f.size>0);
+ leadFiles.setCustomValidity(valid?'':tr('Wybierz maksymalnie 5 plików JPG, PNG, WebP lub PDF (łącznie do 10 MB).','Виберіть до 5 файлів JPG, PNG, WebP або PDF (разом до 10 МБ).'));
+ $('leadFileList').textContent=files.map(f=>f.name+' · '+Math.max(1,Math.round(f.size/1024))+' KB').join('\n');$('leadFilesClear').hidden=!files.length;
+}
+leadFiles.addEventListener('change',()=>{refreshFiles();if(!leadFiles.checkValidity())leadFiles.reportValidity();});
+$('leadFilesClear').onclick=()=>{leadFiles.value='';refreshFiles();};
+function refreshLeadDelivery(){
+ refreshFiles();
+ if(leadOnline){
+  $('leadAttachHint').textContent=tr('Załączniki zostaną wysłane wraz z zapytaniem.','Вкладення будуть надіслані разом із заявкою.');
+  $('leadDeliveryInfo').textContent=tr('Dane i załączniki zostaną przekazane firmie w celu przygotowania wyceny.','Дані та вкладення будуть передані компанії для підготовки кошторису.');
+  $('leadForm').querySelector('button[type="submit"] span').textContent=tr('Wyślij zapytanie','Надіслати заявку');
+ }
+}
+function prepareLeadChallenge(){
+ if(!leadOnline||leadChallengeLoading||leadWidget!==null)return;
+ $('leadChallenge').hidden=false;leadChallengeLoading=true;
+ const render=()=>{leadChallengeLoading=false;leadWidget=window.turnstile.render('#leadChallenge',{sitekey:leadSitekey,action:'estimate',theme:'dark',callback:t=>{leadToken=t;},'expired-callback':()=>{leadToken='';},'error-callback':()=>{leadToken='';}});};
+ if(window.turnstile){render();return;}
+ const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.onload=render;script.onerror=()=>{leadChallengeLoading=false;leadToken='';script.remove();$('leadStatus').textContent=tr('Nie udało się załadować weryfikacji. Spróbuj ponownie.','Не вдалося завантажити перевірку. Спробуйте ще раз.');};document.head.append(script);
+}
+$('send').addEventListener('click',()=>{if(leadEstimate){refreshLeadDelivery();prepareLeadChallenge();}});
+$('leadForm').addEventListener('submit',async e=>{
+ e.preventDefault();refreshFiles();if(!validateLead())return;const files=[...leadFiles.files],body=leadMessage();
+ if(!leadOnline){
+  const text=body+(files.length?'\n\nPlanowane załączniki (dodaj ręcznie):\n'+files.map(f=>f.name).join('\n'):'');
+  trackSite('EmailInquiryOpened','email_inquiry_opened',true);
+  $('leadStatus').textContent=files.length?tr('Otwieramy pocztę. Dodaj wybrane pliki ręcznie do wiadomości przed wysłaniem.','Відкриваємо пошту. Прикріпіть вибрані файли вручну перед надсиланням.'):tr('Potwierdź wysłanie w swojej poczcie.','Підтвердьте надсилання у своїй пошті.');
+  location.href='mailto:tzteam.pl@gmail.com?subject='+encodeURIComponent('Zapytanie o remont — TZ TEAM')+'&body='+encodeURIComponent(text);return;
+ }
+ if(!leadToken){prepareLeadChallenge();$('leadStatus').textContent=tr('Dokończ weryfikację i spróbuj ponownie.','Завершіть перевірку та спробуйте ще раз.');return;}
+ const payload=new FormData();payload.append('message',body);payload.append('token',leadToken);for(const f of files)payload.append('files',f,f.name);
+ const submit=$('leadForm').querySelector('button[type="submit"]');submit.disabled=true;$('leadStatus').textContent=tr('Wysyłanie…','Надсилання…');
+ try{const result=await fetch(leadEndpoint,{method:'POST',body:payload});const data=await result.json();if(!result.ok||data.ok!==true)throw Error('send');$('leadStatus').textContent=tr('Zapytanie zostało przyjęte do wysłania.','Заявку прийнято до надсилання.');$('leadForm').reset();refreshFiles();}
+ catch(e){$('leadStatus').textContent=tr('Nie udało się wysłać zapytania. Spróbuj ponownie.','Не вдалося надіслати заявку. Спробуйте ще раз.');}
+ finally{submit.disabled=false;leadToken='';if(leadWidget!==null&&window.turnstile)window.turnstile.reset(leadWidget);}
+});
+
+
+
+function closeLangMenu(){ $('langMenu').hidden=true;$('langTrigger').setAttribute('aria-expanded','false'); }
+function setLang(l){l=l==='ua'?'ua':'pl';try{localStorage.setItem('tz-lang',l)}catch(e){}lang=l;document.documentElement.lang=l==='ua'?'uk':'pl';document.querySelectorAll('[data-pl][data-ua]').forEach(e=>e.textContent=e.dataset[l]||e.dataset.pl);for(const key of ['pl','ua'])$(key).setAttribute('aria-pressed',String(key===l));$('langCurrent').textContent=l==='ua'?'UKR':'PL';for(const id of ['langSwitch','langTrigger','langMenu'])$(id).setAttribute('aria-label',tr('Wybierz język','Обрати мову'));closeLangMenu();document.title=tr('TZ TEAM — Remonty i wykończenia wnętrz | Warszawa','TZ TEAM — Ремонт та оздоблення | Варшава');calculate();refreshLeadDelivery();if($('photoDialog').open)renderPhoto(photoCurrent);if($('areaDialog').open)previewArea();updateProcessButton();}
+$('langTrigger').onclick=()=>{const open=$('langMenu').hidden;$('langMenu').hidden=!open;$('langTrigger').setAttribute('aria-expanded',String(open));};
+for(const key of ['pl','ua'])$(key).onclick=()=>{setLang(key);$('langTrigger').focus();};
+document.addEventListener('click',e=>{if(!$('langSwitch').contains(e.target))closeLangMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('langMenu').hidden){closeLangMenu();$('langTrigger').focus();}});
+$('quickMode').addEventListener('click',()=>setCalcMode('quick'));
+$('detailMode').addEventListener('click',()=>setCalcMode('detail'));
+$('quickClear').addEventListener('click',()=>{$('quickArea').value='';calculate();saveCalc();$('quickArea').focus()});
+document.querySelectorAll('[data-quick-room]').forEach(b=>b.addEventListener('click',()=>{if($('quickRoom').value===b.dataset.quickRoom)return;$('quickRoom').value=b.dataset.quickRoom;$('quickRoom').dispatchEvent(new Event('input',{bubbles:true}));}));
+$('quickPresets').addEventListener('click',e=>{const b=e.target.closest('[data-quick-area]');if(!b)return;$('quickArea').value=b.dataset.quickArea;$('quickArea').dispatchEvent(new Event('input',{bubbles:true}));});
+
+form.addEventListener('input',calculate);
+form.addEventListener('change',e=>{const x=e.target;if(x.hasAttribute('data-numeric')&&x.value.trim()!==''&&Number.isFinite(readNumber(x))){const n=val(x.id,+x.dataset.min,+x.dataset.max);x.value=String(x.dataset.step==='1'?Math.round(n):n)}calculate()});
+form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.hasAttribute('data-numeric')){e.preventDefault();e.target.blur()}});
+
+form.addEventListener('submit',e=>e.preventDefault());
+$('details').onclick=()=>$('modal').showModal(); $('close').onclick=()=>$('modal').close(); $('modal').addEventListener('click',e=>{if(e.target===$('modal')){const r=e.target.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+
+// Native horizontal portfolio carousel, grouped photo viewer.
+const projectData=[{"p":"Jasna łazienka ze złotymi akcentami","u":"Світла ванна із золотистими акцентами","dp":"Płytki imitujące marmur, ciepła faktura drewna i złota armatura tworzą eleganckie, spójne wnętrze.","du":"Плитка під мармур, тепла текстура дерева та золотиста сантехніка створюють елегантний, цілісний інтер’єр.","photos":["./assets/portfolio-white-detail-1.svg","./assets/portfolio-white-detail-2.svg","./assets/portfolio-white-detail-3.svg","./assets/tz-process-loop.mp4"],"preview":false,"facebookUrl":""},{"p":"Łazienka w czerni i drewnie","u":"Ванна кімната в чорних тонах і дереві","dp":"Nowoczesna łazienka z płytkami imitującymi czarny marmur ze złotymi żyłkami i ciepłą strukturą drewna. Całość uzupełniają kontrastowa ceramika sanitarna, podwieszane meble i dekoracyjne oświetlenie.","du":"Сучасна ванна кімната з плиткою під чорний мармур із золотистими прожилками та теплою текстурою дерева. Інтер’єр доповнюють контрастна сантехніка, підвісні меблі та декоративне освітлення.","photos":["./assets/portfolio-7112.jpg","./assets/portfolio-7113.jpg"],"preview":false,"facebookUrl":""},{"p":"Łazienka z ciemnym kamieniem","u":"Ванна кімната з темним каменем","dp":"Elegancka łazienka z płytkami imitującymi ciemny kamień, jasną podłogą i przeszkloną kabiną prysznicową. Drewniane akcenty, czarna ceramika i podświetlane lustro tworzą spójne wnętrze.","du":"Елегантна ванна кімната з плиткою під темний камінь, світлою підлогою та скляною душовою кабіною. Деревні акценти, чорна сантехніка та підсвічування дзеркала створюють цілісний інтер’єр.","photos":["./assets/portfolio-7625.jpg","./assets/portfolio-7626.jpg"],"preview":false,"facebookUrl":""}];
+const track=$('projectTrack'),projectCards=[...track.querySelectorAll('.project-card')];
+const processVideo=$('processVideo'),processAlt=$('processAlt'),processToggle=$('processToggle'),processCard=$('processCard');
+const processReduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+let processVisible=false,processPausedByUser=false,processFallback=false;
+function updateProcessButton(){
+ processToggle.setAttribute('aria-label',tr('Powiększ film','Збільшити відео'));
+ processToggle.innerHTML='<svg class="ico" aria-hidden="true"><use href="#portfolio-expand"/></svg>';
+}
+function pauseProcess(){processVideo.pause();processAlt.pause()}
+function playProcess(){
+ if(!processVideo.getAttribute('src'))processVideo.src=processVideo.dataset.src;
+ for(const video of (processFallback?[processVideo,processAlt]:[processVideo])){
+  video.muted=true;video.defaultMuted=true;video.defaultPlaybackRate=processFallback?1.15:1;video.playbackRate=processFallback?1.15:1;
+  video.play().catch(()=>{if(video===processVideo&&!video.error){updateProcessButton();processToggle.classList.add('needs-play')}});
+ }
+}
+function syncProcessPlayback(){
+ if(processVisible&&!document.hidden&&!processReduced.matches&&!processPausedByUser&&!$('photoDialog').open)playProcess();
+ else pauseProcess();
+}
+processVideo.addEventListener('error',()=>{
+ if(processFallback){processToggle.classList.add('needs-play');return;}
+ processFallback=true;
+ processVideo.parentElement.classList.add('is-fallback');
+ processAlt.hidden=false;
+ processVideo.src=processVideo.dataset.fallback;
+ processAlt.src=processVideo.dataset.fallback;
+ if(processVisible&&!document.hidden&&!processPausedByUser&&!processReduced.matches&&!$('photoDialog').open)playProcess();
+});
+processVideo.addEventListener('loadedmetadata',()=>{processVideo.playbackRate=processFallback?1.15:1});
+processAlt.addEventListener('loadedmetadata',()=>{processAlt.playbackRate=1.15;if(Number.isFinite(processAlt.duration)&&processAlt.duration>1)processAlt.currentTime=processAlt.duration*.5});
+processVideo.addEventListener('play',()=>{processToggle.classList.remove('needs-play');updateProcessButton()});
+processVideo.addEventListener('pause',updateProcessButton);
+processToggle.addEventListener('click',pauseProcess);
+if('IntersectionObserver' in window){const processObserver=new IntersectionObserver(entries=>{for(const entry of entries){processVisible=entry.isIntersecting&&entry.intersectionRatio>=.6;syncProcessPlayback()}},{threshold:[0,.6]});processObserver.observe(processVideo.parentElement)}else{processVisible=true;syncProcessPlayback()}
+document.addEventListener('visibilitychange',syncProcessPlayback);
+processReduced.addEventListener?.('change',syncProcessPlayback);
+
+let projectCurrent=0,photoProject=0,photoCurrent=0;
+function moveGallery(delta){
+ const next=photoCurrent+delta,count=projectData[photoProject].photos.length;
+ if(next>=count){photoProject=(photoProject+1)%projectData.length;renderPhoto(0);}
+ else if(next<0){photoProject=(photoProject-1+projectData.length)%projectData.length;renderPhoto(projectData[photoProject].photos.length-1);}
+ else renderPhoto(next);
+}
+function movePhotoProject(delta){photoProject=(photoProject+delta+projectData.length)%projectData.length;renderPhoto(0);}
+function currentProject(){
+ const max=Math.max(0,track.scrollWidth-track.clientWidth);
+ if(max>2&&track.scrollLeft>=max-2)return projectCards.length-1;
+ const start=track.getBoundingClientRect().left;
+ let best=0,distance=Infinity;
+ for(let i=0;i<projectCards.length;i++){const d=Math.abs(projectCards[i].getBoundingClientRect().left-start);if(d<distance){best=i;distance=d;}}
+ return best;
+}
+let renderedProject=-1,projectScrollFrame=0;
+function syncProjects(){
+ projectCurrent=currentProject();if(renderedProject===projectCurrent)return;renderedProject=projectCurrent;
+ projectCards.forEach((card,index)=>card.classList.toggle('is-current',index===projectCurrent));
+ $('projectIndexCurrent').textContent=projectCurrent+1;$('projectIndexTotal').textContent=projectCards.length;
+ $('projectPrev').disabled=projectCurrent===0;$('projectNext').disabled=projectCurrent===projectCards.length-1;
+}
+function queueProjectSync(){if(projectScrollFrame)return;projectScrollFrame=requestAnimationFrame(()=>{projectScrollFrame=0;syncProjects();});}
+function moveProject(delta){
+ const max=Math.max(0,track.scrollWidth-track.clientWidth),start=track.getBoundingClientRect().left;
+ const stops=[...new Set(projectCards.map(card=>Math.round(Math.max(0,Math.min(max,track.scrollLeft+card.getBoundingClientRect().left-start)))))].sort((a,b)=>a-b);
+ const left=delta>0?(stops.find(x=>x>track.scrollLeft+2)??max):([...stops].reverse().find(x=>x<track.scrollLeft-2)??0);
+ track.scrollTo({left,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+track.addEventListener('scroll',queueProjectSync,{passive:true});
+window.addEventListener('resize',queueProjectSync,{passive:true});
+queueProjectSync();
+
+
+
+$('projectPrev').onclick=()=>moveProject(-1);$('projectNext').onclick=()=>moveProject(1);
+track.addEventListener('keydown',e=>{if(e.target===track&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();moveProject(e.key==='ArrowRight'?1:-1)}});
+function renderPhoto(index){
+ const p=projectData[photoProject],count=p.photos.length;photoCurrent=(index+count)%count;
+ const image=$('photoLarge'),movie=$('photoMovie'),src=typeof p.photos[photoCurrent]==='string'?p.photos[photoCurrent]:'./assets/work-'+p.photos[photoCurrent]+'.webp';
+ const isMovie=/\.mp4$/i.test(src);
+ image.hidden=isMovie;movie.hidden=!isMovie;
+ if(isMovie){if(movie.dataset.entry!==src){movie.dataset.entry=src;movie.src=processFallback?processVideo.dataset.fallback:src;movie.muted=true;movie.play().catch(()=>{});}}
+ else{movie.pause();delete movie.dataset.entry;movie.removeAttribute('src');movie.load();image.referrerPolicy='no-referrer';if(image.getAttribute('src')!==src)image.src=src;image.alt=tr(p.p,p.u);}
+ $('photoTitle').textContent=tr(p.p,p.u);$('photoDescription').textContent=tr(p.dp,p.du);if(p.preview)$('photoDescription').textContent+=' · '+tr('Zdjęcie poglądowe: Max Vakhtbovych / Pexels.','Демонстраційне фото: Max Vakhtbovych / Pexels.');
+ $('photoProjectCount').textContent=(p.preview?tr('Inspiracja ','Ідея '):tr('Realizacja ','Робота '))+(photoProject+1)+' / '+projectData.length;
+ $('photoIndex').textContent=(isMovie?tr('Film ','Відео '):tr('Zdjęcie ','Фото '))+(photoCurrent+1)+' / '+count;
+ const dots=$('photoDots');
+ if(dots.childElementCount!==count){
+  dots.replaceChildren(...p.photos.map((_,i)=>{
+   const b=document.createElement('button');b.type='button';b.className='photo-dot';b.onclick=()=>renderPhoto(i);return b;
+  }));
+ }
+ [...dots.children].forEach((b,i)=>{
+  b.setAttribute('aria-label',(/\.mp4$/i.test(p.photos[i])?tr('Film ','Відео '):tr('Zdjęcie ','Фото '))+(i+1)+' / '+count);
+  if(i===photoCurrent)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+ });
+ $('photoPrev').disabled=count<2&&projectData.length<2;$('photoNext').disabled=count<2&&projectData.length<2;
+ const fb=$('photoFacebook');fb.hidden=true;fb.removeAttribute('href');const source=$('photoSource');source.hidden=!p.preview;if(p.preview){source.href=p.source;source.setAttribute('aria-label',tr('Źródło zdjęcia: Pexels','Джерело фото: Pexels'));return;}else source.removeAttribute('href');
+ const projectFacebookUrl=p.facebookUrl||'https://www.facebook.com/share/1Gb2gmWPMG/?mibextid=wwXIfr';
+ $('photoFacebookTitle').textContent='Facebook';
+ fb.setAttribute('aria-label',p.facebookUrl?tr('Zobacz post na Facebooku','Переглянути допис у Facebook'):tr('Profil TZ TEAM na Facebooku','Сторінка TZ TEAM у Facebook'));fb.title=fb.getAttribute('aria-label');
+ $('photoFacebookMeta').textContent=p.facebookUrl?'TZ TEAM · Facebook':tr('Profil firmy','Профіль компанії');
+ try{const link=new URL(projectFacebookUrl);if(link.protocol==='https:'&&['facebook.com','www.facebook.com','m.facebook.com','fb.watch'].includes(link.hostname)){fb.href=link.href;fb.hidden=false}}catch(e){}
+ $('photoPrev').setAttribute('aria-label',photoCurrent===0?tr('Poprzednia realizacja — ostatnie zdjęcie','Попередня робота — останнє фото'):tr('Poprzednie zdjęcie','Попереднє фото'));
+ $('photoNext').setAttribute('aria-label',photoCurrent===count-1?tr('Następna realizacja — pierwsze zdjęcie','Наступна робота — перше фото'):tr('Następne zdjęcie','Наступне фото'));
+}
+document.querySelectorAll('#realizacje [data-project]').forEach(btn=>btn.addEventListener('click',()=>{photoProject=Number(btn.dataset.project);$('photoDialog').showModal();pauseProcess();renderPhoto(Number(btn.dataset.photo||0));$('photoClose').focus({preventScroll:true})}));
+$('photoMovie').addEventListener('error',()=>{const movie=$('photoMovie'),fallback=processVideo.dataset.fallback;if(!movie.hidden&&movie.getAttribute('src')&&movie.getAttribute('src')!==fallback){movie.src=fallback;movie.play().catch(()=>{})}});
+$('photoDialog').addEventListener('close',()=>{const movie=$('photoMovie');movie.pause();delete movie.dataset.entry;movie.removeAttribute('src');movie.load();syncProcessPlayback()});
+$('photoClose').onclick=()=>$('photoDialog').close();$('photoPrev').onclick=()=>moveGallery(-1);$('photoNext').onclick=()=>moveGallery(1);
+$('photoProjectPrev').onclick=()=>movePhotoProject(-1);$('photoProjectNext').onclick=()=>movePhotoProject(1);
+$('photoDialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveGallery(e.key==='ArrowRight'?1:-1)}});
+$('photoDialog').addEventListener('click',e=>{if(e.target===$('photoDialog')){const rect=e.target.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)e.target.close()}});
+let swipeStart=null;
+document.querySelector('#photoDialog .photo-stage').addEventListener('touchstart',e=>{if(e.target.closest('.photo-overlay')||e.target.closest('video')){swipeStart=null;return;}if(e.touches.length===1)swipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY};else swipeStart=null},{passive:true});
+document.querySelector('#photoDialog .photo-stage').addEventListener('touchcancel',()=>{swipeStart=null},{passive:true});
+document.querySelector('#photoDialog .photo-stage').addEventListener('touchend',e=>{if(!swipeStart)return;const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)moveGallery(dx<0?1:-1)},{passive:true});
+
+// Exactly one category expanded; closing does not reset input values.
+function openCategory(id){
+ categoryIds.forEach(key=>{$(key).open=key===id});
+}
+categoryIds.forEach(id=>{
+ const category=$(id),summary=category.querySelector('summary');
+ summary.addEventListener('click',e=>{
+  e.preventDefault();
+  openCategory(category.open?null:id);
+ });
+});
+// The informational service labels never navigate. The calculator CTA scrolls
+// only on deliberate activation, without leaving a fragment in the address.
+document.querySelectorAll('.hero .cta a[href="#kalkulator"]').forEach(link=>{
+ link.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  $('kalkulator').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+ });
+});
+
+// Optional room geometry helper. Only applies values after confirmation.
+function roomAreas(l,w,h,o=0){
+ if(![l,w,h,o].every(Number.isFinite)||l<=0||w<=0||h<=0||o<0)return null;
+ const gross=2*(l+w)*h, floor=Math.round(l*w*100)/100,walls=Math.round((gross-o)*100)/100;
+ if(o>gross||floor<=0||floor>100||walls<0||walls>400)return null;
+ return {floor,walls};
+}
+const areaFields=['areaLength','areaWidth','areaHeight','areaOpenings'];
+const areaFormatFields=['areaFloorFormat','areaWallFormat'];
+const areaFormatIds=publicPrices.filter(x=>x.category==='tile'&&x.baseTile).map(x=>x.id);
+function tileAreaQuantities(a,floorFormat,wallFormat,allowed){
+ const quantities={};
+ if(!a)return quantities;
+ for(const [id,area] of [[floorFormat,a.floor],[wallFormat,a.walls]])if(allowed.includes(id)&&area>0)quantities[id]=Math.round(((quantities[id]||0)+area)*100)/100;
+ return quantities;
+}
+function areaNumber(id){const v=$(id).value.trim().replace(',','.');return v===''?(id==='areaOpenings'?0:NaN):/^\d+(?:\.\d*)?$|^\.\d+$/.test(v)?Number(v):NaN}
+function previewArea(){
+ const quick=form.dataset.calcMode==='quick',tileQuick=quick&&$('quickRoom').value==='tile';
+ $('areaDialog').dataset.mode=quick?'quick':'detail';
+ $('areaFloorLabel').textContent=tileQuick?tr('Powierzchnia okładziny','Площа облицювання'):tr('Podłoga','Підлога');
+ $('areaExplain').textContent=tileQuick?tr('Podaj dwa wymiary prostokątnej powierzchni pod płytki (ściana lub podłoga).','Вкажіть два розміри прямокутної поверхні під плитку (стіна або підлога).'):quick?tr('Podaj długość i szerokość prostokątnego pomieszczenia. Wynik zostanie wpisany do szybkiej wyceny.','Вкажіть довжину і ширину прямокутного приміщення. Площа підставиться у швидкий розрахунок.'):tr('Dla prostokątnego pomieszczenia. Odlicz opcjonalnie powierzchnię drzwi i okien w strefie płytek.','Для прямокутної кімнати. За потреби відніміть площу дверей та вікон у зоні плитки.');
+ $('areaApplyLabel').textContent=quick?tr('Zastosuj powierzchnię','Застосувати площу'):tr('Zastosuj do układania płytek','Застосувати до укладання плитки');
+ const values=areaFields.map(areaNumber);
+ if(quick){
+  const [l,w]=values,floor=Math.round(l*w*100)/100,valid=Number.isFinite(l)&&Number.isFinite(w)&&l>0&&w>0&&floor>=1&&floor<=500;
+  $('areaFloor').textContent=valid?nf.format(floor)+' m²':'—';$('areaWalls').textContent='—';$('areaApply').disabled=!valid;
+  $('areaError').textContent=!valid&&$('areaLength').value.trim()&&$('areaWidth').value.trim()?tr('Podaj prawidłowe wymiary. Powierzchnia: 1–500 m².','Вкажіть коректні розміри. Площа: 1–500 м².'):'';
+  return valid?{floor}:null;
+ }
+ const a=roomAreas(...values);
+ $('areaFloor').textContent=a?a.floor+' m²':'—';$('areaWalls').textContent=a?a.walls+' m²':'—';$('areaApply').disabled=!a||!Object.keys(tileAreaQuantities(a,...areaFormatFields.map(id=>$(id).value),areaFormatIds)).length;
+ $('areaError').textContent=!a&&areaFields.every(id=>id==='areaOpenings'||$(id).value.trim())?tr('Sprawdź wymiary i otwory. Limity: podłoga 100 m², ściany 400 m².','Перевірте розміри та прорізи. Межі: підлога 100 м², стіни 400 м².'):'';
+ return a;
+}
+$('areaOpen').onclick=()=>{previewArea();$('areaDialog').showModal()};
+$('areaClose').onclick=()=>$('areaDialog').close();
+$('areaForm').addEventListener('input',previewArea);
+$('areaForm').addEventListener('change',previewArea);
+$('areaForm').addEventListener('submit',e=>{e.preventDefault();const a=previewArea();if(!a)return;if(form.dataset.calcMode==='quick'){$('quickArea').value=String(a.floor);calculate();saveCalc();$('areaDialog').close();return;}const quantities=tileAreaQuantities(a,...areaFormatFields.map(id=>$(id).value),areaFormatIds);if(!Object.keys(quantities).length)return;const changed=areaFormatIds.some(id=>val(id,0,2000)>0&&Math.abs(val(id,0,2000)-(quantities[id]||0))>0.001);if(changed&&!window.confirm(tr('Zastąpić wcześniej wpisane powierzchnie formatów płytek? Pozostałe prace pozostaną bez zmian.','Замінити раніше введені площі форматів плитки? Інші роботи залишаться без змін.')))return;for(const id of areaFormatIds)$(id).value=quantities[id]?String(quantities[id]):'';openCategory('cat-floor');$('prices-tile').open=true;calculate();saveCalc();$('areaDialog').close()});
+const calcKey='tzteam-calculator-real-prices-v2';
+function calcInputs(){return [...form.querySelectorAll('input[data-numeric],input[type=radio],input[type=checkbox]')]}
+function isCalcDirty(){return form.dataset.calcMode==='detail'||$('quickRoom').value!=='bath'||calcInputs().some(x=>x.hasAttribute('data-numeric')?x.value.trim()!=='':x.checked!==x.defaultChecked)||areaFields.some(id=>$(id).value.trim()!=='')||areaFormatFields.some(id=>$(id).value!==$(id).options[0].value)}
+let calcSaveTimer=null,lastSavedCalc;
+function queueCalcSave(){
+ $('resetAll').disabled=!isCalcDirty();
+ clearTimeout(calcSaveTimer);calcSaveTimer=setTimeout(saveCalc,180);
+}
+function saveCalc(){
+ clearTimeout(calcSaveTimer);calcSaveTimer=null;
+ const dirty=isCalcDirty();
+ const values=calcInputs().map(x=>x.hasAttribute('data-numeric')?{id:x.id,value:x.value}:{id:x.id,name:x.name,value:x.value,checked:x.checked});
+ [...areaFields,...areaFormatFields].forEach(id=>values.push({id,value:$(id).value}));
+ const serialized=dirty?JSON.stringify({version:3,mode:form.dataset.calcMode==='detail'?'detail':'quick',room:$('quickRoom').value,values}):null;
+ try{if(serialized!==lastSavedCalc){if(serialized!==null)localStorage.setItem(calcKey,serialized);else localStorage.removeItem(calcKey);lastSavedCalc=serialized}}catch(e){}
+ $('resetAll').disabled=!dirty;
+}
+function restoreCalc(){
+ try{const saved=JSON.parse(localStorage.getItem(calcKey)||'[]'),values=Array.isArray(saved)?saved:saved?.version===3?saved.values:null;if(!Array.isArray(values))return;if(!Array.isArray(saved)){if(Object.prototype.hasOwnProperty.call(quickLabels,saved.room))$('quickRoom').value=saved.room;setCalcMode(saved.mode,{persist:false,recalculate:false});}calcInputs().forEach(x=>{const v=values.find(y=>y&&((x.id&&y.id===x.id)||(!x.id&&y.name===x.name&&y.value===x.value)));if(!v)return;if(x.hasAttribute('data-numeric')){if(typeof v.value==='string'&&v.value.length<=20)x.value=v.value}else if(typeof v.checked==='boolean')x.checked=v.checked});areaFields.forEach(id=>{const v=values.find(y=>y&&y.id===id);if(v&&typeof v.value==='string'&&v.value.length<=20)$(id).value=v.value});areaFormatFields.forEach(id=>{const v=values.find(y=>y&&y.id===id);if(v&&[...$(id).options].some(o=>o.value===v.value))$(id).value=v.value})}catch(e){}
+}
+form.addEventListener('input',queueCalcSave);form.addEventListener('change',saveCalc);
+$('areaForm').addEventListener('input',queueCalcSave);$('areaForm').addEventListener('change',saveCalc);
+window.addEventListener('pagehide',saveCalc);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCalc()});
+document.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',saveCalc));
+$('resetAll').onclick=()=>{if(!isCalcDirty()||!window.confirm(tr('Wyczyścić wszystkie wybrane prace i wymiary?','Очистити всі роботи та введені розміри?')))return;form.reset();$('quickRoom').value='bath';$('areaForm').reset();openCategory(null);setCalcMode('quick',{persist:false});saveCalc()};
+restoreCalc();saveCalc();
+
+
+ // Service-area information, with direct navigation to existing sections.
+ $('locationOpen').onclick=()=>{$('locationDialog').showModal()};
+ $('locationClose').onclick=()=>$('locationDialog').close();
+ function locationNavigate(id){
+  $('locationDialog').close();
+  const target=$(id),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+ }
+ $('locationCalc').onclick=()=>locationNavigate('kalkulator');
+ $('locationContact').onclick=()=>locationNavigate('kontakt');
+ $('locationDialog').addEventListener('click',e=>{
+  if(e.target!==$('locationDialog'))return;
+  const r=e.target.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
+ });
+
+
+ // Unified consent and measurement. No provider scripts load until permitted AND configured.
+ const metaValue=name=>document.querySelector('meta[name="'+name+'"]').content.trim();
+ const metaId=metaValue('tz-meta-pixel'),gaId=metaValue('tz-ga4'),adsId=metaValue('tz-google-ads');
+ const consentKey='tz-privacy-v2',sourceKey='tz-campaign-v1';
+ let analytics=false,marketing=false,pixelStarted=false,googleStarted=false,gaStarted=false,adsStarted=false,consentBannerTimer=null;
+ const tracked={meta:new Set(),ga:new Set()};
+ let lastGoogleConsent='',lastGaMarketing=null;
+ const validGa=/^G-[A-Z0-9]+$/.test(gaId),validAds=/^AW-\d+$/.test(adsId);
+ const denied={ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('consent','default',denied);
+ gtag('set','ads_data_redaction',true);
+ function storedChoice(){
+  try{const v=JSON.parse(localStorage.getItem(consentKey)||'null');return v&&typeof v.analytics==='boolean'&&typeof v.marketing==='boolean'&&Number.isFinite(v.at)&&Date.now()>=v.at&&Date.now()-v.at<180*86400000?v:null}catch(e){return null}
+ }
+ function campaignSource(){
+  if(!marketing)return {};
+  const q=new URLSearchParams(location.search),out={};
+  for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']){
+   const v=q.get(k);if(v&&/^[a-zA-Z0-9_ .-]{1,120}$/.test(v))out[k]=v;
+  }
+  try{if(Object.keys(out).length)sessionStorage.setItem(sourceKey,JSON.stringify(out));else return JSON.parse(sessionStorage.getItem(sourceKey)||'{}')}catch(e){}
+  return out;
+ }
+ function campaignLine(){const a=campaignSource();return Object.keys(a).length?'Źródło kampanii: '+Object.entries(a).map(([k,v])=>k+'='+v).join('; '):''}
+ function startPixel(){
+  if(!marketing||pixelStarted||!/^\d{5,25}$/.test(metaId))return;
+  if(!window.fbq){
+   const f=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};
+   f.push=f;f.loaded=true;f.version='2.0';f.queue=[];window.fbq=f;window._fbq=f;
+   const script=document.createElement('script');script.async=true;script.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(script);
+  }
+  pixelStarted=true;
+  window.fbq('consent','grant');window.fbq('set','autoConfig',false,metaId);window.fbq('init',metaId);window.fbq('track','PageView');
+ }
+ function updateGoogleConsent(){
+  const state={analytics_storage:analytics?'granted':'denied',ad_storage:marketing?'granted':'denied',ad_user_data:marketing?'granted':'denied',ad_personalization:marketing?'granted':'denied'};
+  const key=JSON.stringify(state);if(key!==lastGoogleConsent){gtag('consent','update',state);lastGoogleConsent=key}
+ }
+ function startGoogle(){
+  const ga=analytics&&validGa,ads=marketing&&validAds;
+  if(!ga&&!ads)return;
+  updateGoogleConsent();
+  if(!googleStarted){
+   googleStarted=true;gtag('js',new Date());
+   const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga?gaId:adsId);document.head.appendChild(script);
+  }
+  if(ga&&!gaStarted){gaStarted=true;lastGaMarketing=marketing;gtag('config',gaId,{send_page_view:false,allow_google_signals:marketing,allow_ad_personalization_signals:marketing});gtag('event','page_view',{send_to:gaId})}
+  if(ga&&gaStarted&&lastGaMarketing!==marketing){lastGaMarketing=marketing;gtag('config',gaId,{update:true,send_page_view:false,allow_google_signals:marketing,allow_ad_personalization_signals:marketing})}
+  if(ads&&!adsStarted){adsStarted=true;gtag('config',adsId,{send_page_view:false})}
+ }
+ function trackSite(metaName,gaName,custom=false,params={}){
+  if(marketing&&pixelStarted&&typeof window.fbq==='function')window.fbq(custom?'trackCustom':'track',metaName,params);
+  if(analytics&&gaStarted)gtag('event',gaName,{...params,send_to:gaId});
+ }
+ function deleteCookies(test){
+  const names=document.cookie.split(';').map(x=>x.trim().split('=')[0]).filter(test);
+  const host=location.hostname;
+  for(const n of names){
+   document.cookie=n+'=; Max-Age=0; path=/';
+   document.cookie=n+'=; Max-Age=0; path=/; domain='+host;
+   if(host==='www.tzteam.pl'||host==='tzteam.pl')document.cookie=n+'=; Max-Age=0; path=/; domain=.tzteam.pl';
+  }
+ }
+ function clearMarketing(){
+  try{sessionStorage.removeItem(sourceKey)}catch(e){}
+  if(pixelStarted&&window.fbq)window.fbq('consent','revoke');
+  deleteCookies(n=>/^_fb[pc]$|^_gcl(?:_|$)|^_gac_/.test(n));
+ }
+ function chooseConsent(a,m){
+  if(consentBannerTimer!==null){clearTimeout(consentBannerTimer);consentBannerTimer=null}
+  const revoke=(analytics&&!a)||(marketing&&!m),loaded=googleStarted||pixelStarted;
+  analytics=a;marketing=m;
+  let saved=false;try{localStorage.setItem(consentKey,JSON.stringify({analytics:a,marketing:m,at:Date.now()}));saved=true}catch(e){}
+  $('cookieBanner').hidden=true;if($('privacyDialog').open)$('privacyDialog').close();
+  if(!marketing)clearMarketing();
+  if(!analytics)deleteCookies(n=>/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(n));
+  if(revoke&&googleStarted){
+   updateGoogleConsent();
+   if(gaStarted&&!a)window['ga-disable-'+gaId]=true;
+  }
+  if(revoke&&loaded&&saved){location.reload();return}
+  if(gaStarted&&a)window['ga-disable-'+gaId]=false;
+  if(pixelStarted&&m&&window.fbq)window.fbq('consent','grant');
+  if(marketing){campaignSource();startPixel()}
+  startGoogle();
+ }
+ function setupPrivacy(){
+  const choice=storedChoice();analytics=choice?.analytics===true;marketing=choice?.marketing===true;
+  $('cookieBanner').hidden=true;
+  if(!marketing)clearMarketing();
+  if(!analytics)deleteCookies(n=>/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(n));
+  if(!choice)consentBannerTimer=setTimeout(()=>{consentBannerTimer=null;$('cookieBanner').hidden=false},3000);
+  if(marketing){campaignSource();startPixel()}startGoogle();
+ }
+ $('cookieAccept').onclick=$('privacyAccept').onclick=()=>chooseConsent(true,true);
+ $('cookieReject').onclick=$('privacyReject').onclick=()=>chooseConsent(false,false);
+ $('privacySave').onclick=()=>chooseConsent($('consentAnalytics').checked,$('consentMarketing').checked);
+ $('cookieMore').onclick=$('privacyOpen').onclick=()=>{$('consentAnalytics').checked=analytics;$('consentMarketing').checked=marketing;$('privacyDialog').showModal()};
+ $('privacyClose').onclick=()=>$('privacyDialog').close();
+ function trackOnce(metaName,gaName){
+  if(marketing&&pixelStarted&&!tracked.meta.has(metaName)){tracked.meta.add(metaName);window.fbq('trackCustom',metaName)}
+  if(analytics&&gaStarted&&!tracked.ga.has(gaName)){tracked.ga.add(gaName);gtag('event',gaName,{send_to:gaId})}
+ }
+ function trackCalculatorStart(){trackOnce('CalculatorStart','calculator_start')}
+ function trackCalculator(){
+  trackCalculatorStart();
+  if(leadEstimate)trackOnce('EstimateCompleted','estimate_completed');
+ }
+ form.addEventListener('input',trackCalculator);
+ form.addEventListener('change',trackCalculator);
+ $('areaForm').addEventListener('submit',trackCalculator);
+ $('resetAll').addEventListener('click',()=>{if(!leadEstimate){tracked.meta.clear();tracked.ga.clear()}});
+ document.querySelectorAll('[data-calc-target],a[href="#kalkulator"],#locationCalc').forEach(el=>el.addEventListener('click',trackCalculatorStart));
+ document.querySelectorAll('.project-detail,.project-cover').forEach(el=>el.addEventListener('click',()=>trackSite('ViewContent','portfolio_view',false,{content_category:'portfolio'})));
+ document.querySelectorAll('#kontakt a,.review-link,#locationContact').forEach(el=>el.addEventListener('click',()=>trackSite('Contact','contact_click')));
+ $('send').addEventListener('click',()=>{if(leadEstimate)trackSite('EstimateInquiryOpened','estimate_inquiry_opened',true)});
+ // Email intent is emitted by the validated original submit handler.
+ // Actual Lead / generate_lead / Google Ads conversion require confirmed receipt and real conversion label.
+ setupPrivacy();
+
+ // Polish on first visit; preserve the visitor's explicit language choice.
+ let initialLanguage='pl';
+ try{if(localStorage.getItem('tz-lang')==='ua')initialLanguage='ua';}catch(e){}
+ setLang(initialLanguage);
