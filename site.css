@@ -2268,3 +2268,6 @@ html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .conta
  html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,.contact-social a.contact-messenger):hover{background:transparent;border-color:var(--line)}
  html[data-theme=dark] #kontakt a.contact-phone:hover{border-color:var(--accent)}
 }
+
+/* Empty calculator state */
+#kalkulator :is(#resetAll,#quickPresets,#quickScope)[hidden]{display:none!important}
