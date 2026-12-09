@@ -43,10 +43,15 @@ test('draft storage debounces typing, writes once, and clears after reset',()=>{
 });
 
 test('startup assets are external, portfolio thumbnails are local and active focus respects reduced motion',()=>{
- assert.match(html,/href="\.\/site\.css\?v=13\.99"/);
- assert.match(html,/src="\.\/site\.js\?v=13\.99" defer/);
+ assert.match(html,/href="\.\/site\.css\?v=14\.00"/);
+ assert.match(html,/src="\.\/site\.js\?v=14\.00" defer/);
  assert.doesNotMatch(html,/<style>|<script>/);
  for(let i=1;i<=3;i++)assert.ok(fs.existsSync('assets/portfolio-white-detail-'+i+'-thumb.jpg'));
  assert.match(script,/classList\.toggle\('is-current',index===projectCurrent\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
+});
+
+test('review carousel highlights the active mobile card without changing photo scale',()=>{
+ assert.match(script,/reviewCards\.forEach\(\(card,index\)=>card\.classList\.toggle\('is-current',index===active\)\)/);
+ assert.match(css,/#opinie \.review-card\.is-current\{border-color:/);
 });

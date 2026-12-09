@@ -307,6 +307,33 @@ function moveProject(delta){
 track.addEventListener('scroll',queueProjectSync,{passive:true});
 window.addEventListener('resize',queueProjectSync,{passive:true});
 queueProjectSync();
+const reviewTrack=document.querySelector('#opinie .review-track');
+if(reviewTrack){
+ const reviewCards=[...reviewTrack.querySelectorAll('.review-card')];
+ const reviewMobile=window.matchMedia('(max-width:760px)');
+ let reviewFrame=0,reviewCurrent=-2;
+ function syncReviews(){
+  reviewFrame=0;
+  let active=-1;
+  if(reviewMobile.matches&&reviewCards.length){
+   const max=Math.max(0,reviewTrack.scrollWidth-reviewTrack.clientWidth);
+   if(max>2&&reviewTrack.scrollLeft>=max-2)active=reviewCards.length-1;
+   else{
+    const start=reviewTrack.getBoundingClientRect().left;
+    let best=Infinity;
+    reviewCards.forEach((card,index)=>{const d=Math.abs(card.getBoundingClientRect().left-start);if(d<best){best=d;active=index}});
+   }
+  }
+  if(active===reviewCurrent)return;
+  reviewCurrent=active;
+  reviewCards.forEach((card,index)=>card.classList.toggle('is-current',index===active));
+ }
+ function queueReviews(){if(!reviewFrame)reviewFrame=requestAnimationFrame(syncReviews)}
+ reviewTrack.addEventListener('scroll',queueReviews,{passive:true});
+ window.addEventListener('resize',queueReviews,{passive:true});
+ queueReviews();
+}
+
 
 
 

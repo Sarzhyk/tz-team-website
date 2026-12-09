@@ -2241,3 +2241,12 @@ html[data-theme=dark] #kalkulator[data-estimate-mode=quick] .calc-wrap{padding:1
 @media(max-width:350px){
  html[data-theme=dark] #kalkulator[data-estimate-mode=quick] .calc-wrap{padding:8px}
 }
+
+/* Review carousel: restrained active-card emphasis, without scaling photos. */
+@media(max-width:760px){
+ html[data-theme=dark] #opinie .review-card{transition:border-color .3s ease,background-color .3s ease}
+ html[data-theme=dark] #opinie .review-card.is-current{border-color:rgba(197,139,82,.64);background-color:#24211d}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-theme=dark] #opinie .review-card{transition:none}
+}
