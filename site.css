@@ -2280,3 +2280,14 @@ html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .conta
 #modal .remove-estimate{background:none;border:0;color:var(--muted);font-size:20px;min-width:32px;min-height:36px;cursor:pointer}
 #areaDialog[data-mode=quick] .area-detail-only{display:none!important}
 #areaDialog .area-preview{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
+
+/* v14.05 — live area slider */
+#kalkulator #form .quick-slider{display:flex;flex-direction:column;justify-content:center;gap:0;min-width:0;padding:0 8px 0 2px}
+#kalkulator #form .quick-slider[hidden]{display:none!important}
+#kalkulator .quick-slider input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:30px;margin:0;padding:0;border:0;outline-offset:3px;background:transparent;cursor:pointer;touch-action:pan-y;--range-progress:0%}
+#kalkulator .quick-slider input::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:linear-gradient(to right,var(--accent) var(--range-progress),#51473c var(--range-progress))}
+#kalkulator .quick-slider input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:21px;height:21px;border-radius:50%;background:var(--accent);border:2px solid #e0b589;margin-top:-8px}
+#kalkulator .quick-slider input::-moz-range-track{height:5px;border-radius:8px;background:#51473c}
+#kalkulator .quick-slider input::-moz-range-progress{height:5px;background:var(--accent);border-radius:8px}
+#kalkulator .quick-slider input::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--accent);border:2px solid #e0b589}
+#kalkulator .quick-slider-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);line-height:1.2}
