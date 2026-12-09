@@ -79,8 +79,8 @@ const quickScopeItems={
 function refreshQuickChoices(kind,area,property){
  const k=Object.prototype.hasOwnProperty.call(quickPresets,kind)?kind:'';
  document.querySelectorAll('[data-quick-room]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quickRoom===k)));
- $('quickPresets').hidden=!k;$('quickScope').hidden=!k;
- if(!k){$('quickScope').open=false;$('quickScopeList').replaceChildren();$('quickScopeExcluded').textContent='';$('quickAreaLabel').textContent=tr('Powierzchnia','Площа');return;}
+ $('quickPresets').hidden=false;$('quickScope').hidden=!k;
+ if(!k){const slider=$('quickAreaSlider');slider.value=String(Number.isFinite(area)?Math.max(0,Math.min(500,area)):0);slider.style.setProperty('--range-progress',(Number(slider.value)/Number(slider.max)*100)+'%');$('quickScope').open=false;$('quickScopeList').replaceChildren();$('quickScopeExcluded').textContent='';$('quickAreaLabel').textContent=tr('Powierzchnia','Площа');return;}
  $('quickAreaLabel').textContent=k==='tile'?tr('Powierzchnia płytek','Площа плитки'):tr('Powierzchnia podłogi','Площа підлоги');
  const slider=$('quickAreaSlider'),max=Math.max(100,Number.isFinite(area)?Math.ceil(area):100);slider.max=String(Math.min(500,max));slider.value=String(Number.isFinite(area)&&area>=1?Math.min(500,area):0);slider.setAttribute('aria-valuetext',area>=1?nf.format(area)+' m²':tr('Nie wybrano','Не вибрано'));slider.style.setProperty('--range-progress',(Number(slider.value)/Number(slider.max)*100)+'%');$('quickSliderMax').textContent=slider.max+' m²';
  const scope=quickScopeItems[k],list=scope[lang].slice();
@@ -232,7 +232,7 @@ document.addEventListener('click',e=>{if(!$('langSwitch').contains(e.target))clo
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('langMenu').hidden){closeLangMenu();$('langTrigger').focus();}});
 $('quickMode').addEventListener('click',()=>setCalcMode('quick'));
 $('detailMode').addEventListener('click',()=>setCalcMode('detail'));
-$('quickClear').addEventListener('click',()=>{$('quickArea').value='';calculate();saveCalc();$('quickArea').focus()});
+$('quickClear').addEventListener('click',()=>{$('quickArea').value='';calculate();saveCalc();$('quickArea').blur()});
 document.querySelectorAll('[data-quick-room]').forEach(b=>b.addEventListener('click',()=>{$('quickRoom').value=$('quickRoom').value===b.dataset.quickRoom?'':b.dataset.quickRoom;$('quickRoom').dispatchEvent(new Event('input',{bubbles:true}));}));
 $('quickAreaSlider').addEventListener('input',e=>{$('quickArea').value=Number(e.target.value)>0?e.target.value:'';calculate();queueCalcSave();});
 
@@ -255,8 +255,8 @@ function updateProcessButton(){
 }
 function pauseProcess(){processVideo.pause();processAlt.pause()}
 function playProcess(){
- if(!processVideo.getAttribute('src'))processVideo.src=processVideo.dataset.src;
- for(const video of (processFallback?[processVideo,processAlt]:[processVideo])){
+ if(!processVideo.getAttribute('src')){processVideo.preload='auto';processVideo.src=processVideo.dataset.src;}
+ for(const video of [processVideo]){
   video.muted=true;video.defaultMuted=true;video.defaultPlaybackRate=processFallback?1.15:1;video.playbackRate=processFallback?1.15:1;
   video.play().catch(()=>{if(video===processVideo&&!video.error){updateProcessButton();processToggle.classList.add('needs-play')}});
  }
@@ -268,10 +268,9 @@ function syncProcessPlayback(){
 processVideo.addEventListener('error',()=>{
  if(processFallback){processToggle.classList.add('needs-play');return;}
  processFallback=true;
- processVideo.parentElement.classList.add('is-fallback');
- processAlt.hidden=false;
+ processVideo.parentElement.classList.remove('is-fallback');
+ processAlt.hidden=true;
  processVideo.src=processVideo.dataset.fallback;
- processAlt.src=processVideo.dataset.fallback;
  if(processVisible&&!document.hidden&&!processPausedByUser&&!processReduced.matches&&!$('photoDialog').open)playProcess();
 });
 processVideo.addEventListener('loadedmetadata',()=>{processVideo.playbackRate=processFallback?1.15:1});
@@ -279,7 +278,7 @@ processAlt.addEventListener('loadedmetadata',()=>{processAlt.playbackRate=1.15;i
 processVideo.addEventListener('play',()=>{processToggle.classList.remove('needs-play');updateProcessButton()});
 processVideo.addEventListener('pause',updateProcessButton);
 processToggle.addEventListener('click',pauseProcess);
-if('IntersectionObserver' in window){const processObserver=new IntersectionObserver(entries=>{for(const entry of entries){processVisible=entry.isIntersecting&&entry.intersectionRatio>=.6;syncProcessPlayback()}},{threshold:[0,.6]});processObserver.observe(processVideo.parentElement)}else{processVisible=true;syncProcessPlayback()}
+if('IntersectionObserver' in window){const processObserver=new IntersectionObserver(entries=>{for(const entry of entries){processVisible=entry.isIntersecting&&entry.intersectionRatio>=.15;syncProcessPlayback()}},{threshold:[0,.15]});processObserver.observe(processVideo.parentElement);const preloadObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){if(!processVideo.getAttribute('src')){processVideo.preload='metadata';processVideo.src=processVideo.dataset.src;}preloadObserver.disconnect()}},{rootMargin:'250px'});preloadObserver.observe(processCard)}else{processVisible=true;syncProcessPlayback()}
 document.addEventListener('visibilitychange',syncProcessPlayback);
 processReduced.addEventListener?.('change',syncProcessPlayback);
 
