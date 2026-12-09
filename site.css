@@ -2304,3 +2304,8 @@ html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .conta
 #kalkulator #form #quickAreaSlider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border:2px solid var(--accent);background:#201e1b;border-radius:50%;box-shadow:0 1px 5px #0005}
 #kalkulator #form #quickAreaSlider::-moz-range-thumb{width:18px;height:18px;border:2px solid var(--accent);background:#201e1b;border-radius:50%}
 #kalkulator #form #quickClear{-webkit-tap-highlight-color:transparent}
+
+/* v14.07 — consistent soft corners on section and measurement icons */
+html[data-theme=dark] #kalkulator .calc-heading-icon,
+html[data-theme=dark] #kontakt .contact-heading-icon,
+html[data-theme=dark] #kalkulator .area-open-icon{border-radius:9px}
