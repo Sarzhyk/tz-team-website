@@ -2291,3 +2291,16 @@ html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .conta
 #kalkulator .quick-slider input::-moz-range-progress{height:5px;background:var(--accent);border-radius:8px}
 #kalkulator .quick-slider input::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--accent);border:2px solid #e0b589}
 #kalkulator .quick-slider-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);line-height:1.2}
+
+/* v14.06: full-width, touch-friendly slider with neutral active state */
+#kalkulator #form[data-calc-mode=quick] .quick-area-row{display:flex;flex-direction:column-reverse;gap:5px}
+#kalkulator #form[data-calc-mode=quick] .quick-area-input{align-self:flex-end;width:104px}
+#kalkulator #form[data-calc-mode=quick] .quick-area-input input{background:transparent;border:1px solid var(--line);text-align:right;color:var(--accent);font-size:20px;font-weight:650;height:38px;min-height:38px}
+#kalkulator #form .quick-slider{padding:0;gap:0;width:100%}
+#kalkulator #form #quickAreaSlider{appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:transparent;box-shadow:none;border:0;height:38px;outline:none}
+#kalkulator #form #quickAreaSlider:focus{outline:none;box-shadow:none;background:transparent}
+#kalkulator #form #quickAreaSlider:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(197,139,82,.25)}
+#kalkulator #form #quickAreaSlider::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--accent) var(--range-progress),#49443e var(--range-progress));border-radius:99px}
+#kalkulator #form #quickAreaSlider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border:2px solid var(--accent);background:#201e1b;border-radius:50%;box-shadow:0 1px 5px #0005}
+#kalkulator #form #quickAreaSlider::-moz-range-thumb{width:18px;height:18px;border:2px solid var(--accent);background:#201e1b;border-radius:50%}
+#kalkulator #form #quickClear{-webkit-tap-highlight-color:transparent}
