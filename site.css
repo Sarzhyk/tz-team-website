@@ -2347,3 +2347,6 @@ html[data-theme=dark] #kalkulator .area-open-icon{border-radius:9px}
 #kalkulator #form[data-calc-mode=quick] .quick-area-input{align-self:start}
 #kalkulator #form #quickAreaSlider{height:40px;min-height:40px;box-sizing:border-box;display:block;flex:none}
 #kalkulator #form .quick-slider-labels{margin-top:2px}
+
+/* v14.12 — match review Facebook mark to the rounded icon system */
+html[data-theme=dark] #opinie .review-link .review-facebook-mark{border-radius:9px;overflow:hidden}
