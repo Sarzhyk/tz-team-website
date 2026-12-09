@@ -80,12 +80,12 @@ function refreshQuickChoices(kind,area,property){
  const k=Object.prototype.hasOwnProperty.call(quickPresets,kind)?kind:'';
  document.querySelectorAll('[data-quick-room]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quickRoom===k)));
  $('quickPresets').hidden=false;$('quickScope').hidden=!k;
- if(!k){const slider=$('quickAreaSlider');slider.value=String(Number.isFinite(area)?Math.max(0,Math.min(500,area)):0);slider.style.setProperty('--range-progress',(Number(slider.value)/Number(slider.max)*100)+'%');$('quickScope').open=false;$('quickScopeList').replaceChildren();$('quickScopeExcluded').textContent='';$('quickAreaLabel').textContent=tr('Powierzchnia','Площа');return;}
+ if(!k){const slider=$('quickAreaSlider');slider.value=String(Number.isFinite(area)?Math.max(0,Math.min(500,area)):0);slider.style.setProperty('--range-progress',(Number(slider.value)/Number(slider.max)*100)+'%');$('quickScope').open=false;$('quickScopeList').replaceChildren();delete $('quickScopeList').dataset.renderKey;$('quickScopeExcluded').textContent='';$('quickAreaLabel').textContent=tr('Powierzchnia','Площа');return;}
  $('quickAreaLabel').textContent=k==='tile'?tr('Powierzchnia płytek','Площа плитки'):tr('Powierzchnia podłogi','Площа підлоги');
  const slider=$('quickAreaSlider'),max=Math.max(100,Number.isFinite(area)?Math.ceil(area):100);slider.max=String(Math.min(500,max));slider.value=String(Number.isFinite(area)&&area>=1?Math.min(500,area):0);slider.setAttribute('aria-valuetext',area>=1?nf.format(area)+' m²':tr('Nie wybrano','Не вибрано'));slider.style.setProperty('--range-progress',(Number(slider.value)/Number(slider.max)*100)+'%');$('quickSliderMax').textContent=slider.max+' m²';
  const scope=quickScopeItems[k],list=scope[lang].slice();
  if(property==='old')list.push(k==='bath'||k==='kitchen'||k==='tile'?tr('Demontaż starych płytek','Демонтаж старої плитки'):tr('Demontaż starej podłogi','Демонтаж старої підлоги'));
- $('quickScopeList').replaceChildren(...list.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+ const scopeList=$('quickScopeList'),scopeKey=list.join('\n');if(scopeList.dataset.renderKey!==scopeKey){scopeList.replaceChildren(...list.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));scopeList.dataset.renderKey=scopeKey;}
  $('quickScopeExcluded').textContent=scope.excluded[lang]+' '+tr('Bez materiałów.','Без матеріалів.');
 }
 function updateQuickAmount(total){
@@ -170,7 +170,7 @@ function validateLead(){
 }
 async function copyEstimate(){if(!leadEstimate)return false;const message=leadEstimate.msg;try{await navigator.clipboard.writeText(message);return true}catch(e){const t=document.createElement('textarea');t.value=message;const host=$('modal').open?$('modal'):document.body;host.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}}
 function copyFeedback(ok){const status=tr(ok?'Skopiowano wycenę. Wklej ją do wiadomości.':'Nie udało się skopiować.',''+(ok?'Розрахунок скопійовано. Вставте його в повідомлення.':'Не вдалося скопіювати.'));$('copyStatus').textContent=status;$('modalCopyStatus').textContent=status}
-function renderEstimateExtras(){if(typeof detailUXReady!=='undefined'&&detailUXReady)updateDetailUX();const visible=Boolean(leadEstimate);$('copyEstimate').hidden=!visible;$('modalCopy').hidden=!visible;$('estimateCount').textContent=visible&&leadEstimate.rows.length?tr('Pozycje: ','Робіт: ')+leadEstimate.rows.length:'';$('copyStatus').textContent='';$('modalCopyStatus').textContent=''}
+function renderEstimateExtras(){if(typeof detailUXReady!=='undefined'&&detailUXReady){if(form.dataset.calcMode==='detail')updateDetailUX();else updateFloatingDetail();}const visible=Boolean(leadEstimate);$('copyEstimate').hidden=!visible;$('modalCopy').hidden=!visible;$('estimateCount').textContent=visible&&leadEstimate.rows.length?tr('Pozycje: ','Робіт: ')+leadEstimate.rows.length:'';$('copyStatus').textContent='';$('modalCopyStatus').textContent=''}
 for(const id of ['copyEstimate','modalCopy'])$(id).addEventListener('click',async()=>copyFeedback(await copyEstimate()));
 $('messengerEstimate').addEventListener('click',()=>{if(!leadEstimate)return;const copying=copyEstimate();window.open('https://m.me/61592581974934','_blank','noopener,noreferrer');copying.then(copyFeedback);});
 $('items').addEventListener('click',e=>{const b=e.target.closest('[data-remove-work]');if(!b)return;const x=$(b.dataset.removeWork);if(x.type==='checkbox')x.checked=false;else x.value='';calculate();saveCalc();if(!leadEstimate)$('modal').close()});
@@ -233,7 +233,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('langMenu').hidd
 $('quickMode').addEventListener('click',()=>setCalcMode('quick'));
 $('detailMode').addEventListener('click',()=>setCalcMode('detail'));
 $('quickClear').addEventListener('click',()=>{$('quickArea').value='';calculate();saveCalc();$('quickArea').blur()});
-document.querySelectorAll('[data-quick-room]').forEach(b=>b.addEventListener('click',()=>{$('quickRoom').value=$('quickRoom').value===b.dataset.quickRoom?'':b.dataset.quickRoom;$('quickRoom').dispatchEvent(new Event('input',{bubbles:true}));}));
+let quickHeightAnimation=null;
+function animateQuickLayout(change){
+ const wrap=$('kalkulator').querySelector('.calc-wrap');
+ if(!wrap||!wrap.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches){change();return;}
+ const start=wrap.getBoundingClientRect().height;
+ if(quickHeightAnimation){quickHeightAnimation.cancel();quickHeightAnimation=null;}
+ change();
+ const end=wrap.getBoundingClientRect().height;
+ if(Math.abs(end-start)<1)return;
+ const animation=wrap.animate([{height:start+'px',overflow:'clip'},{height:end+'px',overflow:'clip'}],{duration:220,easing:'cubic-bezier(.2,.75,.25,1)'});
+ quickHeightAnimation=animation;
+ animation.onfinish=animation.oncancel=()=>{if(quickHeightAnimation===animation)quickHeightAnimation=null};
+}
+document.querySelectorAll('[data-quick-room]').forEach(b=>b.addEventListener('click',()=>animateQuickLayout(()=>{$('quickRoom').value=$('quickRoom').value===b.dataset.quickRoom?'':b.dataset.quickRoom;$('quickRoom').dispatchEvent(new Event('input',{bubbles:true}));saveCalc();})));
 $('quickAreaSlider').addEventListener('input',e=>{$('quickArea').value=Number(e.target.value)>0?e.target.value:'';calculate();queueCalcSave();});
 
 form.addEventListener('input',calculate);
