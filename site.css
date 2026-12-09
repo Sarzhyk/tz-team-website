@@ -2271,3 +2271,12 @@ html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .conta
 
 /* Empty calculator state */
 #kalkulator :is(#resetAll,#quickPresets,#quickScope)[hidden]{display:none!important}
+
+/* Compact estimate utilities */
+.estimate-copy{background:transparent;border:0;color:var(--muted);font:inherit;font-size:13px;min-height:36px;cursor:pointer;text-align:center}
+.estimate-copy[hidden],.estimate-meta:empty{display:none!important}
+.estimate-meta{font-size:11px;color:var(--muted);text-align:center;display:block}
+#modal .detail{grid-template-columns:auto minmax(0,1fr) auto auto;gap:7px}
+#modal .remove-estimate{background:none;border:0;color:var(--muted);font-size:20px;min-width:32px;min-height:36px;cursor:pointer}
+#areaDialog[data-mode=quick] .area-detail-only{display:none!important}
+#areaDialog .area-preview{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
