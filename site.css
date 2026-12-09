@@ -2181,19 +2181,22 @@ html[data-theme=dark] :is(#realizacje,#opinie,#kontakt,#kalkulator){border-radiu
 html[data-theme=dark] #realizacje #processCard .process-mosaic :is(.process-tile,.process-cover){border-radius:0}
 
 /* Subtle active portfolio focus: stable carousel geometry, no autoplay animation. */
-html[data-theme=dark] #realizacje .project-card{
+html[data-theme=dark] html[data-theme=dark] #realizacje .project-card,
+ html[data-theme=dark] #realizacje #processCard,
+html[data-theme=dark] #realizacje #processCard{
  transition:border-color .24s ease;
 }
-html[data-theme=dark] #realizacje .project-card.is-current{
+html[data-theme=dark] #realizacje .project-card.is-current,
+html[data-theme=dark] #realizacje #processCard.is-current{
  border-color:rgba(197,139,82,.54);
 }
-#realizacje .project-card>.project-cover>img,
+html[data-theme=dark] #realizacje .project-card>.project-cover>img,
 #realizacje #processCard .process-tile>img{
  transition:transform .32s ease-out,opacity .24s ease;
  transform:scale(1);
  opacity:.94;
 }
-#realizacje .project-card.is-current>.project-cover>img,
+html[data-theme=dark] #realizacje .project-card.is-current>.project-cover>img,
 #realizacje #processCard.is-current .process-tile>img{
  transform:scale(1.012);
  opacity:1;
@@ -2202,9 +2205,9 @@ html[data-theme=dark] #realizacje .project-card.is-current{
 #realizacje #processCard .process-tile>img{filter:brightness(1.035)}
 @media(prefers-reduced-motion:reduce){
  #realizacje .project-card,
- #realizacje .project-card>.project-cover>img,
+ html[data-theme=dark] #realizacje .project-card>.project-cover>img,
  #realizacje #processCard .process-tile>img{transition:none}
- #realizacje .project-card.is-current>.project-cover>img,
+ html[data-theme=dark] #realizacje .project-card.is-current>.project-cover>img,
  #realizacje #processCard.is-current .process-tile>img{transform:none}
 }
 /* Quick calculator: one consistent rhythm, lighter secondary controls. */

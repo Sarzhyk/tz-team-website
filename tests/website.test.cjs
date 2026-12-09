@@ -43,8 +43,8 @@ test('draft storage debounces typing, writes once, and clears after reset',()=>{
 });
 
 test('startup assets are external, portfolio thumbnails are local and active focus respects reduced motion',()=>{
- assert.match(html,/href="\.\/site\.css\?v=13\.98"/);
- assert.match(html,/src="\.\/site\.js\?v=13\.98" defer/);
+ assert.match(html,/href="\.\/site\.css\?v=13\.99"/);
+ assert.match(html,/src="\.\/site\.js\?v=13\.99" defer/);
  assert.doesNotMatch(html,/<style>|<script>/);
  for(let i=1;i<=3;i++)assert.ok(fs.existsSync('assets/portfolio-white-detail-'+i+'-thumb.jpg'));
  assert.match(script,/classList\.toggle\('is-current',index===projectCurrent\)/);
