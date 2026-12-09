@@ -2169,6 +2169,46 @@ html:is([data-theme],:root) #photoDialog .photo-nav{box-sizing:border-box;displa
 html:is([data-theme],:root) #photoDialog .photo-indicators{align-self:center;justify-self:center}
 html:is([data-theme],:root) #photoDialog .photo-indicators .photo-dot{width:24px;height:22px}
 html:is([data-theme],:root) #photoDialog #photoIndex{align-self:center;justify-self:center;text-align:center;line-height:1.2}
+
+/* Balanced architectural geometry: soften controls, not full-width sections. */
+html[data-theme=dark]{
+ --tz-radius-control:12px;
+ --tz-radius-card:16px;
+ --tz-radius-field:10px;
+ --tz-radius-dialog:20px;
+}
+html[data-theme=dark] .hero .cta>.btn,
+html[data-theme=dark] #kalkulator .result .calc-contact-actions>:is(#send,#messengerEstimate),
+html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,.contact-social .contact),
+html[data-theme=dark] #opinie .review-link{border-radius:var(--tz-radius-control)}
+html[data-theme=dark] #realizacje :is(.project-card,#processCard),
+html[data-theme=dark] #opinie .review-card,
+html[data-theme=dark] #kalkulator .calc-wrap{border-radius:var(--tz-radius-card)}
+html[data-theme=dark] #realizacje :is(.project-card,#processCard),
+html[data-theme=dark] #opinie .review-card{overflow:hidden}
+html[data-theme=dark] #realizacje .project-card>.project-cover,
+html[data-theme=dark] #realizacje #processCard .process-mosaic,
+html[data-theme=dark] #opinie .review-photo{border-radius:15px 15px 0 0}
+html[data-theme=dark] #realizacje :is(.project-nav button,.gallery-zoom){border-radius:10px}
+html[data-theme=dark] #realizacje .project-photo-count,
+html[data-theme=dark] #opinie .review-tag{border-radius:6px}
+html[data-theme=dark] #kalkulator :is(.v12-form>.area-open,.property-type .opt>span,.v12-category[open],.result .price,.quick-scope,.calc-mode-switch){border-radius:12px}
+html[data-theme=dark] #kalkulator :is(.v12-category>summary,.mount-sub,.price-field input:not([type=checkbox]):not([type=radio]),.quick-field input,.quick-field select,.quick-area-input input,.quick-room-card,.quick-presets button,.calc-mode-switch button){border-radius:var(--tz-radius-field)}
+html[data-theme=dark] #kalkulator .v12-category[open]>summary{border-radius:11px 11px 0 0}
+html[data-theme=dark] :is(#modal,#areaDialog,#leadDialog,#privacyDialog,#locationDialog,#photoDialog){border-radius:var(--tz-radius-dialog)}
+html[data-theme=dark] dialog[id] :is(.btn,.cookie-actions button,#privacySave,#areaApply,.lead-estimate,.area-preview,.consent-option,.location-icon,.location-cities li,.location-calc-link,button.dialog-close){border-radius:12px!important}
+html[data-theme=dark] dialog[id] :is(input:not([type=checkbox]):not([type=radio]),textarea,select){border-radius:var(--tz-radius-field)!important}
+html[data-theme=dark] #photoDialog :is(.photo-viewer,.photo-info){border-radius:16px}
+html[data-theme=dark] #photoDialog :is(#photoLarge,#photoMovie){border-radius:10px}
+html[data-theme=dark] #photoDialog :is(.photo-overlay .photo-project-nav,.photo-overlay .photo-project-nav button,.photo-nav #photoPrev,.photo-nav #photoNext,.photo-info .photo-facebook){border-radius:10px}
+html[data-theme=dark] .cookie-banner{border-radius:16px}
+html[data-theme=dark] .cookie-banner .cookie-actions button{border-radius:12px}
+html[data-theme] .hero .lang-switch,
+html[data-theme] .hero .lang-switch::before{border-radius:14px!important}
+html[data-theme] .hero .lang-switch :is(.lang-trigger,.lang-menu,.lang-menu button){border-radius:10px!important}
+/* Preserve squared-off architectural section divisions and mosaic tile seams. */
+html[data-theme=dark] :is(#realizacje,#opinie,#kontakt,#kalkulator){border-radius:0}
+html[data-theme=dark] #realizacje #processCard .process-mosaic :is(.process-tile,.process-cover){border-radius:0}
 </style>
 </head>
 <body>
