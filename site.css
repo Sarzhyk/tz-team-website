@@ -2616,3 +2616,206 @@ html[data-theme=dark] .hero::after{background-size:100% 100%,100% auto;backgroun
 
 /* v15.7 — equal left/right gutters for compact mobile hero actions. */
 @media(max-width:760px){html[data-theme=dark] .hero .hero-body{width:100%;max-width:100%}html[data-theme=dark] .hero .cta{margin-inline:auto;align-self:center;justify-self:center}}
+
+
+/* v16.0 — TZ TEAM design system.
+   Shared page rhythm, aligned content edges and component geometry.
+   Presentation only: preserve the hero photo, carousel navigation, language
+   controls, contact links, calculator state and approved price list. */
+:root{
+ --tz-gutter:24px;
+ --tz-section-gap:32px;
+ --tz-section-inset:12px;
+ --tz-space-1:4px;
+ --tz-space-2:8px;
+ --tz-space-3:12px;
+ --tz-space-4:16px;
+ --tz-card-padding:12px;
+ --tz-card-gap:8px;
+ --tz-action-height:46px;
+ --tz-field-height:44px;
+ --tz-radius-card:14px;
+ --tz-radius-control:12px;
+ --tz-radius-field:10px;
+ --tz-heading-size:clamp(26px,3vw,32px);
+ --tz-body-size:14px;
+ --tz-media-ratio:4/3;
+ --tz-card-mobile-width:min(76%,280px);
+}
+html[data-theme]{
+ --tz-radius-card:14px;
+ --tz-radius-control:12px;
+ --tz-radius-field:10px;
+}
+@media(max-width:760px){
+ :root{
+  --tz-gutter:16px;
+  --tz-section-gap:24px;
+  --tz-section-inset:8px;
+  --tz-action-height:44px;
+  --tz-heading-size:clamp(23px,6.4vw,26px);
+  --tz-media-ratio:1/1;
+ }
+}
+@media(max-width:350px){:root{--tz-gutter:16px;--tz-heading-size:23px;--tz-card-padding:12px}}
+html[data-theme] .wrap{
+ box-sizing:border-box;width:100%;max-width:var(--max);margin-inline:auto;
+ padding-inline:var(--tz-gutter);
+}
+html[data-theme] .wrap .page{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tz-section-gap);min-width:0;
+}
+html[data-theme] .page>.hero{
+ width:auto;min-width:0;max-width:none;
+ margin-inline:calc(-1 * var(--tz-gutter));
+ padding-inline:var(--tz-gutter);padding-bottom:0;
+}
+html[data-theme] .hero .topbar{width:100%;min-width:0}
+html[data-theme] .hero .hero-body{min-width:0}
+html[data-theme] .hero .cta{gap:var(--tz-space-2)}
+html[data-theme] .hero .cta>.btn{
+ min-height:var(--tz-action-height);height:auto;border-radius:var(--tz-radius-control);
+ padding:8px 12px;font-size:var(--tz-body-size);line-height:1.25;
+}
+@media(max-width:760px){
+ html[data-theme] .page>.hero{gap:var(--tz-space-1)}
+ html[data-theme] .hero .hero-body{width:100%;max-width:100%;padding-top:0}
+ html[data-theme] .hero .cta{
+  width:min(88%,320px);max-width:100%;grid-template-columns:minmax(0,1fr);
+  margin:var(--tz-space-2) auto 0;align-self:center;justify-self:center;
+ }
+ html[data-theme] .hero .cta>.btn{gap:var(--tz-space-2);padding:6px 10px}
+}
+@media(max-width:350px){
+ html[data-theme] .hero .cta{width:92%}
+ html[data-theme] .hero .cta>.btn{font-size:13px}
+}
+/* Shared section edges; remove legacy negative inter-section offsets. */
+html[data-theme] .page>:is(#realizacje,#kalkulator,#opinie,#kontakt){
+ min-width:0;width:100%;max-width:100%;margin:0;
+ padding:var(--tz-section-inset) 0 0;
+ border:0;border-top:1px solid var(--line);border-radius:0;
+ background:transparent;box-shadow:none;gap:var(--tz-space-3);
+ overflow:visible;scroll-margin-top:var(--tz-gutter);
+}
+html[data-theme] .page>.hero+#realizacje,
+html[data-theme] .page>#kalkulator+#opinie{margin-top:0;padding-top:var(--tz-section-inset)}
+html[data-theme] .page>:is(#realizacje,#kalkulator,#opinie,#kontakt) h2{
+ margin:0;font-size:var(--tz-heading-size);line-height:1.2;
+ font-weight:650;letter-spacing:-.025em;overflow-wrap:break-word;
+}
+html[data-theme] #realizacje .portfolio-heading,
+html[data-theme] #kalkulator .calc-heading,
+html[data-theme] #opinie .review-head,
+html[data-theme] #kontakt>.contact-heading{
+ padding:0;gap:var(--tz-space-2);min-width:0;margin:0;
+ background:transparent;border:0;align-items:flex-start;
+}
+/* Headings share the same left baseline. Decorative icons occupy the right edge. */
+html[data-theme] #kalkulator .calc-heading-copy,
+html[data-theme] #kontakt .contact-heading-copy{order:-1;flex:1;min-width:0}
+html[data-theme] #kalkulator .calc-heading-icon,
+html[data-theme] #kontakt .contact-heading-icon{
+ width:34px;height:34px;flex:0 0 34px;margin:0;border-radius:var(--tz-radius-field);
+}
+html[data-theme] #realizacje .portfolio-heading h2::before,
+html[data-theme] #kalkulator .calc-heading-copy::before,
+html[data-theme] #opinie .review-head>div::before,
+html[data-theme] #kontakt .contact-heading-copy::before{
+ content:"";display:block;width:32px;height:2px;margin-bottom:var(--tz-space-2);
+ background:var(--accent);pointer-events:none;
+}
+html[data-theme] #realizacje .portfolio-heading .project-nav{align-self:center}
+html[data-theme] #kalkulator .calc-heading p,
+html[data-theme] #opinie .review-head .section-sub,
+html[data-theme] #kontakt .contact-intro{
+ margin:var(--tz-space-1) 0 0;font-size:var(--tz-body-size);line-height:1.4;
+}
+/* Same card width, media box and spacing for the two photo collections. */
+html[data-theme] #realizacje .project-track,
+html[data-theme] #opinie .review-track{
+ gap:var(--tz-card-gap);min-width:0;width:100%;max-width:100%;
+ padding:0;align-items:stretch;
+}
+html[data-theme] #realizacje .project-track{grid-auto-columns:calc((100% - var(--tz-card-gap))/2)}
+html[data-theme] #opinie .review-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-theme] #realizacje :is(.project-card,#processCard),
+html[data-theme] #opinie .review-card{
+ display:flex;flex-direction:column;align-self:stretch;min-width:0;
+ border-radius:var(--tz-radius-card);overflow:hidden;
+}
+html[data-theme] #realizacje .project-card>.project-cover,
+html[data-theme] #realizacje #processCard .process-mosaic,
+html[data-theme] #opinie .review-photo{
+ width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:var(--tz-media-ratio);
+ flex:none;border-radius:0;overflow:hidden;
+}
+html[data-theme] #realizacje .project-card .project-copy,
+html[data-theme] #realizacje #processCard .project-copy,
+html[data-theme] #opinie .review-content{
+ flex:1;min-width:0;padding:var(--tz-card-padding);gap:var(--tz-space-1);
+}
+html[data-theme] #realizacje .project-copy h3,
+html[data-theme] #opinie .review-content h3{font-size:16px;line-height:1.3;font-weight:650}
+html[data-theme] #realizacje .project-copy p,
+html[data-theme] #opinie .review-content p{font-size:13px;line-height:1.45}
+html[data-theme] #realizacje .project-card .project-detail{margin-top:auto;min-height:36px}
+html[data-theme] #opinie .review-author{margin-top:auto}
+@media(max-width:760px){
+ html[data-theme] #realizacje .project-track{grid-auto-columns:var(--tz-card-mobile-width)}
+ html[data-theme] #opinie .review-track{display:flex}
+ html[data-theme] #opinie .review-card{flex:0 0 var(--tz-card-mobile-width)}
+}
+/* Calculator: even columns, control geometry and aligned slider/input. */
+html[data-theme] #kalkulator.unified-calculator .calc-wrap{
+ padding:var(--tz-card-padding);gap:var(--tz-card-gap);border-radius:var(--tz-radius-card);
+}
+#kalkulator.unified-calculator #form{gap:var(--tz-space-2)}
+#kalkulator.unified-calculator #form>.quick-fields{gap:var(--tz-space-2)!important}
+#kalkulator.unified-calculator .property-type .v12-options{
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tz-card-gap);
+}
+#kalkulator.unified-calculator .property-type .opt>span{
+ min-height:var(--tz-field-height)!important;border-radius:var(--tz-radius-field);
+}
+#kalkulator.unified-calculator .quick-room-grid{
+ grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tz-card-gap);grid-auto-rows:1fr;
+}
+#kalkulator.unified-calculator .quick-room-card{
+ min-height:52px;border-radius:var(--tz-radius-field);height:100%;
+}
+#kalkulator.unified-calculator .quick-area-row{gap:var(--tz-card-gap);align-items:center}
+#kalkulator.unified-calculator .quick-area-input{align-self:center}
+#kalkulator.unified-calculator .quick-area-input input{height:var(--tz-field-height);min-height:var(--tz-field-height)}
+#kalkulator.unified-calculator .result .price{border-radius:var(--tz-radius-control)}
+#kalkulator.unified-calculator .compact-controls{gap:var(--tz-card-gap);align-items:stretch}
+#kalkulator.unified-calculator .compact-controls>:is(.catalog-toggle,.template-next){
+ flex:1 1 0;min-width:0;min-height:var(--tz-action-height);
+}
+#kalkulator.unified-calculator .result .calc-contact-actions{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tz-card-gap);align-items:stretch;
+}
+html[data-theme] #kalkulator .result .calc-contact-actions>:is(#send,#messengerEstimate){
+ min-height:var(--tz-action-height);height:auto;border-radius:var(--tz-radius-control);
+}
+#kalkulator.unified-calculator .selected-quantity,
+#kalkulator.unified-calculator .selected-remove{min-height:var(--tz-field-height)}
+#kalkulator.unified-calculator .selected-add{min-height:var(--tz-action-height)}
+/* Contact rows and social actions: equal columns and aligned icon geometry. */
+html[data-theme] #kontakt .contacts,
+html[data-theme] #kontakt .contact-social{gap:var(--tz-card-gap)}
+html[data-theme] #kontakt .contact-social{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-theme] #kontakt :is(a.contact-phone,a.contact-mail){
+ min-height:52px;padding:8px var(--tz-card-padding);border-radius:var(--tz-radius-control);
+}
+html[data-theme] #kontakt .contact-social .contact,
+html[data-theme] #opinie .review-link{
+ min-height:var(--tz-action-height);border-radius:var(--tz-radius-control);
+}
+html[data-theme] #kontakt :is(a.contact-phone,a.contact-mail) .contact-symbol{
+ width:24px;height:24px;flex-basis:24px;
+}
+html[data-theme] #kontakt .contact-social .contact-symbol{width:22px;height:22px;flex-basis:22px}
+html[data-theme] #kontakt .contact-copy{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){html[data-theme] #kontakt .contacts{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:761px){html[data-theme] #kontakt .contacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
