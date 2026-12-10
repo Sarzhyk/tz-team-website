@@ -34,7 +34,7 @@ test('draft storage debounces typing, writes once, and clears after reset',()=>{
  let value='1',writes=0,removes=0,seq=0;const timers=new Map();const reset={disabled:true};
  const x={id:'x',type:'text',get value(){return value},hasAttribute:()=>true};
  const nodes={quickRoom:{value:''},quickArea:{value:''},x,resetAll:reset,calcSaved:{}};
- const ctx={calcKey:'test',isCalcDirty:()=>value!=='',calcInputs:()=>[x],publicPrices:[{id:'x'}],areaFields:[],areaFormatFields:[],templateState:{},form:{querySelector:()=>({value:'new'})},localStorage:{setItem(){writes++},removeItem(){removes++}},$:id=>nodes[id],tr:x=>x,setTimeout:fn=>{timers.set(++seq,fn);return seq},clearTimeout:id=>timers.delete(id)};
+ const ctx={calcKey:'test',isCalcDirty:()=>value!=='',calcInputs:()=>[x],publicPrices:[{id:'x'}],areaFields:[],areaFormatFields:[],templateState:{},roomDrafts:[],activeRoomId:'1',roomSerial:1,form:{querySelector:()=>({value:'new'})},localStorage:{setItem(){writes++},removeItem(){removes++}},$:id=>nodes[id],tr:x=>x,setTimeout:fn=>{timers.set(++seq,fn);return seq},clearTimeout:id=>timers.delete(id)};
  vm.createContext(ctx);
  vm.runInContext(part('function syncReset()','function restoreCalc()'),ctx);
  vm.runInContext('queueCalcSave();queueCalcSave();queueCalcSave()',ctx);
@@ -93,4 +93,23 @@ test('unified template resizing, manual edits, extra rooms and restore do not du
  sync.restore();sync.update('new');assert.equal(+nodes[id].value,22);
  set('tile',6);assert.equal(+nodes[id].value,23);
  set('',0);assert.equal(+nodes[id].value,17);
+});
+
+test('walls template takes actual wall area rather than floor area',()=>{
+ const q=api.buildTemplateQuantities('walls',30,'new');
+ assert.equal(q['price2026-putty-03'],30);
+ assert.equal(q['price2026-painting-01'],30);
+ assert.equal(q['price2026-painting-04'],30);
+ assert.equal(api.totals(api.priceRows(prices,q,'new')).lo,261000);
+});
+test('saved room templates update independently without duplicating manual work',()=>{
+ const ctx={publicPrices:prices};
+ const sync=vm.runInNewContext(part('const quickLabels=','function templateQuantity(')+part('function draftQuantities(','function renderRoomChips(')+';({build:buildTemplateQuantities,sync:syncSavedRoom,quantities:draftQuantities,fresh:freshTemplate})',ctx);
+ const make=(id,area)=>{const q=sync.build('tile',area,'new');return {id,kind:'tile',area:String(area),values:Object.fromEntries(Object.entries(q).map(([k,n])=>[k,String(n)])),template:{...sync.fresh(),kind:'tile',signature:JSON.stringify(['tile',area,'new',null]),applied:Object.fromEntries(Object.entries(q).map(([k,n])=>[k,{amount:n,total:n}]))}}};
+ const a=make('1',10),b=make('2',20);
+ a.values['price2026-tile-08']='2';sync.sync(a,'old');sync.sync(b,'old');sync.sync(a,'old');
+ assert.equal(sync.quantities(a)['price2026-tile-10'],10);assert.equal(sync.quantities(b)['price2026-tile-10'],20);
+ assert.equal(sync.quantities(a)['price2026-tile-08'],2);
+ assert.equal(api.totals([...api.priceRows(prices,sync.quantities(a),'old'),...api.priceRows(prices,sync.quantities(b),'old')]).lo,670000);
+ sync.sync(a,'new');assert.equal(sync.quantities(a)['price2026-tile-10'],0);assert.equal(sync.quantities(a)['price2026-tile-08'],2);
 });
