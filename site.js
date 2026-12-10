@@ -190,19 +190,68 @@ function renderSelectedWorks(rows,property){
  renderRoomChips(property);
  if($('workCatalog').open)renderWorkCatalog();
 }
-function renderWorkCatalog(){
- const dialog=$('workCatalog'),property=form.querySelector('[name=property]:checked')?.value||'new',search=$('workSearch'),filter=$('workFilter'),list=$('workResults');
- $('workCatalogTitle').textContent=tr('Dodaj pracę','Додати роботу');$('workClose').setAttribute('aria-label',tr('Zamknij','Закрити'));
- search.placeholder=tr('Szukaj pracy','Знайти роботу');search.setAttribute('aria-label',search.placeholder);
- const options=[['all',tr('Wszystkie prace','Усі роботи')],...categoryIds.map(id=>[id,$(id).querySelector('.v12-name').firstElementChild?.textContent||$(id).querySelector('.v12-name').textContent.trim()])];
- const prev=filter.value||'all',optionKey=JSON.stringify(options);if(filter.dataset.key!==optionKey){filter.dataset.key=optionKey;filter.replaceChildren(...options.map(([id,label])=>{const o=document.createElement('option');o.value=id;o.textContent=label;return o;}));filter.value=prev;}filter.setAttribute('aria-label',tr('Kategoria','Категорія'));
- const normalize=x=>String(x).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
- const query=normalize(search.value.trim()),items=publicPrices.filter(p=>!(p.oldOnly&&property!=='old')&&(filter.value==='all'||p.cat===filter.value)&&(!query||normalize(p.pl+' '+p.uk).includes(query)));
- const key=JSON.stringify([lang,property,query,filter.value,items.map(p=>[p.id,p.priceMode==='percent'?$(p.id).checked:readNumber($(p.id))>0])]);if(list.dataset.key===key)return;list.dataset.key=key;list.replaceChildren();
- for(const p of items){const x=$(p.id),chosen=p.priceMode==='percent'?x.checked:readNumber(x)>0;const b=document.createElement('button');b.type='button';b.className='work-option';b.disabled=chosen;const copy=document.createElement('span');copy.className='work-option-copy';const n=document.createElement('strong'),r=document.createElement('small');n.textContent=lang==='ua'?p.uk:p.pl;r.textContent=rateLabel(p);copy.append(n,r);const add=document.createElement('span');add.className='work-option-add';add.textContent=chosen?'✓':'+';b.append(copy,add);b.onclick=()=>{if(p.priceMode==='percent')x.checked=true;else x.value='1';dialog.close();setCatalogOpen(true);calculate();saveCalc();const input=$('selectedWorks').querySelector('[data-work-edit="'+p.id+'"]');if(input){input.focus({preventScroll:true});input.select();}else $('selectedWorks').querySelector('[data-work="'+p.id+'"]')?.scrollIntoView({block:'nearest'});};list.append(b);}
- if(!items.length){const p=document.createElement('p');p.className='work-no-results';p.textContent=tr('Nie znaleziono prac.','Робіт не знайдено.');list.append(p);}
+const workGroups=[
+ ['painting','Malowanie','Фарбування'],['putty','Szpachlowanie','Шпаклювання'],['drywall','Zabudowy GK','Гіпсокартон'],['wall-extra','Inne prace ścienne','Інші роботи зі стінами'],
+ ['tile','Płytki','Плитка'],['floor','Podłogi','Підлоги'],['skirting','Listwy','Плінтуси'],['screed','Wylewki','Стяжка'],
+ ['sanitary','Hydraulika i łazienka','Сантехніка та ванна'],['electric','Elektryka','Електрика'],['doorinstall','Drzwi','Двері'],['furniture','Meble','Меблі'],['mount-extra','Inne montaże','Інший монтаж']
+];
+const workFilters=[
+ ['all','Wszystkie','Усі',[]],['walls','Ściany','Стіни',['painting','putty','drywall','wall-extra']],['floor','Podłogi i płytki','Підлоги й плитка',['tile','floor','skirting','screed']],['bath','Łazienka','Ванна',['sanitary']],['electric','Elektryka','Електрика',['electric']],['mount','Montaż','Монтаж',['doorinstall','furniture','mount-extra']]
+];
+let workFilterId='all',workPending=new Set();
+function workNormalize(s){return String(s).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/[’'ʼ]/g,'');}
+function workMatches(p,query,filterId,property){
+ const filter=workFilters.find(f=>f[0]===filterId)||workFilters[0],group=workGroups.find(g=>g[0]===p.category);
+ if(p.oldOnly&&property!=='old'||filter[0]!=='all'&&!filter[3].includes(p.category))return false;
+ const hay=workNormalize([p.pl,p.uk,group?.[1],group?.[2]].join(' '));
+ return workNormalize(query).trim().split(/\s+/).every(q=>hay.includes(q));
 }
-function showWorkCatalog(){const d=$('workCatalog');$('workSearch').value='';$('workFilter').value='all';renderWorkCatalog();if(!d.open)d.showModal();$('workClose').focus({preventScroll:true});}
+function workChosen(p){const x=$(p.id);return p.priceMode==='percent'?x.checked:readNumber(x)>0;}
+function updateWorkFooter(){
+ const n=workPending.size;$('workPendingCount').textContent=n?tr('Wybrano: ','Вибрано: ')+n:tr('Wybierz potrzebne prace','Виберіть потрібні роботи');
+ $('workApply').textContent=n?tr('Dodaj ('+n+')','Додати ('+n+')'):tr('Gotowe','Готово');
+}
+function renderWorkCatalog(){
+ const property=form.querySelector('[name=property]:checked')?.value||'new',search=$('workSearch'),list=$('workResults'),query=search.value.trim();
+ $('workCatalogTitle').textContent=tr('Dodaj prace','Додати роботи');$('workClose').setAttribute('aria-label',tr('Zamknij','Закрити'));
+ search.placeholder=tr('Szukaj pracy','Знайти роботу');search.setAttribute('aria-label',search.placeholder);
+ $('workClearSearch').hidden=!search.value;$('workClearSearch').setAttribute('aria-label',tr('Wyczyść wyszukiwanie','Очистити пошук'));
+ const filterHost=$('workFilters');filterHost.setAttribute('aria-label',tr('Kategorie prac','Категорії робіт'));
+ const fk=lang+'|'+workFilterId;if(filterHost.dataset.key!==fk){
+  filterHost.dataset.key=fk;filterHost.replaceChildren(...workFilters.map(f=>{const b=document.createElement('button');b.type='button';b.className='work-filter';b.textContent=tr(f[1],f[2]);b.dataset.filter=f[0];b.setAttribute('aria-pressed',String(f[0]===workFilterId));b.onclick=()=>{workFilterId=f[0];list.scrollTop=0;renderWorkCatalog();filterHost.querySelector('[data-filter="'+f[0]+'"]')?.focus({preventScroll:true});};return b;}));
+ }
+ const items=publicPrices.filter(p=>workMatches(p,query,workFilterId,property));
+ $('workResultCount').textContent=tr('Pozycji: ','Робіт: ')+items.length;
+ $('workHint').textContent=tr('Wybierz kilka prac, a ilości ustawisz po dodaniu.','Виберіть кілька робіт, а кількість уточніть після додавання.');
+ const key=JSON.stringify([lang,property,query,workFilterId,items.map(p=>[p.id,workChosen(p),workPending.has(p.id)])]);
+ if(list.dataset.key!==key){
+  const top=list.scrollTop,focus=document.activeElement?.dataset?.catalogWork;list.dataset.key=key;list.replaceChildren();
+  for(const [group,pl,ua] of workGroups){
+   const entries=items.filter(p=>p.category===group);if(!entries.length)continue;
+   const section=document.createElement('section');section.className='work-group';const head=document.createElement('h4');head.textContent=tr(pl,ua);section.append(head);
+   for(const p of entries){
+    const chosen=workChosen(p),pending=workPending.has(p.id),b=document.createElement('button');b.type='button';b.className='work-option';b.disabled=chosen;b.dataset.catalogWork=p.id;b.setAttribute('aria-pressed',String(chosen||pending));
+    if(chosen)b.classList.add('already-added');if(pending)b.classList.add('pending-add');
+    const copy=document.createElement('span');copy.className='work-option-copy';const n=document.createElement('strong'),r=document.createElement('small');n.textContent=lang==='ua'?p.uk:p.pl;r.textContent=rateLabel(p);
+    if(chosen){const status=document.createElement('span');status.className='work-added-label';status.textContent=tr('Już dodano','Вже додано');r.append(' · ',status);}
+    copy.append(n,r);const add=document.createElement('span');add.className='work-option-add';add.textContent=chosen||pending?'✓':'+';add.setAttribute('aria-hidden','true');b.append(copy,add);
+    b.onclick=()=>{if(workPending.has(p.id))workPending.delete(p.id);else workPending.add(p.id);renderWorkCatalog();};section.append(b);
+   }list.append(section);
+  }
+  if(!items.length){const p=document.createElement('p');p.className='work-no-results';p.textContent=tr('Nie znaleziono prac. Zmień kategorię lub wpisz inną nazwę.','Робіт не знайдено. Змініть категорію або введіть іншу назву.');list.append(p);}
+  list.scrollTop=top;if(focus)list.querySelector('[data-catalog-work="'+focus+'"]')?.focus({preventScroll:true});
+ }
+ updateWorkFooter();
+}
+function showWorkCatalog(){
+ const d=$('workCatalog');workPending.clear();workFilterId='all';$('workSearch').value='';$('workResults').scrollTop=0;renderWorkCatalog();if(!d.open)d.showModal();$('workResults').scrollTop=0;$('workClose').focus({preventScroll:true});
+}
+function applyWorkCatalog(){
+ const d=$('workCatalog'),property=form.querySelector('[name=property]:checked')?.value||'new',ids=[...workPending];workPending.clear();
+ for(const id of ids){const p=publicPriceById.get(id);if(!p||p.oldOnly&&property!=='old'||workChosen(p))continue;const x=$(id);if(p.priceMode==='percent')x.checked=true;else x.value='1';}
+ d.close();setCatalogOpen(true);calculate();saveCalc();
+ if(ids.length)$('selectedWorks').querySelector('[data-work="'+ids[0]+'"]')?.scrollIntoView({block:'nearest',behavior:'instant'});
+}
 function renderTemplate(property,kind,area,valid){
  const known=Object.prototype.hasOwnProperty.call(quickLabels,kind);
  form.querySelector('.quick-area-group').hidden=!known;
@@ -252,7 +301,7 @@ function setupUnifiedUI(){
  const empty=document.createElement('p');empty.id='selectedEmpty';empty.className='selected-empty';panel.append(empty);
  const add=document.createElement('button');add.type='button';add.id='addWork';add.className='selected-add';add.onclick=showWorkCatalog;panel.append(add);
  const roomChips=document.createElement('div');roomChips.id='roomChips';roomChips.hidden=true;fields.prepend(roomChips);
- const dialog=document.createElement('dialog');dialog.id='workCatalog';dialog.setAttribute('aria-labelledby','workCatalogTitle');dialog.innerHTML='<div class="work-sheet"><div class="work-sheet-head"><h3 id="workCatalogTitle"></h3><button id="workClose" type="button" class="work-sheet-close">×</button></div><input id="workSearch" type="search" autocomplete="off"><select id="workFilter"></select><div id="workResults" class="work-results"></div></div>';document.body.append(dialog);$('workClose').onclick=()=>dialog.close();$('workSearch').addEventListener('input',renderWorkCatalog);$('workFilter').addEventListener('change',renderWorkCatalog);dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+ const dialog=document.createElement('dialog');dialog.id='workCatalog';dialog.setAttribute('aria-labelledby','workCatalogTitle');dialog.innerHTML='<div class="work-sheet"><div class="work-sheet-grip" aria-hidden="true"></div><div class="work-sheet-head"><h3 id="workCatalogTitle"></h3><button id="workClose" type="button" class="work-sheet-close" autofocus>×</button></div><div class="work-search-wrap"><svg class="work-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="workSearch" type="search" autocomplete="off"><button type="button" id="workClearSearch" hidden>×</button></div><div id="workFilters" class="work-filters" role="group"></div><div class="work-result-head"><small id="workResultCount" role="status"></small><small id="workHint"></small></div><div id="workResults" class="work-results"></div><div class="work-sheet-footer"><small id="workPendingCount" aria-live="polite"></small><button id="workApply" type="button"></button></div></div>';document.body.append(dialog);$('workClose').onclick=()=>dialog.close();$('workApply').onclick=applyWorkCatalog;$('workSearch').addEventListener('input',()=>{$('workResults').scrollTop=0;renderWorkCatalog();});$('workClearSearch').onclick=()=>{$('workSearch').value='';$('workResults').scrollTop=0;renderWorkCatalog();$('workSearch').focus();};dialog.addEventListener('close',()=>{workPending.clear();});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
  const controls=document.createElement('div');controls.className='compact-controls';result.querySelector('.calc-contact-actions').before(controls);
  const toggle=document.createElement('button');toggle.type='button';toggle.id='catalogToggle';toggle.className='catalog-toggle';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','catalogPanel');toggle.innerHTML=icon('grid')+'<span id="catalogToggleLabel"></span>'+icon('chevron');controls.append(toggle);
  toggle.addEventListener('click',()=>{if(panel.hidden&&!$('selectedWorks').children.length){setCatalogOpen(true);showWorkCatalog();return;}setCatalogOpen(panel.hidden);if(!panel.hidden&&panel.getBoundingClientRect().top>window.innerHeight-70)panel.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
