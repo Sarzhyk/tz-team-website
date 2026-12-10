@@ -83,7 +83,7 @@ function syncTemplate(property){
    delete templateState.applied[id];if(!templateState.blocked.includes(id))templateState.blocked.push(id);
   }
  }
- if(kind!==templateState.kind){templateState.blocked=[];templateState.kind=kind;templateState.geometry=null;}
+ if(kind!==templateState.kind){templateState.blocked=[];templateState.kind=kind;templateState.geometry=null;if(!kind)$('quickArea').value='';}
  if(templateState.geometry&&Math.abs(templateState.geometry.floor-area)>.011)templateState.geometry=null;
  const signature=JSON.stringify([kind,valid?area:null,property,templateState.geometry]);
  if(signature!==templateState.signature){
@@ -138,6 +138,9 @@ function setupUnifiedUI(){
  const roomGrid=form.querySelector('.quick-room-grid');
  const b=document.createElement('button');b.type='button';b.className='quick-room-card';b.dataset.quickRoom='walls';b.setAttribute('aria-pressed','false');b.innerHTML=icon('wall')+'<span data-pl="Ściany" data-ua="Стіни">Ściany</span>';roomGrid.append(b);
  b.addEventListener('click',()=>animateQuickLayout(()=>{$('quickRoom').value=$('quickRoom').value==='walls'?'':'walls';$('quickRoom').dispatchEvent(new Event('input',{bubbles:true}));saveCalc();}));
+ const custom=document.createElement('button');custom.type='button';custom.className='quick-room-card';custom.innerHTML=icon('mount-drill')+'<span data-pl="Inne prace" data-ua="Інші роботи">Inne prace</span>';roomGrid.append(custom);
+ custom.addEventListener('click',()=>{templateState=freshTemplate();$('quickRoom').value='';$('quickArea').value='';$('quickScope').open=false;calculate();saveCalc();heading.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
+
  const intro=document.createElement('p');intro.id='templateHint';intro.className='template-hint';form.querySelector('.quick-room-group').prepend(intro);
  property.after(fields);fields.after($('areaOpen'));$('areaOpen').after(heading);
  heading.querySelector('.v12-intro').replaceChildren();heading.querySelector('.v12-intro').id='templateCatalogHeading';
@@ -505,7 +508,7 @@ function saveCalc(){
  const dirty=isCalcDirty();
  const values=calcInputs().map(x=>(x.hasAttribute('data-numeric')||x.id==='quickArea')?{id:x.id,value:x.value}:{id:x.id,name:x.name,value:x.value,checked:x.checked});
  [...areaFields,...areaFormatFields].forEach(id=>values.push({id,value:$(id).value}));
- const serialized=(dirty||form.dataset.calcMode==='detail'||form.querySelector('[name=property]:checked')?.value==='old')?JSON.stringify({version:5,mode:'unified',room:$('quickRoom').value,values,template:templateState}):null;
+ const serialized=(dirty||form.querySelector('[name=property]:checked')?.value==='old')?JSON.stringify({version:5,mode:'unified',room:$('quickRoom').value,values,template:templateState}):null;
  let savedOk=true;try{if(serialized!==lastSavedCalc){if(serialized!==null)localStorage.setItem(calcKey,serialized);else localStorage.removeItem(calcKey);lastSavedCalc=serialized}}catch(e){savedOk=false}
  syncReset();$('calcSaved').textContent=dirty&&savedOk?tr('Zapisano na tym urządzeniu','Збережено на цьому пристрої'):'';
 }
