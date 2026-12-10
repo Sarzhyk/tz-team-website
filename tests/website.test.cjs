@@ -113,3 +113,18 @@ test('saved room templates update independently without duplicating manual work'
  assert.equal(api.totals([...api.priceRows(prices,sync.quantities(a),'old'),...api.priceRows(prices,sync.quantities(b),'old')]).lo,670000);
  sync.sync(a,'new');assert.equal(sync.quantities(a)['price2026-tile-10'],0);assert.equal(sync.quantities(a)['price2026-tile-08'],2);
 });
+
+test('catalog filters cover every work group and search both languages without changing prices',()=>{
+ const api=vm.runInNewContext(part('const workGroups=','function workChosen(')+';({workMatches,workGroups,workFilters})');
+ assert.equal(api.workGroups.length,13);
+ assert.ok(prices.every(p=>api.workGroups.some(g=>g[0]===p.category)));
+ assert.ok(prices.every(p=>api.workFilters.slice(1).filter(f=>f[3].includes(p.category)).length===1));
+ const paint=prices.find(p=>p.id==='price2026-painting-01');
+ assert.ok(api.workMatches(paint,'фарбування стін','walls','new'));
+ assert.ok(api.workMatches(paint,'malowanie scian','walls','new'));
+ assert.ok(!api.workMatches(paint,'','electric','new'));
+ const demo=prices.find(p=>p.id==='price2026-tile-10');
+ assert.ok(!api.workMatches(demo,'','floor','new'));
+ assert.ok(api.workMatches(demo,'','floor','old'));
+ assert.ok(prices.filter(p=>api.workMatches(p,'','all','old')).length===prices.length);
+});
