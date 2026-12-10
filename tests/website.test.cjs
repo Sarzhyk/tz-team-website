@@ -128,3 +128,10 @@ test('catalog filters cover every work group and search both languages without c
  assert.ok(api.workMatches(demo,'','floor','old'));
  assert.ok(prices.filter(p=>api.workMatches(p,'','all','old')).length===prices.length);
 });
+
+test('catalog quantity drafts require a positive valid quantity, accept comma decimals and enforce units',()=>{
+ const fn=vm.runInNewContext(part('function workDraftQuantity(','function workDraftValue(')+';workDraftQuantity');
+ for(const v of ['', '0','-1','abc','2001'])assert.equal(fn(v,2000,false),null);
+ assert.equal(fn('12,5',2000,false),12.5);
+ assert.equal(fn('2.5',2000,true),null);assert.equal(fn('2',2000,true),2);
+});
