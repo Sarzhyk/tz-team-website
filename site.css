@@ -2905,3 +2905,68 @@ html[data-theme=dark] #kalkulator .result .calc-contact-actions #messengerEstima
 #workCatalog .work-view{grid-row:5}
 #workCatalog .work-sheet-footer{grid-row:6}
 #workCatalog .work-sheet:has(#workRoomLabel[hidden]){grid-template-rows:4px auto 0 auto minmax(0,1fr) auto}
+
+
+/* v16.2 — restore full image framing and compact, viewport-safe controls. */
+@media(max-width:760px){
+ html[data-theme=dark] .hero::after{
+  height:auto;aspect-ratio:16/9;background-size:100% 100%,100% auto;background-position:center top,center top;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 48%,rgba(0,0,0,.96) 60%,rgba(0,0,0,.74) 74%,rgba(0,0,0,.32) 88%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 48%,rgba(0,0,0,.96) 60%,rgba(0,0,0,.74) 74%,rgba(0,0,0,.32) 88%,transparent 100%);
+ }
+ html[data-theme=dark] .hero .topbar .brand{margin-top:clamp(28px,8vw,42px)}
+ html[data-theme=dark] .hero .cta{margin-top:4px}
+}
+#workCatalog{
+ width:min(calc(100% - 16px),540px)!important;
+ height:min(76dvh,650px);max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px));
+ bottom:max(6px,env(safe-area-inset-bottom,0px))!important;
+ border:1px solid #51463b;border-radius:16px;
+}
+#workCatalog .work-sheet,
+#workCatalog .work-sheet:has(#workRoomLabel[hidden]){
+ display:flex;flex-direction:column;height:100%;max-height:100%;min-height:0;
+ padding:8px 12px 10px;gap:6px;overflow:hidden;
+}
+#workCatalog .work-sheet-grip{flex:none;height:3px;margin:0 auto}
+#workCatalog .work-sheet-head{flex:none;min-height:34px}
+#workCatalog .work-sheet-head h3{font-size:17px;line-height:1.2}
+#workCatalog .work-sheet-close{width:34px;height:34px;min-height:34px}
+#workCatalog #workRoomLabel,#workCatalog .work-tabs{flex:none}
+#workCatalog .work-tabs button{min-height:34px;font-size:12px;padding:4px}
+#workCatalog .work-view{flex:1 1 0;min-height:0;overflow:hidden;gap:5px}
+#workCatalog #workCatalogView{display:flex;flex-direction:column}
+#workCatalog #workCatalogView>.work-search-wrap,
+#workCatalog #workCatalogView>.work-filters,
+#workCatalog #workCatalogView>.work-result-head{flex:none}
+#workCatalog #workResults{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:thin}
+#workCatalog .work-search-wrap{min-height:36px}
+#workCatalog #workSearch{height:36px;min-height:36px;font-size:14px}
+#workCatalog .work-filter{min-height:29px;font-size:11px;padding:3px 2px}
+#workCatalog .work-result-head{font-size:10px;gap:4px}
+#workCatalog #workHint{display:none}
+#workCatalog .work-group-toggle{min-height:34px;font-size:12px;padding:5px 8px}
+#workCatalog .work-option{min-height:44px;padding:5px 2px;grid-template-columns:minmax(0,1fr) 32px}
+#workCatalog .work-option-add{width:32px;min-width:32px;height:32px;min-height:32px}
+#workCatalog .work-option-copy strong{font-size:12px}
+#workCatalog .work-option-copy small{font-size:10.5px}
+#workCatalog .work-sheet-footer{flex:none;min-width:0;gap:8px;padding:6px 0 0;grid-template-columns:minmax(0,1fr) minmax(90px,.65fr)}
+#workCatalog #workRoomAmount{font-size:17px;overflow-wrap:anywhere}
+#workCatalog .work-footer-copy small{font-size:10px;line-height:1.25}
+#workCatalog #workApply{min-height:40px;font-size:13px}
+@media(max-height:500px){
+ #workCatalog{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
+ #workCatalog .work-sheet{gap:3px;padding:5px 8px}
+ #workCatalog .work-filters{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #workCatalog .work-filter{font-size:10px;min-height:26px}
+}
+#kalkulator.unified-calculator .compact-controls{display:flex;flex-wrap:nowrap;gap:6px;align-items:stretch}
+#kalkulator.unified-calculator .compact-controls>:is(.catalog-toggle,.template-next){flex:1 1 0;min-width:0;min-height:44px;width:auto;font-size:12px}
+#kalkulator.unified-calculator .compact-controls .template-next{border:0;padding:4px}
+#kalkulator.unified-calculator .result .calc-contact-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+html[data-theme] #kalkulator .result .calc-contact-actions>:is(#send,#messengerEstimate){min-height:44px;height:auto;padding:5px 4px;gap:5px;font-size:12px;line-height:1.2}
+html[data-theme=dark] #kalkulator .result .calc-contact-actions #messengerEstimate:not(:disabled){background:#0866ff;border-color:#0866ff;color:#fff}
+html[data-theme=dark] #kalkulator .result .calc-contact-actions #messengerEstimate .contact-copy strong{color:#fff;font-size:12px;font-weight:600}
+html[data-theme=dark] #kalkulator .result .calc-contact-actions #messengerEstimate .contact-symbol{color:#fff}
+html[data-theme] #kalkulator .result .calc-contact-actions .ico{width:18px;height:18px}
+@media(hover:hover){html[data-theme=dark] #kalkulator .result .calc-contact-actions #messengerEstimate:not(:disabled):hover{background:#0759dd;border-color:#0759dd}}
