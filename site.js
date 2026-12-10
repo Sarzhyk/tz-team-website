@@ -46,80 +46,108 @@ function priceRows(entries,quantities,property){
  return rows;
 }
 
-const quickLabels={bath:{pl:'Łazienka',ua:'Ванна кімната'},room:{pl:'Pokój',ua:'Кімната'},kitchen:{pl:'Kuchnia',ua:'Кухня'},tile:{pl:'Układanie płytek',ua:'Укладання плитки'}};
+const quickLabels={bath:{pl:'Łazienka',ua:'Ванна кімната'},room:{pl:'Pokój',ua:'Кімната'},kitchen:{pl:'Kuchnia',ua:'Кухня'},tile:{pl:'Układanie płytek',ua:'Укладання плитки'},walls:{pl:'Ściany i sufit',ua:'Стіни та стеля'}};
 const publicPriceById=new Map(publicPrices.map(x=>[x.id,x]));
-const quickRate=id=>{const p=publicPriceById.get(id);if(!p||!(p.cents>0))throw Error('Missing quick rate: '+id);return p.cents};
-function quickScenario(kind,area,property){
- const old=property==='old',r=quickRate;
- const tile=r('price2026-tile-01'),tileLarge=r('price2026-tile-03'),tileDemo=old?r('price2026-tile-10'):0;
- const paint=r('price2026-painting-01')+r('price2026-painting-04');
- const prep=old?r('price2026-putty-01'):r('price2026-putty-03');
- const laminate=r('price2026-floor-01'),vinyl=r('price2026-floor-03'),floorDemo=old?r('price2026-floor-07'):0;
- const perimeter=4*Math.sqrt(area);
+const freshTemplate=()=>({applied:{},blocked:[],signature:'',kind:'',geometry:null});
+let templateState=freshTemplate();
+const roundQty=n=>Math.round(n*100)/100;
+function buildTemplateQuantities(kind,area,property,geometry=null){
+ if(!Object.prototype.hasOwnProperty.call(quickLabels,kind)||!Number.isFinite(area)||area<1||area>500)return {};
+ const old=property==='old',q={},add=(id,n)=>{if(n>0)q[id]=roundQty((q[id]||0)+n)};
+ const exact=geometry&&Math.abs(geometry.floor-area)<.011;
+ const perimeter=exact?geometry.perimeter:4*Math.sqrt(area);
+ const height=2.5,openings=kind==='bath'?2:4;
+ const walls=Math.max(0,perimeter*height-openings),paintArea=area+walls;
+ const paint=n=>{add('price2026-painting-04',n);add('price2026-painting-01',n)};
+ const finish=n=>{if(old)add('price2026-putty-01',n);add('price2026-putty-03',n);paint(n)};
+ if(kind==='tile'){add('price2026-tile-01',area);if(old)add('price2026-tile-10',area);return q;}
  if(kind==='bath'){
-  const lw=Math.max(0,perimeter*2.2-2),hw=Math.max(0,perimeter*2.7-1);
-  return {lo:(area+lw)*(tile+tileDemo)+area*paint,hi:(area+hw)*(tileLarge+tileDemo)+area*(paint+prep),scope:{pl:'Płytki na podłodze i ścianach oraz malowanie sufitu. Bez hydrauliki, hydroizolacji i montażu sanitariatów.',ua:'Плитка на підлозі та стінах, фарбування стелі. Без сантехніки, гідроізоляції та монтажу санітарних приладів.'}};
- }
- if(kind==='kitchen'){
-  const lw=Math.max(0,perimeter*2.2-5),hw=Math.max(0,perimeter*2.7-2);
-  return {lo:area*(tile+tileDemo+paint)+lw*paint,hi:area*(tileLarge+tileDemo+paint+prep)+hw*(paint+prep),scope:{pl:'Płytki podłogowe, ściany i sufit. Bez zabudowy kuchennej, AGD i instalacji.',ua:'Плитка на підлозі, стіни та стеля. Без кухонних меблів, техніки та інженерних мереж.'}};
- }
- if(kind==='tile')return {lo:area*(tile+tileDemo),hi:area*(tileLarge+tileDemo),scope:{pl:'Układanie płytek w formatach 30×30–120×60 cm na podłodze lub ścianie'+(old?', z demontażem starych płytek.':'.')+' Bez przygotowania podłoża, materiałów i prac dodatkowych.',ua:'Укладання плитки форматів 30×30–120×60 см на підлозі або стіні'+(old?', з демонтажем старої плитки.':'.')+' Без підготовки основи, матеріалів і додаткових робіт.'}};
- const lw=Math.max(0,perimeter*2.2-4),hw=Math.max(0,perimeter*2.7-2);
- return {lo:area*(laminate+floorDemo)+(area+lw)*paint,hi:area*(vinyl+floorDemo)+(area+hw)*(paint+prep),scope:{pl:'Podłoga, ściany i sufit. Bez instalacji, mebli i prac dodatkowych.',ua:'Підлога, стіни та стеля. Без інженерних мереж, меблів і додаткових робіт.'}};
+  add('price2026-tile-01',area+walls);if(old)add('price2026-tile-10',area+walls);
+  paint(area);add('price2026-tile-08',4);add('inquiry-hydro',area+Math.min(walls,6));
+  add('inquiry-wc',1);add('inquiry-sink',1);add('inquiry-tap',1);add('inquiry-shower',1);
+  if(old)add('inquiry-sanitary-demo',3);
+ }else if(kind==='kitchen'){
+  add('price2026-tile-01',area);if(old)add('price2026-tile-10',area);finish(paintArea);
+ }else if(kind==='room'){
+  add('price2026-floor-01',area);if(old)add('price2026-floor-07',area);
+  add('price2026-skirting-01',Math.max(0,perimeter-.9));finish(paintArea);
+ }else if(kind==='walls'){finish(paintArea);}
+ return q;
 }
-
-const quickPresets={bath:true,room:true,kitchen:true,tile:true};
-const quickScopeItems={
- bath:{pl:['Układanie płytek na podłodze i ścianach','Malowanie sufitu'],ua:['Укладання плитки на підлозі та стінах','Фарбування стелі'],excluded:{pl:'Bez hydrauliki, hydroizolacji i montażu sanitariatów.',ua:'Без сантехніки, гідроізоляції та монтажу санітарних приладів.'}},
- room:{pl:['Układanie podłogi','Gruntowanie i malowanie ścian oraz sufitu'],ua:['Укладання підлоги','Ґрунтування та фарбування стін і стелі'],excluded:{pl:'Bez instalacji, mebli i prac dodatkowych.',ua:'Без інженерних мереж, меблів і додаткових робіт.'}},
- kitchen:{pl:['Układanie płytek podłogowych','Gruntowanie i malowanie ścian oraz sufitu'],ua:['Укладання підлогової плитки','Ґрунтування та фарбування стін і стелі'],excluded:{pl:'Bez zabudowy kuchennej, AGD i instalacji.',ua:'Без кухонних меблів, техніки та інженерних мереж.'}},
- tile:{pl:['Układanie płytek na podłodze lub ścianie','Formaty 30×30–120×60 cm'],ua:['Укладання плитки на підлозі або стіні','Формати 30×30–120×60 см'],excluded:{pl:'Bez przygotowania podłoża i prac dodatkowych.',ua:'Без підготовки основи та додаткових робіт.'}}
-};
-function refreshQuickChoices(kind,area,property){
- const k=Object.prototype.hasOwnProperty.call(quickPresets,kind)?kind:'';
- document.querySelectorAll('[data-quick-room]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quickRoom===k)));
- $('quickPresets').hidden=false;$('quickScope').hidden=!k;
- if(!k){const slider=$('quickAreaSlider');slider.value=String(Number.isFinite(area)?Math.max(0,Math.min(500,area)):0);slider.style.setProperty('--range-progress',(Number(slider.value)/Number(slider.max)*100)+'%');$('quickScope').open=false;$('quickScopeList').replaceChildren();delete $('quickScopeList').dataset.renderKey;$('quickScopeExcluded').textContent='';$('quickAreaLabel').textContent=tr('Powierzchnia','Площа');return;}
- $('quickAreaLabel').textContent=k==='tile'?tr('Powierzchnia płytek','Площа плитки'):tr('Powierzchnia podłogi','Площа підлоги');
- const slider=$('quickAreaSlider'),max=Math.max(100,Number.isFinite(area)?Math.ceil(area):100);slider.max=String(Math.min(500,max));slider.value=String(Number.isFinite(area)&&area>=1?Math.min(500,area):0);slider.setAttribute('aria-valuetext',area>=1?nf.format(area)+' m²':tr('Nie wybrano','Не вибрано'));slider.style.setProperty('--range-progress',(Number(slider.value)/Number(slider.max)*100)+'%');$('quickSliderMax').textContent=slider.max+' m²';
- const scope=quickScopeItems[k],list=scope[lang].slice();
- if(property==='old')list.push(k==='bath'||k==='kitchen'||k==='tile'?tr('Demontaż starych płytek','Демонтаж старої плитки'):tr('Demontaż starej podłogi','Демонтаж старої підлоги'));
- const scopeList=$('quickScopeList'),scopeKey=list.join('\n');if(scopeList.dataset.renderKey!==scopeKey){scopeList.replaceChildren(...list.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));scopeList.dataset.renderKey=scopeKey;}
- $('quickScopeExcluded').textContent=scope.excluded[lang]+' '+tr('Bez materiałów.','Без матеріалів.');
-}
-function updateQuickAmount(total){
- const el=$('amount'),changed=el.textContent!==total;
- el.textContent=total;
- if(changed&&total!=='—'&&typeof el.animate==='function'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  el.getAnimations?.().forEach(a=>a.cancel());el.animate([{opacity:.65,transform:'translateY(2px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+function templateQuantity(id){const x=$(id);return x?readNumber(x):NaN;}
+function syncTemplate(property){
+ const kind=$('quickRoom').value,area=readNumber($('quickArea')),valid=Object.prototype.hasOwnProperty.call(quickLabels,kind)&&Number.isFinite(area)&&area>=1&&area<=500;
+ // Manual changes take ownership of that row; subsequent resizing never overwrites them.
+ for(const [id,entry] of Object.entries(templateState.applied)){
+  if(!publicPriceById.has(id)||!Number.isFinite(templateQuantity(id))||Math.abs(templateQuantity(id)-entry.total)>.001){
+   delete templateState.applied[id];if(!templateState.blocked.includes(id))templateState.blocked.push(id);
+  }
  }
+ if(kind!==templateState.kind){templateState.blocked=[];templateState.kind=kind;templateState.geometry=null;}
+ if(templateState.geometry&&Math.abs(templateState.geometry.floor-area)>.011)templateState.geometry=null;
+ const signature=JSON.stringify([kind,valid?area:null,property,templateState.geometry]);
+ if(signature!==templateState.signature){
+  // Remove just the current template contribution, preserving work already added manually or from prior rooms.
+  for(const [id,entry] of Object.entries(templateState.applied)){
+   const x=$(id),base=roundQty(Math.max(0,templateQuantity(id)-entry.amount));x.value=base>0?String(base):'';
+  }
+  templateState.applied={};
+  const q=valid?buildTemplateQuantities(kind,area,property,templateState.geometry):{};
+  for(const [id,n] of Object.entries(q)){
+   const p=publicPriceById.get(id),x=$(id),base=templateQuantity(id);
+   if(!p||!x||p.oldOnly&&property!=='old'||templateState.blocked.includes(id)||!Number.isFinite(base)||base<0)continue;
+   const total=roundQty(base+n);x.value=String(total);templateState.applied[id]={amount:n,total};
+  }
+  templateState.signature=signature;
+ }
+ renderTemplate(property,kind,area,valid);
 }
-function calculateQuick(property){
- const kind=$('quickRoom').value,area=readNumber($('quickArea')),known=Object.prototype.hasOwnProperty.call(quickLabels,kind),valid=Number.isFinite(area)&&area>=1&&area<=500&&known;
- $('quickArea').setAttribute('aria-invalid',String($('quickArea').value.trim()!==''&&!valid));
+function renderTemplate(property,kind,area,valid){
+ const known=Object.prototype.hasOwnProperty.call(quickLabels,kind);
+ form.querySelector('.quick-area-group').hidden=!known;
+ document.querySelectorAll('[data-quick-room]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quickRoom===kind)));
+ $('quickAreaLabel').textContent=kind==='tile'?tr('Powierzchnia płytek','Площа плитки'):tr('Powierzchnia podłogi','Площа підлоги');
+ $('quickArea').setAttribute('aria-invalid',String(known&&$('quickArea').value.trim()!==''&&!valid));
  $('quickClear').disabled=!$('quickArea').value;
- refreshQuickChoices(kind,area,property);
- const q=known?quickScenario(kind,valid?area:6,property):null,scope=q?.scope;
- $('quickHelp').textContent=$('quickArea').value.trim()&&!known?tr('Wybierz rodzaj prac.','Оберіть вид робіт.'):$('quickArea').value.trim()&&!valid?tr('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):'';
- let total='—',summary='',msg='';
- if(valid){
-  const lo=kind==='tile'?Math.round(q.lo/100):Math.floor(q.lo/10000)*100,hi=kind==='tile'?Math.round(q.hi/100):Math.ceil(q.hi/10000)*100;
-  total=nf.format(Math.max(0,lo))+' – '+nf.format(hi)+' zł';
-  summary=quickLabels[kind][lang]+' · '+nf.format(area)+' m² · '+propertyLabels[property][lang];
-  msg=['Dzień dobry, proszę o wycenę remontu.','Szybka wycena: '+quickLabels[kind].pl+' · '+nf.format(area)+' m²',propertyLabels[property].pl,'Szacunkowa robocizna: '+total,scope.pl,'Bez materiałów. Przedział orientacyjny, nie jest ofertą ani limitem ceny.'].join('\n');
+ const slider=$('quickAreaSlider');slider.max=String(Math.min(500,Math.max(100,Number.isFinite(area)?Math.ceil(area):100)));slider.value=String(valid?area:0);slider.style.setProperty('--range-progress',(Number(slider.value)/Number(slider.max)*100)+'%');$('quickSliderMax').textContent=slider.max+' m²';slider.setAttribute('aria-valuetext',valid?nf.format(area)+' m²':tr('Nie wybrano','Не вибрано'));
+ $('quickHelp').textContent=known&&$('quickArea').value.trim()&&!valid?tr('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):'';
+ $('quickScope').hidden=!valid;$('templateNext').hidden=!valid;
+ $('templateNext').textContent=tr('+ Dodaj kolejne pomieszczenie','+ Додати ще приміщення');
+ $('templateScopeLabel').textContent=tr('Automatycznie dodane prace','Автоматично додані роботи');
+ const q=Object.fromEntries(Object.entries(templateState.applied).map(([id,e])=>[id,e.amount]));
+ const rows=priceRows(publicPrices,q,property);
+ $('templateCount').textContent=rows.length?' · '+rows.length:'';
+ const list=$('quickScopeList'),key=JSON.stringify([lang,rows]);
+ if(list.dataset.renderKey!==key){
+  list.dataset.renderKey=key;
+  list.replaceChildren(...rows.map(row=>{
+   const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='template-row';
+   const label=document.createElement('span');label.textContent=row[lang];const cost=document.createElement('strong');cost.textContent=row.lo===null?tr('Do wyceny','Уточнюється'):amountText(row.lo,row.hi);
+   b.append(label,cost);b.addEventListener('click',()=>{const p=publicPriceById.get(row.id);openCategory(p.cat);$('prices-'+p.category).open=true;$(row.id).focus({preventScroll:true});$(row.id).closest('.price-field').scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});li.append(b);return li;
+  }));
  }
- updateQuickAmount(total);$('modalAmount').textContent=total;
- $('emptyEstimate').textContent=valid?(kind==='bath'?tr('Bez hydrauliki, hydroizolacji i sanitariatów.','Без сантехніки, гідроізоляції та санітарних приладів.'):tr('Szacunek, nie oferta cenowa.','Орієнтовно, не остаточна ціна.')):'';
- $('modalSummary').textContent=valid?summary+'\n'+scope[lang]+'\n'+tr('Robocizna bez materiałów. Zakres i wymiary orientacyjne; przedział nie jest limitem ceny.','Роботи без матеріалів. Обсяг і розміри приблизні; діапазон не є межею ціни.'):'';
- $('items').replaceChildren();
- for(const id of ['details','send','messengerEstimate']){$(id).disabled=!valid;$(id).setAttribute('aria-disabled',String(!valid))}
- leadEstimate=valid?{total,msg,rows:[],scope:summary+' · '+scope[lang]}:null;
- renderEstimateExtras();
- if($('leadDialog').open)refreshLead();
+ const geometry=kind==='tile'?'':tr('Wysokość 2,5 m; otwory przyjęte orientacyjnie. ','Висота 2,5 м; площа прорізів приблизна. ')+(templateState.geometry?tr('Obwód z podanych wymiarów. ','Периметр із введених розмірів. '):tr('Obwód szacowany z powierzchni podłogi. ','Периметр орієнтовний за площею підлоги. '));
+ const scope=kind==='bath'?tr('Przyjęto prysznic, WC, umywalkę i baterię; hydraulika i przygotowanie podłoża wymagają ustalenia. ','Передбачено душ, унітаз, умивальник і змішувач; розведення труб та підготовку основи потрібно уточнити. '):kind==='kitchen'?tr('Bez zabudowy kuchni, AGD, fartucha i instalacji. ','Без кухонних меблів, техніки, фартуха та інженерних мереж. '):kind==='room'?tr('Przyjęto panele laminowane i listwy. Bez instalacji i mebli. ','Передбачено ламінат і плінтуси. Без інженерних мереж і меблів. '):kind==='tile'?tr('Przyjęto standardowy format płytek 30×30–40×40. Bez przygotowania podłoża. ','Передбачено стандартний формат плитки 30×30–40×40. Без підготовки основи. '):'';
+ $('quickScopeExcluded').textContent=geometry+scope+tr('Kliknij pozycję, aby ją zmienić. Bez materiałów.','Натисніть на роботу, щоб змінити її. Без матеріалів.');
+ $('templateHint').textContent=tr('Wybierz szablon, aby automatycznie dodać prace, lub wybierz je samodzielnie poniżej.','Оберіть шаблон для автоматичного додавання робіт або виберіть їх самостійно нижче.');
+ $('templateCatalogHeading').textContent=tr('Dostosuj lub dodaj prace','Уточніть або додайте роботи');
+}
+function setupUnifiedUI(){
+ const section=$('kalkulator');section.classList.add('unified-calculator');form.querySelector('.calc-mode-switch').hidden=true;
+ const fields=form.querySelector('.quick-fields'),property=form.querySelector('.property-type'),heading=form.querySelector('.calc-choice-heading');
+ const roomGrid=form.querySelector('.quick-room-grid');
+ const b=document.createElement('button');b.type='button';b.className='quick-room-card';b.dataset.quickRoom='walls';b.setAttribute('aria-pressed','false');b.innerHTML=icon('wall')+'<span data-pl="Ściany" data-ua="Стіни">Ściany</span>';roomGrid.append(b);
+ b.addEventListener('click',()=>animateQuickLayout(()=>{$('quickRoom').value=$('quickRoom').value==='walls'?'':'walls';$('quickRoom').dispatchEvent(new Event('input',{bubbles:true}));saveCalc();}));
+ const intro=document.createElement('p');intro.id='templateHint';intro.className='template-hint';form.querySelector('.quick-room-group').prepend(intro);
+ property.after(fields);fields.after($('areaOpen'));$('areaOpen').after(heading);
+ heading.querySelector('.v12-intro').replaceChildren();heading.querySelector('.v12-intro').id='templateCatalogHeading';
+ const next=document.createElement('button');next.type='button';next.id='templateNext';next.className='template-next';next.hidden=true;fields.append(next);
+ next.addEventListener('click',()=>{templateState=freshTemplate();$('quickRoom').value='';$('quickArea').value='';$('quickScope').open=false;calculate();saveCalc();roomGrid.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
+ const summary=$('quickScope').querySelector('summary>span');summary.innerHTML='<span id="templateScopeLabel"></span><small id="templateCount"></small>';
+ setCalcMode('detail',{persist:false,recalculate:false});
 }
 function setCalcMode(mode,{persist=true,recalculate=true}={}){
- form.dataset.calcMode=mode==='detail'?'detail':'quick';
+ form.dataset.calcMode='detail';
  $('kalkulator').dataset.estimateMode=form.dataset.calcMode;
  $('quickMode').setAttribute('aria-pressed',String(form.dataset.calcMode==='quick'));
  $('detailMode').setAttribute('aria-pressed',String(form.dataset.calcMode==='detail'));
@@ -131,8 +159,8 @@ function setCalcMode(mode,{persist=true,recalculate=true}={}){
 function calculate(){
  const property=form.querySelector('[name=property]:checked')?.value||'new';
  form.querySelectorAll('[data-renovation-only]').forEach(el=>{el.hidden=property!=='old';el.querySelectorAll('input').forEach(x=>x.disabled=el.hidden)});
+ syncTemplate(property);
  updateNumberHints();
- if(form.dataset.calcMode==='quick'){calculateQuick(property);return;}
  const invalid=publicPrices.some(x=>{const el=$(x.id);return !el.disabled&&el.getAttribute('aria-invalid')==='true'});
  const quantities=Object.fromEntries(publicPrices.map(x=>{const el=$(x.id);return [x.id,el.disabled||el.getAttribute('aria-invalid')==='true'?0:x.priceMode==='percent'?Number(el.checked):readNumber(el)]}));
  const rows=priceRows(publicPrices,quantities,property),raw=totals(rows);
@@ -441,7 +469,7 @@ function tileAreaQuantities(a,floorFormat,wallFormat,allowed){
 }
 function areaNumber(id){const v=$(id).value.trim().replace(',','.');return v===''?((id==='areaOpenings'||id==='areaDoorWidth')?0:NaN):/^\d+(?:\.\d*)?$|^\.\d+$/.test(v)?Number(v):NaN}
 function previewArea(){
- const quick=form.dataset.calcMode==='quick',tileQuick=quick&&$('quickRoom').value==='tile';
+ const quick=Object.prototype.hasOwnProperty.call(quickLabels,$('quickRoom').value),tileQuick=quick&&$('quickRoom').value==='tile';
  $('areaDialog').dataset.mode=quick?'quick':'detail';
  $('areaFloorLabel').textContent=tileQuick?tr('Powierzchnia okładziny','Площа облицювання'):tr('Podłoga','Підлога');
  $('areaExplain').textContent=tileQuick?tr('Podaj dwa wymiary prostokątnej powierzchni pod płytki (ściana lub podłoga).','Вкажіть два розміри прямокутної поверхні під плитку (стіна або підлога).'):quick?tr('Podaj długość i szerokość prostokątnego pomieszczenia. Wynik zostanie wpisany do szybkiej wyceny.','Вкажіть довжину і ширину прямокутного приміщення. Площа підставиться у швидкий розрахунок.'):tr('Dla prostokątnego pomieszczenia. Odlicz opcjonalnie powierzchnię drzwi i okien w strefie płytek.','Для прямокутної кімнати. За потреби відніміть площу дверей та вікон у зоні плитки.');
@@ -451,7 +479,7 @@ function previewArea(){
   const [l,w]=values,floor=Math.round(l*w*100)/100,valid=Number.isFinite(l)&&Number.isFinite(w)&&l>0&&w>0&&floor>=1&&floor<=500;
   $('areaFloor').textContent=valid?nf.format(floor)+' m²':'—';$('areaWalls').textContent='—';$('areaApply').disabled=!valid;
   $('areaError').textContent=!valid&&$('areaLength').value.trim()&&$('areaWidth').value.trim()?tr('Podaj prawidłowe wymiary. Powierzchnia: 1–500 m².','Вкажіть коректні розміри. Площа: 1–500 м².'):'';
-  return valid?{floor}:null;
+  return valid?{floor,perimeter:2*(l+w)}:null;
  }
  const a=roomAreas(...values);const perimeter=2*(values[0]+values[1]);const door=values[4];const validPerimeter=Number.isFinite(door)&&door>=0&&door<=perimeter;$('areaPerimeter').textContent=a&&validPerimeter?nf.format(perimeter-door)+' mb':'—';
  $('areaFloor').textContent=a?a.floor+' m²':'—';$('areaWalls').textContent=a?a.walls+' m²':'—';$('areaApply').disabled=!a||!validPerimeter||!Object.keys(tileAreaQuantities(a,...areaFormatFields.map(id=>$(id).value),areaFormatIds)).length;
@@ -462,11 +490,11 @@ $('areaOpen').onclick=()=>{previewArea();$('areaDialog').showModal()};
 $('areaClose').onclick=()=>$('areaDialog').close();
 $('areaForm').addEventListener('input',previewArea);
 $('areaForm').addEventListener('change',previewArea);
-$('areaForm').addEventListener('submit',e=>{e.preventDefault();const a=previewArea();if(!a||$('areaApply').disabled)return;if(form.dataset.calcMode==='quick'){$('quickArea').value=String(a.floor);calculate();saveCalc();$('areaDialog').close();return;}const quantities=tileAreaQuantities(a,...areaFormatFields.map(id=>$(id).value),areaFormatIds);if(!Object.keys(quantities).length)return;const changed=Object.keys(quantities).some(id=>val(id,0,2000)>0&&Math.abs(val(id,0,2000)-quantities[id])>0.001);if(changed&&!window.confirm(tr('Zastąpić wcześniej wpisane ilości wybranych prac? Pozostałe prace pozostaną bez zmian.','Замінити раніше введені кількості вибраних робіт? Інші роботи залишаться без змін.')))return;for(const [id,n] of Object.entries(quantities))$(id).value=String(n);const first=publicPriceById.get(Object.keys(quantities)[0]);openCategory(first.cat);$('prices-'+first.category).open=true;calculate();saveCalc();$('areaDialog').close()});
+$('areaForm').addEventListener('submit',e=>{e.preventDefault();const a=previewArea();if(!a||$('areaApply').disabled)return;if(Object.prototype.hasOwnProperty.call(quickLabels,$('quickRoom').value)){templateState.kind=$('quickRoom').value;templateState.geometry=a;$('quickArea').value=String(a.floor);calculate();saveCalc();$('areaDialog').close();return;}const quantities=tileAreaQuantities(a,...areaFormatFields.map(id=>$(id).value),areaFormatIds);if(!Object.keys(quantities).length)return;const changed=Object.keys(quantities).some(id=>val(id,0,2000)>0&&Math.abs(val(id,0,2000)-quantities[id])>0.001);if(changed&&!window.confirm(tr('Zastąpić wcześniej wpisane ilości wybranych prac? Pozostałe prace pozostaną bez zmian.','Замінити раніше введені кількості вибраних робіт? Інші роботи залишаться без змін.')))return;for(const [id,n] of Object.entries(quantities))$(id).value=String(n);const first=publicPriceById.get(Object.keys(quantities)[0]);openCategory(first.cat);$('prices-'+first.category).open=true;calculate();saveCalc();$('areaDialog').close()});
 const calcKey='tzteam-calculator-real-prices-v2';
 function calcInputs(){return [...form.querySelectorAll('input[data-numeric],input[type=radio],input[type=checkbox],#quickArea')]}
 function isCalcDirty(){return $('quickRoom').value!==''||$('quickArea').value.trim()!==''||calcInputs().some(x=>x.hasAttribute('data-numeric')?x.value.trim()!=='':x.type==='checkbox'&&x.checked)||areaFields.some(id=>$(id).value.trim()!=='')||areaFormatFields.some(id=>$(id).value!=='none')}
-function syncReset(){const detailDirty=publicPrices.some(x=>{const el=$(x.id);return el.type==='checkbox'?el.checked:el.value.trim()!==''})||areaFields.some(id=>$(id).value.trim()!=='')||areaFormatFields.some(id=>$(id).value!=='none');$('resetAll').disabled=!detailDirty;$('resetAll').hidden=!detailDirty;}
+function syncReset(){const detailDirty=$('quickRoom').value!==''||$('quickArea').value.trim()!==''||publicPrices.some(x=>{const el=$(x.id);return el.type==='checkbox'?el.checked:el.value.trim()!==''})||areaFields.some(id=>$(id).value.trim()!=='')||areaFormatFields.some(id=>$(id).value!=='none');$('resetAll').disabled=!detailDirty;$('resetAll').hidden=!detailDirty;}
 let calcSaveTimer=null,lastSavedCalc;
 function queueCalcSave(){
  syncReset();
@@ -477,20 +505,20 @@ function saveCalc(){
  const dirty=isCalcDirty();
  const values=calcInputs().map(x=>(x.hasAttribute('data-numeric')||x.id==='quickArea')?{id:x.id,value:x.value}:{id:x.id,name:x.name,value:x.value,checked:x.checked});
  [...areaFields,...areaFormatFields].forEach(id=>values.push({id,value:$(id).value}));
- const serialized=(dirty||form.dataset.calcMode==='detail'||form.querySelector('[name=property]:checked')?.value==='old')?JSON.stringify({version:4,mode:form.dataset.calcMode==='detail'?'detail':'quick',room:$('quickRoom').value,values}):null;
+ const serialized=(dirty||form.dataset.calcMode==='detail'||form.querySelector('[name=property]:checked')?.value==='old')?JSON.stringify({version:5,mode:'unified',room:$('quickRoom').value,values,template:templateState}):null;
  let savedOk=true;try{if(serialized!==lastSavedCalc){if(serialized!==null)localStorage.setItem(calcKey,serialized);else localStorage.removeItem(calcKey);lastSavedCalc=serialized}}catch(e){savedOk=false}
  syncReset();$('calcSaved').textContent=dirty&&savedOk?tr('Zapisano na tym urządzeniu','Збережено на цьому пристрої'):'';
 }
 function restoreCalc(){
- try{const saved=JSON.parse(localStorage.getItem(calcKey)||'[]'),values=Array.isArray(saved)?saved:[3,4].includes(saved?.version)?saved.values:null;if(!Array.isArray(values))return;if(!Array.isArray(saved)){if(Object.prototype.hasOwnProperty.call(quickLabels,saved.room)&&(saved.version===4||saved.room!=='bath'||values.some(v=>v.id==='quickArea'&&String(v.value||'').trim())))$('quickRoom').value=saved.room;setCalcMode(saved.mode,{persist:false,recalculate:false});}calcInputs().forEach(x=>{const v=values.find(y=>y&&((x.id&&y.id===x.id)||(!x.id&&y.name===x.name&&y.value===x.value)));if(!v)return;if(x.hasAttribute('data-numeric')||x.id==='quickArea'){if(typeof v.value==='string'&&v.value.length<=20)x.value=v.value}else if(typeof v.checked==='boolean')x.checked=v.checked});areaFields.forEach(id=>{const v=values.find(y=>y&&y.id===id);if(v&&typeof v.value==='string'&&v.value.length<=20)$(id).value=v.value});areaFormatFields.forEach(id=>{const v=values.find(y=>y&&y.id===id);if(v&&[...$(id).options].some(o=>o.value===v.value)&&!(saved.version===3&&v.value==='price2026-tile-01'&&!areaFields.some(key=>$(key).value.trim())))$(id).value=v.value})}catch(e){}
+ try{const saved=JSON.parse(localStorage.getItem(calcKey)||'[]'),values=Array.isArray(saved)?saved:[3,4,5].includes(saved?.version)?saved.values:null;if(!Array.isArray(values))return;if(!Array.isArray(saved)){if(Object.prototype.hasOwnProperty.call(quickLabels,saved.room)&&(saved.version>=4||saved.room!=='bath'||values.some(v=>v.id==='quickArea'&&String(v.value||'').trim())))$('quickRoom').value=saved.room;setCalcMode(saved.mode,{persist:false,recalculate:false});}calcInputs().forEach(x=>{const v=values.find(y=>y&&((x.id&&y.id===x.id)||(!x.id&&y.name===x.name&&y.value===x.value)));if(!v)return;if(x.hasAttribute('data-numeric')||x.id==='quickArea'){if(typeof v.value==='string'&&v.value.length<=20)x.value=v.value}else if(typeof v.checked==='boolean')x.checked=v.checked});areaFields.forEach(id=>{const v=values.find(y=>y&&y.id===id);if(v&&typeof v.value==='string'&&v.value.length<=20)$(id).value=v.value});areaFormatFields.forEach(id=>{const v=values.find(y=>y&&y.id===id);if(v&&[...$(id).options].some(o=>o.value===v.value)&&!(saved.version===3&&v.value==='price2026-tile-01'&&!areaFields.some(key=>$(key).value.trim())))$(id).value=v.value});if(saved.version===5&&saved.template&&typeof saved.template.applied==='object'&&Array.isArray(saved.template.blocked)){templateState={...freshTemplate(),...saved.template};}else if(saved.mode==='detail'){$('quickRoom').value='';$('quickArea').value='';}else if(saved.mode==='quick'){templateState.kind=$('quickRoom').value;templateState.blocked=publicPrices.filter(p=>templateQuantity(p.id)>0).map(p=>p.id);}}catch(e){}
 }
 form.addEventListener('input',queueCalcSave);form.addEventListener('change',saveCalc);
 $('areaForm').addEventListener('input',queueCalcSave);$('areaForm').addEventListener('change',saveCalc);
 window.addEventListener('pagehide',saveCalc);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCalc()});
 document.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',saveCalc));
-$('resetAll').onclick=()=>{if(!isCalcDirty()||!window.confirm(tr('Wyczyścić wszystkie wybrane prace i wymiary?','Очистити всі роботи та введені розміри?')))return;const mode=form.dataset.calcMode,property=form.querySelector('[name=property]:checked')?.value||'new';form.reset();form.querySelectorAll('[name=property]').forEach(x=>x.checked=x.value===property);$('quickRoom').value='';$('areaForm').reset();openCategory(null);form.querySelectorAll('.price-group').forEach(x=>x.open=false);setCalcMode(mode,{persist:false});saveCalc()};
-restoreCalc();saveCalc();
+$('resetAll').onclick=()=>{if(!isCalcDirty()||!window.confirm(tr('Wyczyścić wszystkie wybrane prace i wymiary?','Очистити всі роботи та введені розміри?')))return;const mode=form.dataset.calcMode,property=form.querySelector('[name=property]:checked')?.value||'new';templateState=freshTemplate();form.reset();form.querySelectorAll('[name=property]').forEach(x=>x.checked=x.value===property);$('quickRoom').value='';$('areaForm').reset();openCategory(null);form.querySelectorAll('.price-group').forEach(x=>x.open=false);setCalcMode(mode,{persist:false});saveCalc()};
+setupUnifiedUI();restoreCalc();calculate();saveCalc();
 
 
  // Service-area information, with direct navigation to existing sections.
