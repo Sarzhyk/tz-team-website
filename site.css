@@ -2993,3 +2993,39 @@ html[data-theme] #kalkulator .result .calc-contact-actions .ico{width:18px;heigh
  mask-image:linear-gradient(to bottom,#000 0%,#000 22%,rgba(0,0,0,.96) 36%,rgba(0,0,0,.82) 50%,rgba(0,0,0,.60) 64%,rgba(0,0,0,.34) 77%,rgba(0,0,0,.12) 89%,rgba(0,0,0,.025) 96%,transparent 100%)}
  html[data-theme=dark] .hero::before{opacity:.12}
 }
+
+
+/* v16.4 — compact inline work editor, consistent edges and two-column quantity editor. */
+#kalkulator #workCatalog.unified-work-inline{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+#kalkulator #workCatalog .work-sheet{padding:8px 0;gap:6px}
+#kalkulator #workCatalog .work-sheet-head{display:flex;align-items:center;justify-content:space-between;min-height:36px;gap:8px;padding:0}
+#kalkulator #workCatalog .work-sheet-head h3{font-size:16px;line-height:1.25}
+#kalkulator #workCatalog .work-sheet-close{display:grid;place-items:center;width:36px;height:36px;min-height:36px;padding:0;border-radius:9px}
+#kalkulator #workCatalog .work-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#kalkulator #workCatalog .work-tabs button{min-height:36px;padding:5px 4px;font-size:12px;line-height:1.2}
+#kalkulator #workCatalog .work-search-wrap{box-sizing:border-box;width:100%;min-height:36px;height:36px;padding:0 8px;margin:0;border-radius:9px}
+#kalkulator #workCatalog #workSearch{height:34px;min-height:0;min-width:0;padding-block:0;font-size:13px}
+#kalkulator #workCatalog .work-filters{gap:5px;grid-auto-rows:1fr}
+#kalkulator #workCatalog .work-filter{min-height:32px;height:100%;padding:4px 2px;font-size:11px;line-height:1.2;border-radius:8px}
+#kalkulator #workCatalog .work-result-head{padding:0 2px}
+#kalkulator #workCatalog #workResults,#kalkulator #workCatalog #workSelectedScroll{max-height:min(34dvh,280px);padding:0;scrollbar-gutter:stable}
+#kalkulator #workCatalog .work-group-toggle{min-height:32px;padding:4px 7px;font-size:12px}
+#kalkulator #workCatalog .work-option{min-height:44px;grid-template-columns:minmax(0,1fr) 36px;align-items:center;gap:6px;padding:4px 6px;border-radius:8px 8px 0 0}
+#kalkulator #workCatalog .work-option-copy{min-width:0;text-align:left;gap:2px}
+#kalkulator #workCatalog .work-option-copy strong{font-size:12px;line-height:1.3}
+#kalkulator #workCatalog .work-option-add{width:32px;height:32px;min-width:32px;min-height:32px;justify-self:center}
+#kalkulator #workCatalog .work-draft-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5px 8px;padding:6px;margin:0 0 4px;border-radius:0 0 8px 8px}
+#kalkulator #workCatalog .work-draft-quantity{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,88px) 32px;gap:6px;align-items:center;font-size:12px}
+#kalkulator #workCatalog .work-draft-quantity input{box-sizing:border-box;width:100%;min-width:0;height:36px;min-height:36px;padding:3px 7px;font-size:16px;border-radius:8px}
+#kalkulator #workCatalog .work-draft-quantity small{text-align:center;font-size:10px;overflow-wrap:anywhere}
+#kalkulator #workCatalog .work-use-area{grid-column:1/-1;min-height:32px;font-size:11px}
+#kalkulator #workCatalog .work-draft-cost{grid-column:1;text-align:left;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+#kalkulator #workCatalog .work-confirm-row{grid-column:2;min-height:36px;padding:4px;font-size:11px;line-height:1.2}
+#kalkulator #workCatalog .work-sheet-footer{gap:6px;align-items:center;padding:6px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#kalkulator #workCatalog #workApply{min-height:38px}
+#kalkulator #workCatalog .selected-work{grid-template-columns:minmax(0,1fr) minmax(65px,90px) 36px;gap:3px 6px;padding:6px 2px;min-height:48px}
+#kalkulator #workCatalog .selected-quantity{min-height:36px}
+#kalkulator #workCatalog .selected-quantity input{min-height:34px}
+#kalkulator #workCatalog .selected-remove{min-height:36px}
+#kalkulator #workCatalog .selected-add{min-height:38px}
+@media(max-width:350px){#kalkulator #workCatalog .work-filter{font-size:10px}#kalkulator #workCatalog .work-draft-quantity{grid-template-columns:minmax(0,1fr) 72px 28px}}
