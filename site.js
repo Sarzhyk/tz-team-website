@@ -146,7 +146,7 @@ function syncSavedRoom(d,property){
 }
 function renderRoomChips(property){
  const host=$('roomChips'),current=snapshotRoom(),all=[...roomDrafts,current].filter(roomHasWork).sort((a,b)=>Number(a.id)-Number(b.id));
- const key=JSON.stringify([lang,activeRoomId,all.map(d=>[d.id,d.kind,d.area])]);if(host.dataset.renderKey===key)return;host.dataset.renderKey=key;host.hidden=all.length<2;host.replaceChildren();
+ const key=JSON.stringify([lang,activeRoomId,roomDrafts.length,all.map(d=>[d.id,d.kind,d.area])]);if(host.dataset.renderKey===key)return;host.dataset.renderKey=key;host.hidden=all.length<2&&!roomDrafts.length;host.replaceChildren();
  for(const d of all){const group=document.createElement('div');group.className='room-chip';group.classList.toggle('current',d.id===activeRoomId);
   const b=document.createElement('button');b.type='button';b.textContent=roomName(d)+(d.area?' · '+nf.format(Number(String(d.area).replace(',','.')))+' m²':'');b.setAttribute('aria-pressed',String(d.id===activeRoomId));b.onclick=()=>{switchRoom(d.id);setCatalogOpen(true);};
   const remove=document.createElement('button');remove.type='button';remove.className='room-remove';remove.textContent='×';remove.setAttribute('aria-label',tr('Usuń pomieszczenie','Видалити приміщення')+' '+roomName(d));remove.onclick=()=>{if(window.confirm(tr('Usunąć to pomieszczenie?','Видалити це приміщення?')))deleteRoom(d.id);};group.append(b,remove);host.append(group);
@@ -212,7 +212,7 @@ function renderTemplate(property,kind,area,valid){
  $('quickClear').disabled=!$('quickArea').value;
  const slider=$('quickAreaSlider');slider.max=String(Math.min(500,Math.max(100,Number.isFinite(area)?Math.ceil(area):100)));slider.value=String(valid?area:0);slider.style.setProperty('--range-progress',(Number(slider.value)/Number(slider.max)*100)+'%');$('quickSliderMax').textContent=slider.max+' m²';slider.setAttribute('aria-valuetext',valid?nf.format(area)+' m²':tr('Nie wybrano','Не вибрано'));
  $('quickHelp').textContent=known&&$('quickArea').value.trim()&&!valid?tr('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):'';
- $('quickScope').hidden=true;$('templateNext').hidden=!valid;
+ $('quickScope').hidden=true;$('templateNext').hidden=!valid&&!publicPrices.some(p=>{const x=$(p.id);return !x.disabled&&(p.priceMode==='percent'?x.checked:readNumber(x)>0);});
  const areaGroup=form.querySelector('.quick-area-group'),areaButton=$('areaOpen');
  const areaHost=known?areaGroup.querySelector('.quick-area-head'):$('catalogAreaHost');if(areaButton.parentElement!==areaHost)areaHost.append(areaButton);
  areaButton.classList.toggle('inline-area-helper',known);
@@ -222,15 +222,6 @@ function renderTemplate(property,kind,area,valid){
  const q=Object.fromEntries(Object.entries(templateState.applied).map(([id,e])=>[id,e.amount]));
  const rows=priceRows(publicPrices,q,property);
  $('templateCount').textContent=rows.length?' · '+rows.length:'';
- const list=$('quickScopeList'),key=JSON.stringify([lang,rows]);
- if(list.dataset.renderKey!==key){
-  list.dataset.renderKey=key;
-  list.replaceChildren(...rows.map(row=>{
-   const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='template-row';
-   const label=document.createElement('span');label.textContent=row[lang];const cost=document.createElement('strong');cost.textContent=row.lo===null?tr('Do wyceny','Уточнюється'):amountText(row.lo,row.hi);
-   b.append(label,cost);b.addEventListener('click',()=>{const p=publicPriceById.get(row.id);openCategory(p.cat);$('prices-'+p.category).open=true;$(row.id).focus({preventScroll:true});$(row.id).closest('.price-field').scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});li.append(b);return li;
-  }));
- }
  const geometry=kind==='tile'||kind==='walls'?'':tr('Wysokość 2,5 m; otwory przyjęte orientacyjnie. ','Висота 2,5 м; площа прорізів приблизна. ')+(templateState.geometry?tr('Obwód z podanych wymiarów. ','Периметр із введених розмірів. '):tr('Obwód szacowany z powierzchni podłogi. ','Периметр орієнтовний за площею підлоги. '));
  const scope=kind==='bath'?tr('Przyjęto prysznic, WC, umywalkę i baterię; hydraulika i przygotowanie podłoża wymagają ustalenia. ','Передбачено душ, унітаз, умивальник і змішувач; розведення труб та підготовку основи потрібно уточнити. '):kind==='kitchen'?tr('Bez zabudowy kuchni, AGD, fartucha i instalacji. ','Без кухонних меблів, техніки, фартуха та інженерних мереж. '):kind==='room'?tr('Przyjęto panele laminowane i listwy. Bez instalacji i mebli. ','Передбачено ламінат і плінтуси. Без інженерних мереж і меблів. '):kind==='tile'?tr('Przyjęto standardowy format płytek 30×30–40×40. Bez przygotowania podłoża. ','Передбачено стандартний формат плитки 30×30–40×40. Без підготовки основи. '):'';
  $('quickScopeExcluded').textContent=geometry+scope+tr('Kliknij pozycję, aby ją zmienić. Bez materiałów.','Натисніть на роботу, щоб змінити її. Без матеріалів.');
@@ -244,7 +235,7 @@ function setupUnifiedUI(){
  const fields=form.querySelector('.quick-fields'),property=form.querySelector('.property-type'),heading=form.querySelector('.calc-choice-heading'),result=section.querySelector('.result');
  const roomGrid=form.querySelector('.quick-room-grid');
  const b=document.createElement('button');b.type='button';b.className='quick-room-card';b.dataset.quickRoom='walls';b.setAttribute('aria-pressed','false');b.innerHTML=icon('wall')+'<span data-pl="Ściany" data-ua="Стіни">Ściany</span>';roomGrid.append(b);
- b.addEventListener('click',()=>animateQuickLayout(()=>{$('quickRoom').value=$('quickRoom').value==='walls'?'':'walls';$('quickRoom').dispatchEvent(new Event('input',{bubbles:true}));saveCalc();}));
+ b.addEventListener('click',()=>animateQuickLayout(()=>chooseRoomTemplate('walls')));
  const custom=document.createElement('button');custom.type='button';custom.className='quick-room-card';custom.innerHTML=icon('mount-drill')+'<span data-pl="Inne prace" data-ua="Інші роботи">Inne prace</span>';roomGrid.append(custom);
  custom.addEventListener('click',()=>{setCatalogOpen(true);showWorkCatalog();});
 
@@ -255,6 +246,7 @@ function setupUnifiedUI(){
  const assumptions=document.createElement('p');assumptions.id='catalogAssumptions';assumptions.className='catalog-assumptions';assumptions.hidden=true;panel.append(assumptions);
  panel.append(heading);const legacy=document.createElement('div');legacy.id='legacyPriceFields';legacy.hidden=true;panel.append(legacy);for(const id of categoryIds)legacy.append($(id));
  const selectedTitle=document.createElement('strong');selectedTitle.id='selectedTitle';heading.querySelector('.v12-intro').replaceWith(selectedTitle);
+ const roomHeading=document.createElement('div');roomHeading.className='room-heading';const roomLabel=$('quickRoomLabel');roomLabel.before(roomHeading);roomHeading.append(roomLabel,$('resetAll'));
  const dummy=document.createElement('span');dummy.id='templateCatalogHeading';dummy.hidden=true;heading.append(dummy);
  const selected=document.createElement('div');selected.id='selectedWorks';panel.append(selected);
  const empty=document.createElement('p');empty.id='selectedEmpty';empty.className='selected-empty';panel.append(empty);
@@ -263,7 +255,7 @@ function setupUnifiedUI(){
  const dialog=document.createElement('dialog');dialog.id='workCatalog';dialog.setAttribute('aria-labelledby','workCatalogTitle');dialog.innerHTML='<div class="work-sheet"><div class="work-sheet-head"><h3 id="workCatalogTitle"></h3><button id="workClose" type="button" class="work-sheet-close">×</button></div><input id="workSearch" type="search" autocomplete="off"><select id="workFilter"></select><div id="workResults" class="work-results"></div></div>';document.body.append(dialog);$('workClose').onclick=()=>dialog.close();$('workSearch').addEventListener('input',renderWorkCatalog);$('workFilter').addEventListener('change',renderWorkCatalog);dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
  const controls=document.createElement('div');controls.className='compact-controls';result.querySelector('.calc-contact-actions').before(controls);
  const toggle=document.createElement('button');toggle.type='button';toggle.id='catalogToggle';toggle.className='catalog-toggle';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','catalogPanel');toggle.innerHTML=icon('grid')+'<span id="catalogToggleLabel"></span>'+icon('chevron');controls.append(toggle);
- toggle.addEventListener('click',()=>{setCatalogOpen(panel.hidden);if(!panel.hidden&&panel.getBoundingClientRect().top>window.innerHeight-70)panel.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
+ toggle.addEventListener('click',()=>{if(panel.hidden&&!$('selectedWorks').children.length){setCatalogOpen(true);showWorkCatalog();return;}setCatalogOpen(panel.hidden);if(!panel.hidden&&panel.getBoundingClientRect().top>window.innerHeight-70)panel.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
  $('estimateCount').hidden=true;$('copyEstimate').classList.add('compact-copy');
  
  const next=document.createElement('button');next.type='button';next.id='templateNext';next.className='template-next';next.hidden=true;controls.append(next);
@@ -405,7 +397,8 @@ function animateQuickLayout(change){
  quickHeightAnimation=animation;
  animation.onfinish=animation.oncancel=()=>{if(quickHeightAnimation===animation)quickHeightAnimation=null};
 }
-document.querySelectorAll('[data-quick-room]').forEach(b=>b.addEventListener('click',()=>animateQuickLayout(()=>{$('quickRoom').value=$('quickRoom').value===b.dataset.quickRoom?'':b.dataset.quickRoom;$('quickRoom').dispatchEvent(new Event('input',{bubbles:true}));saveCalc();})));
+function chooseRoomTemplate(kind){const old=$('quickRoom').value,next=old===kind?'':kind;if(old!==next&&(old==='walls'||old==='tile'||next==='walls'||next==='tile'))$('quickArea').value='';$('quickRoom').value=next;$('quickRoom').dispatchEvent(new Event('input',{bubbles:true}));saveCalc();}
+ document.querySelectorAll('[data-quick-room]').forEach(b=>b.addEventListener('click',()=>animateQuickLayout(()=>chooseRoomTemplate(b.dataset.quickRoom))));
 $('quickAreaSlider').addEventListener('input',e=>{$('quickArea').value=Number(e.target.value)>0?e.target.value:'';calculate();queueCalcSave();});
 
 form.addEventListener('input',calculate);
