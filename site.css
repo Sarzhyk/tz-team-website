@@ -2586,3 +2586,30 @@ html[data-theme=dark] .hero::before{opacity:.28}
 
 /* v15.4: terrace photo, native proportions and soft charcoal fade. */
 html[data-theme=dark] .hero::after{background-size:100% 100%,100% auto;background-position:center top,center top;aspect-ratio:16/9; -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 28%,rgba(0,0,0,.96) 42%,rgba(0,0,0,.78) 56%,rgba(0,0,0,.49) 70%,rgba(0,0,0,.18) 84%,rgba(0,0,0,.025) 95%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 28%,rgba(0,0,0,.96) 42%,rgba(0,0,0,.78) 56%,rgba(0,0,0,.49) 70%,rgba(0,0,0,.18) 84%,rgba(0,0,0,.025) 95%,transparent 100%);}
+
+
+/* v15.6 — compact mobile hero: preserve the entire photograph and align the
+   two equally sized actions to the headline instead of filling the screen. */
+@media(max-width:760px){
+ html[data-theme=dark] .hero{gap:4px;padding-bottom:8px}
+ html[data-theme=dark] .hero .topbar .brand{margin-top:clamp(36px,11vw,55px)}
+ html[data-theme=dark] .hero .hero-body{padding-top:0;min-width:0}
+ html[data-theme=dark] .hero .hero-title{font-size:clamp(22px,5.8vw,28px);line-height:1.16;margin:0 0 5px}
+ html[data-theme=dark] .hero .hero-title::before{margin-bottom:6px}
+ html[data-theme=dark] .hero .hero-services{row-gap:0;margin-bottom:0}
+ html[data-theme=dark] .hero .hero-services .hero-location-row{margin-top:0}
+ html[data-theme=dark] .hero .hero-services .location-tag{min-height:26px;font-size:13.5px}
+ html[data-theme=dark] .hero .cta{width:min(88%,320px);max-width:100%;grid-template-columns:minmax(0,1fr);gap:6px;margin:8px 0 0;align-self:flex-start}
+ html[data-theme=dark] .hero .cta>.btn{min-height:44px;height:auto;padding:6px 9px;gap:8px;font-size:14px;line-height:1.25}
+ html[data-theme=dark] .hero .cta>.btn>.ico{width:19px;height:19px;flex-basis:19px}
+ html[data-theme=dark] .hero::after{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 35%,rgba(0,0,0,.97) 48%,rgba(0,0,0,.85) 60%,rgba(0,0,0,.59) 72%,rgba(0,0,0,.28) 85%,rgba(0,0,0,.035) 96%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 35%,rgba(0,0,0,.97) 48%,rgba(0,0,0,.85) 60%,rgba(0,0,0,.59) 72%,rgba(0,0,0,.28) 85%,rgba(0,0,0,.035) 96%,transparent 100%);
+ }
+ html[data-theme=dark] .hero .hero-title{text-shadow:0 1px 5px rgba(0,0,0,.65)}
+}
+@media(max-width:350px){
+ html[data-theme=dark] .hero .cta{width:92%}
+ html[data-theme=dark] .hero .cta>.btn{font-size:13px}
+ html[data-theme=dark] .hero .hero-title{font-size:21px}
+}
