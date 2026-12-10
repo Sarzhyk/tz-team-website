@@ -2599,7 +2599,7 @@ html[data-theme=dark] .hero::after{background-size:100% 100%,100% auto;backgroun
  html[data-theme=dark] .hero .hero-services{row-gap:0;margin-bottom:0}
  html[data-theme=dark] .hero .hero-services .hero-location-row{margin-top:0}
  html[data-theme=dark] .hero .hero-services .location-tag{min-height:26px;font-size:13.5px}
- html[data-theme=dark] .hero .cta{width:min(88%,320px);max-width:100%;grid-template-columns:minmax(0,1fr);gap:6px;margin:8px 0 0;align-self:flex-start}
+ html[data-theme=dark] .hero .cta{width:min(88%,320px);max-width:100%;grid-template-columns:minmax(0,1fr);gap:6px;margin:8px auto 0;align-self:center}
  html[data-theme=dark] .hero .cta>.btn{min-height:44px;height:auto;padding:6px 9px;gap:8px;font-size:14px;line-height:1.25}
  html[data-theme=dark] .hero .cta>.btn>.ico{width:19px;height:19px;flex-basis:19px}
  html[data-theme=dark] .hero::after{
@@ -2613,3 +2613,6 @@ html[data-theme=dark] .hero::after{background-size:100% 100%,100% auto;backgroun
  html[data-theme=dark] .hero .cta>.btn{font-size:13px}
  html[data-theme=dark] .hero .hero-title{font-size:21px}
 }
+
+/* v15.7 — equal left/right gutters for compact mobile hero actions. */
+@media(max-width:760px){html[data-theme=dark] .hero .hero-body{width:100%;max-width:100%}html[data-theme=dark] .hero .cta{margin-inline:auto;align-self:center;justify-self:center}}
