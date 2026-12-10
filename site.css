@@ -2896,3 +2896,12 @@ html[data-theme=dark] #kalkulator .result .calc-contact-actions #messengerEstima
  html[data-theme=dark] .hero .hero-services .location-tag{min-height:25px}
 }
 @media(max-height:460px){#workCatalog .work-sheet{gap:4px}#workCatalog .work-tabs button{min-height:32px}#workCatalog .work-filter{min-height:28px}}
+
+/* Keep the scroll region and footer in explicit tracks, even when room selector is hidden. */
+#workCatalog .work-sheet-grip{grid-row:1}
+#workCatalog .work-sheet-head{grid-row:2}
+#workCatalog #workRoomLabel{grid-row:3}
+#workCatalog .work-tabs{grid-row:4}
+#workCatalog .work-view{grid-row:5}
+#workCatalog .work-sheet-footer{grid-row:6}
+#workCatalog .work-sheet:has(#workRoomLabel[hidden]){grid-template-rows:4px auto 0 auto minmax(0,1fr) auto}
