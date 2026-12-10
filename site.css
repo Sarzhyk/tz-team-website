@@ -2970,3 +2970,26 @@ html[data-theme=dark] #kalkulator .result .calc-contact-actions #messengerEstima
 html[data-theme=dark] #kalkulator .result .calc-contact-actions #messengerEstimate .contact-symbol{color:#fff}
 html[data-theme] #kalkulator .result .calc-contact-actions .ico{width:18px;height:18px}
 @media(hover:hover){html[data-theme=dark] #kalkulator .result .calc-contact-actions #messengerEstimate:not(:disabled):hover{background:#0759dd;border-color:#0759dd}}
+
+/* v16.3: inline work editor, no overlay or second screen. */
+#kalkulator #workCatalog.unified-work-inline{position:static!important;inset:auto!important;margin:0!important;width:100%!important;max-width:100%!important;height:auto;max-height:none;min-width:0;overflow:visible;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);grid-column:1/-1}
+#kalkulator #workCatalog[hidden]{display:none!important}
+#kalkulator #workCatalog .work-sheet{height:auto;max-height:none;overflow:visible;padding:8px;gap:7px}
+#kalkulator #workCatalog .work-sheet-grip{display:none}
+#kalkulator #workCatalog .work-view{flex:none;overflow:visible;min-height:0}
+#kalkulator #workCatalog #workResults,#kalkulator #workCatalog #workSelectedScroll{flex:none;max-height: min(38dvh,320px);overflow:auto;scrollbar-width:thin}
+#kalkulator #workCatalog .work-sheet-footer{position:static;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#kalkulator #workCatalog .work-tabs button{width:100%;min-height:40px}
+#kalkulator #workCatalog .work-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+#kalkulator #workCatalog .work-filter{min-height:36px}
+#kalkulator #workCatalog .work-option{min-height:48px}
+#kalkulator #workCatalog .work-confirm-row{background:var(--accent);color:#201d1a;border-radius:8px;min-height:38px;font-size:12px;font-weight:600}
+#kalkulator #workCatalog .work-sheet-head h3{margin:0}
+#kalkulator #workCatalog .work-sheet-close{flex:none}
+#kalkulator #workCatalog .work-sheet-footer #workApply{width:100%}
+@media(max-width:760px){
+ html[data-theme=dark] .hero::after{height:auto;aspect-ratio:16/9;background-size:100% 100%,100% auto;background-position:center top,center top;
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 22%,rgba(0,0,0,.96) 36%,rgba(0,0,0,.82) 50%,rgba(0,0,0,.60) 64%,rgba(0,0,0,.34) 77%,rgba(0,0,0,.12) 89%,rgba(0,0,0,.025) 96%,transparent 100%);
+ mask-image:linear-gradient(to bottom,#000 0%,#000 22%,rgba(0,0,0,.96) 36%,rgba(0,0,0,.82) 50%,rgba(0,0,0,.60) 64%,rgba(0,0,0,.34) 77%,rgba(0,0,0,.12) 89%,rgba(0,0,0,.025) 96%,transparent 100%)}
+ html[data-theme=dark] .hero::before{opacity:.12}
+}
