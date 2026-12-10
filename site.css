@@ -2350,3 +2350,39 @@ html[data-theme=dark] #kalkulator .area-open-icon{border-radius:9px}
 
 /* v14.12 — match review Facebook mark to the rounded icon system */
 html[data-theme=dark] #opinie .review-link .review-facebook-mark{border-radius:9px;overflow:hidden}
+
+
+/* v14.13 — unified renovation calculator; compact template starter and full catalog. */
+#kalkulator.unified-calculator #form>.calc-mode-switch{display:none!important}
+#kalkulator.unified-calculator #form[data-calc-mode=detail]>.quick-fields{display:grid!important;grid-template-columns:minmax(0,1fr);gap:9px;margin:0}
+#kalkulator.unified-calculator #form{gap:9px}
+#kalkulator.unified-calculator #form>.property-type{margin:0!important}
+#kalkulator.unified-calculator .property-short{display:inline}
+#kalkulator.unified-calculator .property-long,#kalkulator.unified-calculator .property-type .opt small{display:none}
+#kalkulator.unified-calculator .property-type .opt>span{min-height:46px!important;padding:7px 5px!important}
+#kalkulator.unified-calculator .quick-room-group{gap:6px}
+#kalkulator.unified-calculator .quick-room-group>#quickRoomLabel{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-size:13px;font-weight:650}
+#kalkulator.unified-calculator .template-hint{font-size:11.5px;line-height:1.45;color:var(--muted);margin:0;grid-row:2}
+#kalkulator.unified-calculator .quick-room-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#kalkulator.unified-calculator .quick-room-card{border-radius:var(--tz-radius-field,10px);min-height:59px;padding:6px 2px;gap:5px;font-size:11px}
+#kalkulator.unified-calculator .quick-area-group[hidden],#kalkulator.unified-calculator .template-next[hidden]{display:none!important}
+#kalkulator.unified-calculator .quick-area-row{display:grid;grid-template-columns:minmax(0,1fr) 88px;align-items:start;gap:10px}
+#kalkulator.unified-calculator .quick-area-input{width:100%;min-width:0}
+#kalkulator.unified-calculator .quick-area-input input{height:40px;min-height:40px;text-align:right;font-size:18px;padding:5px 25px 5px 5px;color:var(--accent);border-color:var(--line);background:transparent}
+#kalkulator.unified-calculator .quick-help:empty{display:none}
+#kalkulator.unified-calculator .quick-scope{padding:0 10px;border-radius:12px;background:transparent;border-color:var(--line)}
+#kalkulator.unified-calculator .quick-scope>summary{min-height:42px;margin:0;font-size:12.5px}
+#kalkulator.unified-calculator .quick-scope ul{gap:0;padding:0}
+#kalkulator.unified-calculator .quick-scope li{display:block;border-top:1px solid var(--line)}
+#kalkulator.unified-calculator .quick-scope li::before{display:none}
+#kalkulator.unified-calculator .template-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;text-align:left;width:100%;padding:9px 0;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer}
+#kalkulator.unified-calculator .template-row>span{overflow-wrap:anywhere;line-height:1.4}
+#kalkulator.unified-calculator .template-row strong{font-size:11.5px;color:var(--accent);font-weight:650;text-align:right;white-space:nowrap}
+#kalkulator.unified-calculator #quickScopeExcluded{margin:8px 0 10px;font-size:11px;line-height:1.5}
+#kalkulator.unified-calculator .template-next{display:block;width:100%;min-height:40px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;color:var(--accent);font:inherit;font-weight:600;font-size:12.5px;background:transparent;cursor:pointer}
+#kalkulator.unified-calculator #form>.area-open{margin:0!important;min-height:40px!important}
+#kalkulator.unified-calculator .calc-choice-heading{margin:4px 0 0;align-items:center}
+#kalkulator.unified-calculator #templateCatalogHeading{font-size:13px;line-height:1.3;font-weight:650;margin:0}
+#kalkulator.unified-calculator .result .price{border-radius:12px}
+#kalkulator.unified-calculator .result .amount{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:380px){#kalkulator.unified-calculator .quick-room-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#kalkulator.unified-calculator .quick-room-card{min-height:49px;font-size:11px}#kalkulator.unified-calculator .quick-area-row{grid-template-columns:minmax(0,1fr) 76px;gap:7px}}
