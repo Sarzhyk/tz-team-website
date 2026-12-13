@@ -20,11 +20,16 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   await page.locator('#c19Inquiry').click();await page.locator('#leadDialog[open]').waitFor();await page.locator('#leadClose').click();
   await page.locator('[data-kind="bath"]').click();await page.locator('#c19Area').fill('6');
   const bath=await page.locator('#c19Total').textContent();assert.match(bath,/zł/);assert.ok(Number(bath.replace(/[^0-9]/g,''))>=5000);
+  await page.locator('[data-kind="kitchen"]').click();await page.locator('#c19Area').fill('12');
+  const combined=await page.locator('#c19Total').textContent();assert.notEqual(combined,bath);
+  await page.locator('[data-kind="bath"]').click();assert.equal(await page.locator('#c19Area').inputValue(),'6');assert.equal(await page.locator('#c19Total').textContent(),combined);
+  assert.equal(await page.locator('#c20Rooms [data-room]').count(),2);
   await page.locator('[data-mode="manual"]').click();assert.equal(await page.locator('#c19Total').textContent(),'— zł');
+  assert.ok(await page.locator('#c19Inquiry').isEnabled());assert.ok(await page.locator('#c19Messenger').isEnabled());
   await page.locator('#c20Search').fill('60×60');await page.locator('[data-qty="price2026-tile-02"]').fill('2');
   assert.equal(await page.locator('#c19Total').textContent(),'380 zł');
   await page.locator('#c20Selected').click();assert.equal(await page.locator('#c20Catalog [data-qty]').count(),1);
-  await page.locator('[data-mode="room"]').click();assert.equal(await page.locator('#c19Total').textContent(),bath);
+  await page.locator('[data-mode="room"]').click();assert.equal(await page.locator('#c19Total').textContent(),combined);
   await page.locator('[data-mode="manual"]').click();assert.equal(await page.locator('#c19Total').textContent(),'380 zł');
   await page.reload();await page.locator('#c19Total').waitFor();assert.equal(await page.locator('#c19Total').textContent(),'380 zł');
   await page.locator('#langTrigger').click();await page.locator('#ua').click();assert.equal(await page.locator('#c19Inquiry').textContent(),'Написати');
