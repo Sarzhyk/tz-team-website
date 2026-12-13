@@ -21,7 +21,10 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   assert.equal(await page.locator('#c19Mount dialog').count(),0);
   assert.ok(await page.locator('#c19Inquiry').isDisabled());assert.ok(await page.locator('#c19Messenger').isDisabled());
   await page.locator('#c20Info').click();assert.ok(await page.locator('#c20Explanation').isVisible());await page.locator('#c20Info').click();assert.ok(await page.locator('#c20Explanation').isHidden());
-  await page.locator('[data-kind="bath"]').click();await page.locator('#c19Area').fill('6');
+  await page.locator('[data-kind="bath"]').click();assert.equal(await page.locator('#c19Total').textContent(),'— zł');assert.ok(await page.locator('#c20AreaHint').isVisible());assert.ok(await page.locator('#c19Inquiry').isDisabled());
+  await page.locator('#c20MeasureToggle').click();assert.ok(await page.locator('#c20Measure').isVisible());await page.locator('#c20Length').fill('-1');await page.locator('#c20Width').fill('2');await page.locator('#c20MeasureApply').click();assert.ok(await page.locator('#c20MeasureError').isVisible());
+  await page.locator('#c20Length').fill('3');await page.locator('#c20Width').fill('2');await page.locator('#c20MeasureApply').click();assert.equal(await page.locator('#c19Area').inputValue(),'6');assert.ok(await page.locator('#c20Measure').isHidden());assert.ok(await page.locator('#c20AreaHint').isHidden());
+  assert.ok(await page.locator('#opinie .review-summary').isVisible());assert.equal(await page.locator('.tz-approach-grid>div').count(),3);
   assert.ok(await page.locator('#c19Inquiry').isEnabled());assert.ok(await page.locator('#c19Messenger').isEnabled());await page.locator('#c19Inquiry').click();await page.locator('#leadDialog[open]').waitFor();await page.locator('#leadClose').click();
   const bath=await page.locator('#c19Total').textContent();assert.match(bath,/zł/);assert.ok(Number(bath.replace(/[^0-9]/g,''))>=5000);
   await page.locator('[data-kind="kitchen"]').click();await page.locator('#c19Area').fill('12');
