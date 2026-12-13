@@ -415,3 +415,22 @@ html[lang=uk] #c19Mount .c22-fixtures:before,html[lang=ua] #c19Mount .c22-fixtur
 #c19Mount .c22-arrive{animation: c21-appear .18s ease-out both}
 #c19Mount .c21-reveal>polygon{animation:c21-appear .18s ease-out both;animation-delay:0ms}
 @media(prefers-reduced-motion:reduce){#c19Mount .c22-arrive,#c19Mount .c21-reveal>polygon{animation:none}}
+
+/* 22.1 — compact empty state, clear room editing and stable spacing. */
+#c19Mount .c27-picker:has(#c20Delete:not([hidden])){grid-template-columns:minmax(0,1fr) 44px 44px}
+#c19Mount #c20Delete{color:var(--muted)}
+#c19Mount #c20Rooms{scrollbar-width:none;padding-bottom:0}
+#c19Mount #c20Rooms::-webkit-scrollbar{display:none}
+#c19Mount #c20Rooms button{min-height:40px}
+#c19Mount .c28-empty-preview{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px;color:var(--muted);border-bottom:1px solid var(--line)}
+#c19Mount .c28-empty-preview span{display:flex}
+#c19Mount .c28-empty-preview small{font-size:12px}
+#c19Mount .c28-empty-preview svg{width:21px;height:21px}
+#c19Mount .c21-scene:before{opacity:.34}
+#c19Mount .c21-scene svg{max-height:242px}
+#c19Mount .c26-stable-note:empty{min-height:0;padding:0}
+#c19Mount .c21-model-hint{font-size:10px;min-height:16px;padding:0}
+#c19Mount .c21-surface-controls{padding:0;gap:14px}
+#c19Mount .c21-surface-toggle{min-height:38px}
+#c19Mount .c27-tabs .c25-group-head{min-height:44px}
+#c19Mount .c20-shell,#c19Mount #c20Room{gap:8px}
