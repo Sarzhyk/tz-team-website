@@ -19,9 +19,13 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   for(const selector of ['#c19Services button','#c20Mode button','#c20Property button','.c20-contact button','.hero .cta > .btn']){const boxes=await page.locator(selector).evaluateAll(els=>els.map(x=>({w:x.getBoundingClientRect().width,h:x.getBoundingClientRect().height})));assert.ok(boxes.every(x=>Math.abs(x.w-boxes[0].w)<1.1&&Math.abs(x.h-boxes[0].h)<1.1),'asymmetric '+selector);}
 
   assert.equal(await page.locator('#c19Mount dialog').count(),0);
+  assert.ok(await page.locator('#c19Mount').evaluate(el=>{const mode=el.querySelector('#c20Mode'),total=el.querySelector('.c20-display'),contact=el.querySelector('.c20-contact');return mode.getBoundingClientRect().bottom<=total.getBoundingClientRect().top&&total.nextElementSibling===contact;}));
   assert.ok(await page.locator('#c19Inquiry').isDisabled());assert.ok(await page.locator('#c19Messenger').isDisabled());
   await page.locator('#c20Info').click();assert.ok(await page.locator('#c20Explanation').isVisible());await page.locator('#c20Info').click();assert.ok(await page.locator('#c20Explanation').isHidden());
-  await page.locator('[data-kind="bath"]').click();await page.locator('#c19Area').fill('6');
+  await page.locator('[data-kind="bath"]').click();assert.equal(await page.locator('#c19Total').textContent(),'— zł');assert.ok(await page.locator('#c20AreaHint').isVisible());assert.ok(await page.locator('#c19Inquiry').isDisabled());
+  await page.locator('#c20MeasureToggle').click();assert.ok(await page.locator('#c20Measure').isVisible());await page.locator('#c20Length').fill('-1');await page.locator('#c20Width').fill('2');await page.locator('#c20MeasureApply').click();assert.ok(await page.locator('#c20MeasureError').isVisible());
+  await page.locator('#c20Length').fill('3');await page.locator('#c20Width').fill('2');await page.locator('#c20MeasureApply').click();assert.equal(await page.locator('#c19Area').inputValue(),'6');assert.ok(await page.locator('#c20Measure').isHidden());assert.ok(await page.locator('#c20AreaHint').isHidden());
+  assert.ok(await page.locator('#opinie .review-summary').isVisible());assert.equal(await page.locator('.tz-approach-grid>div').count(),3);
   assert.ok(await page.locator('#c19Inquiry').isEnabled());assert.ok(await page.locator('#c19Messenger').isEnabled());await page.locator('#c19Inquiry').click();await page.locator('#leadDialog[open]').waitFor();await page.locator('#leadClose').click();
   const bath=await page.locator('#c19Total').textContent();assert.match(bath,/zł/);assert.ok(Number(bath.replace(/[^0-9]/g,''))>=5000);
   await page.locator('[data-kind="kitchen"]').click();await page.locator('#c19Area').fill('12');
@@ -29,6 +33,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   await page.locator('[data-kind="bath"]').click();assert.equal(await page.locator('#c19Area').inputValue(),'6');assert.equal(await page.locator('#c19Total').textContent(),combined);
   assert.equal(await page.locator('#c20Rooms [data-room]').count(),2);
   await page.locator('[data-mode="manual"]').click();assert.equal(await page.locator('#c19Total').textContent(),'— zł');
+  assert.equal(await page.locator('#c20Groups button').count(),6);assert.ok(await page.locator('#c20Groups').evaluate(el=>getComputedStyle(el).overflowX==='auto'&&parseFloat(getComputedStyle(el).paddingBottom)>=8));
   assert.ok(await page.locator('#c19Inquiry').isDisabled());assert.ok(await page.locator('#c19Messenger').isDisabled());
   await page.locator('#c20Search').fill('60×60');await page.locator('[data-qty="price2026-tile-02"]').fill('2');
   assert.equal(await page.locator('#c19Total').textContent(),'380 zł');

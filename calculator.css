@@ -92,3 +92,45 @@
 #c19Mount #c20Mode{padding:3px;gap:3px;border:1px solid var(--line);border-radius:var(--tz-radius-control);background:color-mix(in srgb,var(--ink) 3%,var(--card));}
 #c19Mount #c20Mode button{height:36px;min-height:36px;border:0;border-radius:calc(var(--tz-radius-control) - 4px);font-size:13px;font-weight:500;background:transparent;}
 #c19Mount #c20Mode button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 16%,var(--card));color:var(--accent);font-weight:650;}
+
+/* Compact total and optional inline dimensions. */
+#c19Mount .c20-display{padding:5px 10px 7px;gap:0}
+#c19Mount #c19Total{font-size:clamp(21px,5.8vw,28px);line-height:1.12}
+#c19Mount #c20Info{width:26px;height:26px;font-size:17px}
+#c19Mount #c20Note{margin-top:4px}
+#c19Mount #c20MeasureToggle{justify-self:center;background:transparent;border:0;color:var(--accent);font-size:12px;padding:5px 6px;min-height:36px;text-align:center}
+#c19Mount #c20Measure{display:grid;gap:8px;border:1px solid var(--line);border-radius:var(--tz-radius-card);padding:10px}
+.c20-measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tz-card-gap)}
+.c20-measure-grid>label{display:grid;gap:4px;min-width:0;font-size:12px;color:var(--muted)}
+#c19Mount #c20MeasureApply{min-height:44px;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent);border:1px solid var(--accent);border-radius:var(--tz-radius-control);font-size:13px}
+#c20AreaHint,#c20MeasureError{font-size:12px;color:var(--muted);line-height:1.4}
+#c20MeasureError{color:#e47a72}
+
+#c19Mount #c20Explanation p{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
+#c19Mount #c20Explanation #c20Assumptions{margin-top:6px}
+
+/* Compact horizontal category navigation with separate scrollbar clearance. */
+#c19Mount .c20-groups{display:flex;gap:var(--tz-card-gap);overflow-x:auto;overflow-y:hidden;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scroll-snap-type:x proximity;scroll-padding-inline:2px;overscroll-behavior-x:contain}
+#c19Mount .c20-groups button{flex:0 0 auto;min-width:78px;min-height:50px;padding:6px 9px;border:1px solid var(--line);border-radius:var(--tz-radius-control);background:transparent;font-size:11px;line-height:1.25;white-space:nowrap;scroll-snap-align:start}
+#c19Mount .c20-groups button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+#c19Mount .c20-groups::-webkit-scrollbar{height:3px}
+#c19Mount .c20-groups::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+#c19Mount .c20-catalog{scrollbar-width:thin;scrollbar-color:var(--line) transparent;scrollbar-gutter:stable;padding-right:5px}
+
+/* Compact tool layout: controls first, result and actions last. */
+#c19Mount .c20-shell{padding:8px;gap:7px}
+#c19Mount :is(#c20Room,#c20Manual,#c20AreaBlock){gap:7px}
+#c19Mount .c20-services{gap:6px;grid-auto-rows:48px}
+#c19Mount .c20-services button{gap:2px;font-size:12px}
+#c19Mount .c20-services .c19-icon{width:18px;height:18px}
+#c19Mount #c20Mode button{height:34px;min-height:34px}
+#c19Mount #c20Property button{height:38px;min-height:38px}
+#c19Mount .c20-display{padding:6px 8px;gap:0;background:color-mix(in srgb,var(--accent) 4%,var(--card));border-color:var(--line)}
+#c19Mount .c20-display-head{gap:3px}
+#c19Mount #c20Info{width:24px;height:24px}
+#c19Mount .c20-contact{border-top:0;padding-top:0;gap:7px}
+#c19Mount #c20MeasureToggle{min-height:32px;padding:4px}
+#c19Mount .c20-reset{min-height:36px;padding:4px 10px}
+#c19Mount .c20-area{gap:9px}
+#c19Mount .c20-groups{padding-bottom:8px}
+@media(min-width:761px){#c19Mount .c20-shell{padding:12px}}
