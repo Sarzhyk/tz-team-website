@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,3 +15,12 @@ jobs:
           node-version: '22'
       - run: node --test tests/website.test.cjs
       - run: node --check server/lead-worker.js && node --check server/price-worker.js
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/calculator-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calculator-browser-screenshots
+          path: calculator-*.png
+          if-no-files-found: ignore
