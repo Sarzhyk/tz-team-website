@@ -11,6 +11,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
  for(const width of [360,390,430,1280]){
   const page=await browser.newPage({viewport:{width,height:width===1280?900:820},isMobile:width!==1280,hasTouch:width!==1280});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>localStorage.setItem('tz-privacy-v2',JSON.stringify({analytics:false,marketing:false,at:Date.now()})));
   await page.goto('http://127.0.0.1:'+server.address().port);
   await page.locator('#c19Services button').first().waitFor();
   await page.evaluate(()=>{document.getElementById('cookieBanner').hidden=true;});
