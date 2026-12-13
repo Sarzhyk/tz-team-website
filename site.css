@@ -1981,18 +1981,13 @@ html[data-theme] #kalkulator #c19Mount .c20-shell{box-sizing:border-box;padding:
 html[data-theme=dark] #kalkulator #c19Mount .c20-shell{border-color:rgba(197,139,82,.32)}
 @media(max-width:760px){html[data-theme] #kalkulator #c19Mount .c20-shell{padding:9px}}
 
-/* v22.4 — mobile terrace: larger proportional photo with a synchronized fade. */
+/* v22.5 — preserve full photo width and fade at the actual image edge. */
 @media(max-width:760px){
  html[data-theme=dark] .hero::after{
-  inset:0 0 auto;
-  width:100%;
-  height:clamp(235px,72vw,470px);
-  max-height:100%;
-  aspect-ratio:auto;
-  background:linear-gradient(to bottom,rgba(23,22,21,.04) 0%,rgba(23,22,21,.12) 38%,var(--bg) 100%),url('./assets/hero-terrace-original.png') center top / cover no-repeat;
-  background-size:100% 100%,cover;
-  -webkit-mask-image:none;
-  mask-image:none;
+  height:auto;aspect-ratio:16/9;
+  background-size:100% 100%,100% 100%;
+  background-position:center top,center top;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 38%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.40) 78%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 38%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.40) 78%,transparent 100%);
  }
- html[data-theme=dark] .hero .hero-title{text-shadow:0 1px 5px rgba(0,0,0,.65)}
 }
