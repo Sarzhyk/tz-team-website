@@ -354,3 +354,64 @@ html[data-theme] #kalkulator #c19Mount .c20-shell{display:grid;grid-template-col
 #c19Mount .c20-services button:active{transform:none}
 #c19Mount .c22-arrive{animation-duration:.20s}
 #c19Mount .c21-reveal>polygon{animation-duration:.24s}
+
+/* 22.0 — Studio: one room picker, area before preview, one compact scope row. */
+html[data-theme] #kalkulator.c19-section{width:100%;min-width:0;padding:0;border:0;border-radius:0;background:none}
+html[data-theme] #kalkulator #c19Mount{width:100%;max-width:100%;min-width:0;margin:0}
+html[data-theme] #kalkulator #c19Mount .c20-shell{width:100%;max-width:100%;grid-template-columns:minmax(0,1fr);gap:12px;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+#c19Mount #c20Room{grid-template-columns:minmax(0,1fr);gap:9px}
+#c19Mount .c27-picker{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;min-width:0}
+#c19Mount #c27Kind{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:color-mix(in srgb,var(--ink) 4%,transparent);text-align:left;font-size:14px}
+#c19Mount #c27Kind[aria-expanded=true] .c25-chevron{transform:rotate(225deg);margin-bottom:0}
+#c19Mount .c27-add{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:9px;color:var(--accent);background:transparent;font-size:23px;line-height:1}
+#c19Mount .c27-add:disabled{opacity:.35;cursor:default}
+#c19Mount #c19Services{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:54px;gap:4px;padding:4px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+#c19Mount #c19Services button{border:1px solid transparent;border-radius:7px;background:transparent;min-height:54px}
+#c19Mount #c19Services button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#c19Mount #c20Property{background:none;border:0;padding:0;gap:8px}
+#c19Mount #c20Property button{display:flex;align-items:center;justify-content:flex-start;gap:7px;background:none;border:0;border-radius:0;font-size:12px;min-height:36px;height:auto;padding:6px 0;text-align:left;font-weight:500}
+#c19Mount #c20Property button:before{content:"";width:8px;height:8px;flex:0 0 8px;border:1px solid currentColor;border-radius:50%}
+#c19Mount #c20Property button[aria-pressed=true]{background:none;color:var(--accent)}
+#c19Mount #c20Property button[aria-pressed=true]:before{background:currentColor}
+#c19Mount #c20Rooms{margin:0;padding:0 0 4px;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+#c19Mount #c20AreaBlock{border-top:1px solid var(--line);padding-top:10px;gap:2px}
+#c19Mount .c20-area{grid-template-columns:minmax(0,1fr) 86px;gap:12px}
+#c19Mount .c20-area .c20-number{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 2px}
+#c19Mount .c20-area .c20-number input{font-size:23px;font-weight:600;color:var(--accent);text-align:right}
+#c19Mount #c20MeasureToggle{justify-self:end;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:38px;padding:4px 0;font-size:12px;color:var(--accent)}
+#c19Mount #c20MeasureToggle:after{content:none}
+#c19Mount #c20MeasureToggle .c19-icon{width:16px;height:16px}
+#c19Mount #c20AreaHint{min-height:16px}
+#c19Mount .c21-model{gap:0;width:100%;min-width:0;overflow:hidden}
+#c19Mount .c21-scene{width:100%;margin:0;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--accent) 5%,transparent),transparent 72%);overflow:hidden}
+#c19Mount .c21-scene:before{background-size:16px 16px;opacity:.55;mask-image:linear-gradient(transparent,#000 14%,#000 76%,transparent)}
+#c19Mount .c21-scene svg{display:block;width:100%;height:auto;aspect-ratio:340/238;max-height:275px}
+#c19Mount .c21-model-head{left:8px;right:8px;top:10px}
+#c19Mount .c21-surface-controls{gap:18px;padding:0 0 2px}
+#c19Mount .c21-surface-toggle{min-height:40px;padding:6px 10px}
+#c19Mount .c21-model-hint{min-height:18px;padding:0 2px 3px;font-size:11px}
+#c19Mount .c26-stable-note{min-height:19px;padding:0 2px 2px;font-size:11px}
+#c19Mount .c22-fixtures{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;border-top:1px solid var(--line);padding-top:12px;margin:0}
+#c19Mount .c22-fixtures:before{content:"Zakres prac";font-weight:600;font-size:14px}
+html[lang=uk] #c19Mount .c22-fixtures:before,html[lang=ua] #c19Mount .c22-fixtures:before{content:"Обсяг робіт"}
+#c19Mount .c27-tabs{display:flex;gap:6px;width:100%;min-width:0}
+#c19Mount .c27-tabs .c25-group-head{display:flex;flex:1 1 0;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:0;min-height:46px;max-width:100%;width:auto;padding:7px 2px;border:1px solid transparent;border-radius:8px;background:color-mix(in srgb,var(--ink) 4%,transparent);overflow:hidden;text-align:center}
+#c19Mount .c27-tabs .c25-summary{flex:none;min-width:0;width:100%}
+#c19Mount .c27-tabs .c25-summary strong{font-size:12px;font-weight:550;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+#c19Mount .c27-tabs .c25-counter{font-size:10px;line-height:1}
+#c19Mount .c27-tabs .c25-group-head[aria-expanded=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--accent)}
+#c19Mount .c25-group-body{animation:none;padding:0}
+#c19Mount .c25-group-body .c22-option{border-bottom:1px solid var(--line);border-radius:0;min-height:48px;padding:9px 2px;background:none}
+#c19Mount .c25-group-body .c22-option[aria-pressed=true]{background:none}
+#c19Mount .c25-group-body .c22-copy strong{font-size:13px}
+#c19Mount .c25-group-body .c22-copy small{font-size:11px}
+#c19Mount #c20RoomActions{display:flex;justify-content:flex-end}
+#c19Mount #c20RoomActions #c20Review{width:auto;min-height:36px;text-align:right;font-size:12px}
+#c19Mount .c25-bottom,#c19Mount .c25-bottom.c25-ready{position:static!important;box-shadow:none!important;gap:8px;border:0;padding:0;background:none}
+#c19Mount .c25-bottom .c20-display{border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;padding:10px 0 2px}
+#c19Mount #c19Total{font-size:clamp(26px,7vw,32px)}
+#c19Mount .c20-reset{border:0;background:none;padding:4px 0;min-height:36px}
+#c19Mount .c20-contact button{min-height:46px;border-radius:9px}
+#c19Mount .c22-arrive{animation: c21-appear .18s ease-out both}
+#c19Mount .c21-reveal>polygon{animation:c21-appear .18s ease-out both;animation-delay:0ms}
+@media(prefers-reduced-motion:reduce){#c19Mount .c22-arrive,#c19Mount .c21-reveal>polygon{animation:none}}
