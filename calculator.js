@@ -70,10 +70,10 @@ function estimate(state){
  const rooms=state.rooms.map(room=>{
   const q=quantities(room,state.property),rows=priceRows(publicPrices,q,state.property);
   const invalid=Boolean(room.kind&&room.area!==''&&!(parse(room.area)>=1&&parse(room.area)<=500))||Object.entries(room.overrides).some(([id,v])=>{const p=byId.get(id);return p&&(!p.oldOnly||state.property==='old')&&!validQuantity(p,v);});
-  return {room,q,rows,invalid};
+  return {room,q,rows,invalid,incomplete:Boolean(room.kind&&room.area==='')};
  });
  const rows=rooms.flatMap(r=>r.rows.map(row=>({...row,roomId:r.room.id})));
- return {rooms,rows,summary:totals(rows),invalid:rooms.some(r=>r.invalid)};
+ return {rooms,rows,summary:totals(rows),invalid:rooms.some(r=>r.invalid),incomplete:rooms.some(r=>r.incomplete)};
 }
 function cleanRoom(d,id){
  const kind=own(quickLabels,d?.kind)?d.kind:'',area=typeof d?.area==='string'&&d.area.length<=20?d.area:'';
@@ -102,7 +102,7 @@ function migrate(old){
  return restore({version:1,property,rooms,active:String(rooms.length)});
 }
 function matches(p,query,category,property){const group=groups.find(g=>g[4].includes(p.category));if(p.oldOnly&&property!=='old'||category!=='all'&&group?.[0]!==category)return false;const h=normal([p.pl,p.uk,group?.[1],group?.[2]].join(' '));return normal(query).trim().split(/\s+/).every(q=>h.includes(q));}
-function totalLabel(e,lang){return e.invalid?'—':e.summary.count?amountText(e.summary.lo,e.summary.pending?null:e.summary.hi,lang):e.rows.length?(lang==='ua'?'Уточнюється':'Do wyceny'):'—';}
+function totalLabel(e,lang){return e.invalid?'—':e.incomplete?(lang==='ua'?'Вкажіть площу':'Podaj powierzchnię'):e.summary.count?amountText(e.summary.lo,e.summary.pending?null:e.summary.hi,lang):e.rows.length?(lang==='ua'?'Уточнюється':'Do wyceny'):'—';}
 const api={publicPrices,priceRows,totals,buildTemplateQuantities,geometry,fresh,newRoom,quantities,estimate,restore,migrate,matches,totalLabel,validQuantity};
 if(typeof module==='object'&&module.exports){module.exports=api;return;}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -119,18 +119,18 @@ function mount(host,callbacks={}){
  const notify=()=>{save();callbacks.onChange?.(estimate(state));};
  function makeMessage(e){
   const rows=e.rooms.flatMap(({room,rows})=>rows.length?[quickLabels[room.kind]?.pl||'Inne prace',...rows.map(r=>r.pl+': '+(r.lo===null?'Do indywidualnej wyceny':amountText(r.lo,r.hi,'pl')))]:room.kind?[quickLabels[room.kind].pl+(room.area?' · '+room.area+' m²':'')]:[]);
-  return {total:totalLabel(e,lang),scope:[propertyLabels[state.property][lang],...state.rooms.filter(r=>r.kind||Object.keys(r.overrides).length).map(label)].join(' · '),rows:e.rows,msg:['Dzień dobry, proszę o wycenę remontu.','Rodzaj inwestycji: '+propertyLabels[state.property].pl,...rows,...(e.summary.count?['Orientacyjny koszt robocizny: '+totalLabel(e,'pl')]:[]),...(e.summary.pending?['Pozycje do indywidualnej wyceny nie są wliczone w sumę.']:[]),'Bez kosztów materiałów.'].join('\n')};
+  return {total:totalLabel(e,lang),scope:[propertyLabels[state.property][lang],...state.rooms.filter(r=>r.kind||Object.keys(r.overrides).length).map(label)].join(' · '),rows:e.rows,msg:['Dzień dobry, proszę o wycenę remontu.','Rodzaj inwestycji: '+propertyLabels[state.property].pl,...rows,...(e.summary.count&&!e.incomplete?['Orientacyjny koszt wybranych prac: '+totalLabel(e,'pl')]:[]),...(e.summary.pending?['Pozycje do indywidualnej wyceny nie są wliczone w sumę.']:[]),'Bez kosztów materiałów.'].join('\n')};
  }
  function setQuantity(id,v){active().overrides[id]=String(v);notify();refreshTotals();syncCatalog();renderSelected();}
  function refreshTotals(){
   const e=estimate(state),r=active(),q=e.rooms.find(x=>x.room.id===r.id);
   find('c19Total').textContent=totalLabel(e,lang);
-  find('c19TotalLabel').textContent=t('Orientacyjny koszt robocizny','Орієнтовна вартість робіт');
-  find('c19Note').textContent=e.invalid?t('Sprawdź ilości i powierzchnię w kosztorysie.','Перевірте кількість і площу в кошторисі.'):t('Bez materiałów · cena orientacyjna.','Без матеріалів · орієнтовна ціна.')+(e.summary.pending?' '+t('Pozycje do wyceny: ','Робіт потребують уточнення: ')+e.summary.pending+'.':'');
-  find('c19BasketTitle').textContent=t('Wybrane prace','Вибрані роботи')+' ('+e.rows.length+')';find('c19SheetCount').textContent=t('Cały kosztorys · ','Увесь кошторис · ')+e.rows.length+t(' poz.',' робіт');find('c19SheetTotal').textContent=totalLabel(e,lang);
+  find('c19TotalLabel').textContent=e.summary.pending?t('Suma prac z ustaloną ceną','Сума робіт із відомою ціною'):t('Orientacyjny koszt wybranych prac','Орієнтовна вартість вибраних робіт');
+  find('c19Note').textContent=e.incomplete?t('Uzupełnij powierzchnię wszystkich wybranych pomieszczeń.','Вкажіть площу всіх вибраних приміщень.'):e.invalid?t('Sprawdź ilości i powierzchnię w kosztorysie.','Перевірте кількість і площу в кошторисі.'):t('Bez materiałów · cena orientacyjna.','Без матеріалів · орієнтовна ціна.')+(e.summary.pending?' '+t('Nie uwzględniono w sumie prac: ','Не включено в суму робіт: ')+e.summary.pending+'.':'');
+  find('c19BasketTitle').textContent=t('Sprawdź i edytuj kosztorys','Переглянути кошторис')+' ('+e.rows.length+')';find('c19SheetCount').textContent=t('Cały kosztorys · ','Увесь кошторис · ')+e.rows.length+t(' poz.',' робіт');find('c19SheetTotal').textContent=totalLabel(e,lang);
   find('c19Basket').hidden=!e.rows.length&&!e.invalid;
   find('c19Actions').hidden=!state.rooms.some(x=>x.kind||Object.keys(x.overrides).length)&&state.rooms.length===1;
-  find('c19AddRoom').disabled=!q.rows.length||e.invalid;
+  find('c19AddRoom').hidden=!q.rows.length||e.invalid||e.incomplete;
   find('c19AreaError').textContent=r.kind&&r.area!==''&&!(parse(r.area)>=1&&parse(r.area)<=500)?t('Powierzchnia: 1–500 m²','Площа: 1–500 м²'):'';
   find('c19Area').setAttribute('aria-invalid',String(Boolean(find('c19AreaError').textContent)));
   find('c19Inquiry').disabled=e.invalid;find('c19Messenger').disabled=e.invalid;
@@ -190,7 +190,7 @@ function mount(host,callbacks={}){
   find('c19Services').innerHTML=Object.keys(quickLabels).map(k=>'<button type="button" data-kind="'+k+'" aria-pressed="'+(r.kind===k)+'">'+svg(serviceIcons[k])+esc(quickLabels[k][lang])+'</button>').join('');
   find('c19Rooms').hidden=state.rooms.length<2;find('c19Rooms').innerHTML=state.rooms.map((room,i)=>'<button type="button" data-switch="'+room.id+'" aria-pressed="'+(state.active===room.id)+'">'+(i+1)+'. '+esc(label(room))+'</button>').join('')+(state.rooms.length>1?'<button type="button" id="c19DeleteRoom" aria-label="'+esc(t('Usuń pomieszczenie','Видалити приміщення'))+'">×</button>':'');
   find('c19AreaBlock').hidden=!r.kind;find('c19AreaLabel').textContent=r.kind==='walls'?t('Powierzchnia ścian','Площа стін'):r.kind==='tile'?t('Powierzchnia płytek','Площа плитки'):t('Powierzchnia podłogi','Площа підлоги');find('c19Area').value=r.area;find('c19Measure').innerHTML=svg('area-ruler')+esc(t('Oblicz powierzchnię','Розрахувати площу'));
-  find('c19AssumptionsLabel').textContent=t('Co obejmuje wycena?','Що входить у розрахунок?');
+  find('c19AssumptionsLabel').textContent=t('Założenia kalkulacji','Умови розрахунку');
   find('c19AssumptionsText').textContent=(['bath','room','kitchen'].includes(r.kind)?t('Wysokość 2,5 m; otwory orientacyjne. Obwód szacowany, jeśli nie podano wymiarów. ','Висота 2,5 м; площа прорізів приблизна. Периметр орієнтовний, якщо не вказано розміри. '):'')+(r.kind==='bath'?t('Prysznic, WC, umywalka i bateria; instalacje i przygotowanie podłoża do ustalenia.','Душ, унітаз, умивальник і змішувач; інженерні мережі та підготовку основи потрібно уточнити.'):r.kind==='room'?t('Panele i listwy; bez instalacji i mebli.','Ламінат і плінтуси; без інженерних мереж та меблів.'):r.kind==='kitchen'?t('Bez mebli, AGD, fartucha i instalacji.','Без меблів, техніки, фартуха та інженерних мереж.'):r.kind==='tile'?t('Standardowy format 30×30–40×40; bez przygotowania podłoża.','Стандартна плитка 30×30–40×40; без підготовки основи.'):r.kind==='floor'?t('Panele laminowane; bez przygotowania podłoża.','Ламінат; без підготовки основи.'):t('Szpachlowanie, gruntowanie i malowanie.','Шпаклювання, ґрунтування та фарбування.'));
   find('c19ManualTitle').innerHTML=svg('mount-drill')+esc(t('Dodaj osobne prace','Додати окремі роботи'));
   find('c19Search').value=search;
@@ -213,7 +213,7 @@ function mount(host,callbacks={}){
  host.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.property){state.property=b.dataset.property;picked='';notify();render();}
-  else if(b.dataset.kind){const r=active();if(r.kind!==b.dataset.kind){r.kind=b.dataset.kind;r.area='';r.geometry=null;dimOpen=false;category=({bath:'bath',tile:'tile',floor:'floor',walls:'walls',room:'walls',kitchen:'floor'})[r.kind];picked='';search='';notify();render();}}
+  else if(b.dataset.kind){const r=active();if(r.kind!==b.dataset.kind){if(Object.keys(r.overrides).length&&!confirm(t('Zmienić zakres? Ręczne zmiany w tym pomieszczeniu zostaną usunięte.','Змінити вид ремонту? Ручні зміни в цьому розділі буде скинуто.')))return;r.kind=b.dataset.kind;r.area='';r.geometry=null;r.overrides={};dimOpen=false;category=({bath:'bath',tile:'tile',floor:'floor',walls:'walls',room:'walls',kitchen:'floor'})[r.kind];picked='';search='';notify();render();}}
   else if(b.dataset.group){category=b.dataset.group;search='';picked='';find('c19Search').value='';renderCatalog();}
   else if(b.dataset.work){const p=byId.get(b.dataset.work);if(p.priceMode==='percent'){setQuantity(p.id,quantities(active(),state.property)[p.id]>0?'0':'1');return;}picked=picked===p.id?'':p.id;for(const row of find('c19Catalog').querySelectorAll('[data-entry]'))row.querySelector('.c19-inline').hidden=row.dataset.entry!==picked;if(picked)find('c19Catalog').querySelector('[data-catalog-qty="'+picked+'"]').focus({preventScroll:true});}
   else if(b.dataset.clear){setQuantity(b.dataset.clear,'0');picked='';b.closest('.c19-inline').hidden=true;}
