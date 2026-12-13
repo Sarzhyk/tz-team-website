@@ -33,6 +33,12 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   assert.ok(await page.locator('#c19Inquiry').isEnabled());assert.ok(await page.locator('#c19Messenger').isEnabled());await page.locator('#c19Inquiry').click();await page.locator('#leadDialog[open]').waitFor();await page.locator('#leadClose').click();
   // Fixtures are estimate entries, not cosmetic-only controls.
   const base=await page.locator('#c19Total').textContent();
+  assert.equal(await page.locator('#c22Fixtures [aria-expanded="true"]').count(),0);
+  await page.locator('[data-scope="finish"]').click();
+  assert.ok(await page.locator('#c25-finish').isVisible());
+  await page.locator('[data-scope="equipment"]').click();
+  assert.ok(await page.locator('#c25-finish').isHidden());
+  assert.ok(await page.locator('#c25-equipment').isVisible());
   const tub=page.locator('[data-fixture="inquiry-bath"]');
   assert.equal(await tub.getAttribute('aria-pressed'),'false');
   assert.equal(await page.locator('[data-visual="bath"]').count(),0);
@@ -40,11 +46,15 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   assert.equal(await page.locator('[data-visual="bath"]').count(),1);
   assert.equal(await page.locator('#c19Total').textContent(),base);
   await tub.click();assert.equal(await page.locator('[data-visual="bath"]').count(),0);
+  await page.locator('[data-scope="extras"]').click();
+  assert.ok(await page.locator('#c25-equipment').isHidden());
   const lamp=page.locator('[data-fixture="price2026-electric-03"]');
   await lamp.click();assert.equal(await page.locator('[data-visual="light"]').count(),1);
   assert.notEqual(await page.locator('#c19Total').textContent(),base);
   await lamp.click();assert.equal(await page.locator('[data-visual="light"]').count(),0);
   assert.equal(await page.locator('#c19Total').textContent(),base);
+  await page.locator('[data-scope-done="extras"]').click();
+  assert.equal(await page.locator('#c22Fixtures [aria-expanded="true"]').count(),0);
   const bath=await page.locator('#c19Total').textContent();assert.match(bath,/zł/);assert.ok(Number(bath.replace(/[^0-9]/g,''))>=5000);
   await page.locator('[data-kind="kitchen"]').click();await page.locator('#c19Area').fill('12');
   const combined=await page.locator('#c19Total').textContent();assert.notEqual(combined,bath);
