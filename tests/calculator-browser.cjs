@@ -41,7 +41,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   assert.ok(await page.locator('#c20Reset').isVisible());
   page.once('dialog',d=>d.dismiss());await page.locator('#c20Reset').click();assert.ok(await page.locator('#c20Reset').isVisible());
   page.once('dialog',d=>d.accept());await page.locator('#c20Reset').click();assert.ok(await page.locator('#c20Reset').isHidden());
-  await page.locator('[data-mode="room"]').click();assert.equal(await page.locator('#c19Total').textContent(),combined);
+  await page.locator('[data-mode="room"]').click();assert.equal(await page.locator('#c19Total').textContent(),combined.replace(/^od /,'від '));
   await page.locator('#c19Area').fill('501');assert.ok(await page.locator('#c19Inquiry').isDisabled());
   await page.locator('#c19Area').fill('6,5');assert.ok(await page.locator('#c19Inquiry').isEnabled());
   await page.locator('#c20Range').fill('15');assert.equal(await page.locator('#c19Area').inputValue(),'15');
