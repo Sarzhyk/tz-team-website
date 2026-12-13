@@ -155,7 +155,7 @@ function mount(host,callbacks={}){
  const unit=p=>lang==='ua'?unitUA[p.unit]||p.unit:p.unit;
  const rate=p=>p.priceMode==='individual'?t('Wycena indywidualna','Індивідуальна ціна'):p.priceMode==='percent'?'+'+p.percent+'%':amountText(p.cents,p.priceMode==='range'?p.maxCents:p.priceMode==='from'?null:p.cents,lang)+' / '+unit(p);
  const find=id=>host.querySelector('#'+id);
- host.innerHTML='<div class="c20-shell"><div id="c20Mode" class="c20-segment"></div><div id="c20Property" class="c20-segment c20-property"></div><div id="c20Rooms" class="c20-rooms" hidden></div><section id="c20Room"><div id="c19Services" class="c20-services"></div><div id="c21Model" class="c21-model"></div><div id="c20AreaBlock" hidden><label for="c19Area" id="c20AreaLabel"></label><div class="c20-area"><input id="c20Range" type="range" min="0" max="50" step="1"><label class="c20-number"><input id="c19Area" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m²</span></label></div><button id="c20MeasureToggle" type="button" aria-expanded="false" aria-controls="c20Measure"></button><div id="c20Measure" hidden><div class="c20-measure-grid"><label><span id="c20LengthLabel"></span><span class="c20-number"><input id="c20Length" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m</span></span></label><label><span id="c20WidthLabel"></span><span class="c20-number"><input id="c20Width" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m</span></span></label></div><button id="c20MeasureApply" type="button"></button><small id="c20MeasureError" role="status" hidden></small></div><small id="c20AreaHint" hidden></small><div id="c20RoomActions" class="c20-line"><button id="c20Review" type="button" class="c20-link"></button><button id="c20AddRoom" type="button" class="c20-link"></button></div></div><section id="c22Fixtures" class="c22-fixtures" hidden></section></section><section id="c20Manual" hidden><input id="c20Search" type="search" autocomplete="off"><div id="c20Groups" class="c20-groups"></div><div class="c20-line"><strong id="c20CatalogTitle"></strong><button id="c20Selected" class="c20-link" type="button"></button></div><div id="c20Catalog" class="c20-catalog" tabindex="0"></div></section><div class="c20-line"><small id="c20Count"></small><button id="c20Reset" type="button" class="c20-reset" hidden></button></div><div class="c20-display"><div class="c20-display-head"><span id="c20TotalLabel"></span><button id="c20Info" type="button" aria-expanded="false" aria-controls="c20Explanation">ⓘ</button></div><strong id="c19Total" aria-live="polite">— zł</strong><small id="c20Note" hidden></small><div id="c20Explanation" hidden><p id="c20ExplanationText"></p><p id="c20Assumptions" hidden></p></div></div><div class="c20-contact"><button id="c19Inquiry" class="c20-primary" type="button"></button><button id="c19Messenger" class="c20-messenger" type="button">Messenger</button></div><p id="c20Status" role="status"></p></div>';
+ host.innerHTML='<div class="c20-shell"><div id="c20Mode" class="c20-segment"></div><div id="c20Property" class="c20-segment c20-property"></div><div id="c20Rooms" class="c20-rooms" hidden></div><section id="c20Room"><div id="c19Services" class="c20-services"></div><div id="c21Model" class="c21-model"></div><div id="c20AreaBlock" hidden><label for="c19Area" id="c20AreaLabel"></label><div class="c20-area"><input id="c20Range" type="range" min="0" max="50" step="1"><label class="c20-number"><input id="c19Area" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m²</span></label></div><button id="c20MeasureToggle" type="button" aria-expanded="false" aria-controls="c20Measure"></button><div id="c20Measure" hidden><div class="c20-measure-grid"><label><span id="c20LengthLabel"></span><span class="c20-number"><input id="c20Length" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m</span></span></label><label><span id="c20WidthLabel"></span><span class="c20-number"><input id="c20Width" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m</span></span></label></div><button id="c20MeasureApply" type="button"></button><small id="c20MeasureError" role="status" hidden></small></div><small id="c20AreaHint" hidden></small><div id="c20RoomActions" class="c20-line"><button id="c20Review" type="button" class="c20-link"></button><button id="c20AddRoom" type="button" class="c20-link"></button></div></div><section id="c22Fixtures" class="c22-fixtures" hidden></section></section><section id="c20Manual" hidden><input id="c20Search" type="search" autocomplete="off"><div id="c20Groups" class="c20-groups"></div><div class="c20-line"><strong id="c20CatalogTitle"></strong><button id="c20Selected" class="c20-link" type="button"></button></div><div id="c20Catalog" class="c20-catalog" tabindex="0"></div></section><div class="c20-line"><small id="c20Count"></small><button id="c20Reset" type="button" class="c20-reset" hidden></button></div><div class="c25-bottom"><div class="c20-display"><div class="c20-display-head"><span id="c20TotalLabel"></span><button id="c20Info" type="button" aria-expanded="false" aria-controls="c20Explanation">ⓘ</button></div><strong id="c19Total" aria-live="polite">— zł</strong><small id="c20Note" hidden></small><div id="c20Explanation" hidden><p id="c20ExplanationText"></p><p id="c20Assumptions" hidden></p></div></div><div class="c20-contact"><button id="c19Inquiry" class="c20-primary" type="button"></button><button id="c19Messenger" class="c20-messenger" type="button">Messenger</button></div><p id="c20Status" role="status"></p></div></div>';
  function save(){try{localStorage.setItem(key,JSON.stringify({mode,...states}));}catch(e){}}
  function change(){save();callbacks.onChange?.(current());}
  function caption(e){return e.invalid||e.incomplete||!e.rows.length?'— zł':totalLabel(e,lang);}
@@ -165,7 +165,8 @@ function mount(host,callbacks={}){
  }
 
  // A schematic axonometric preview driven by the real estimate state.
- let modelKey='',modelPulse='',fixtureKey='';
+ let modelKey='',modelPulse='',fixtureKey='',openScope='',scopeRoom='';
+ const previousQty=new Map();
  function drawModel(){
   const hostModel=find('c21Model'),r=active();
   hostModel.hidden=mode!=='room';if(hostModel.hidden)return;
@@ -450,23 +451,51 @@ function mount(host,callbacks={}){
   return '<defs><filter id="c24Contact" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>'+materials.join('')+'</defs>'+parts.sort((a,b)=>a.depth-b.depth).map(x=>x.body).join('');
  }
  function renderFixtures(){
-  const el=find('c22Fixtures'),r=active(),items=visualFixtures[r.kind]||[],valid=parse(r.area)>=1&&parse(r.area)<=500,q=quantities(r,state().property);
-  el.hidden=mode!=='room'||!items.length;if(el.hidden){fixtureKey='';return;}
-  const key=JSON.stringify([lang,r.id,valid,items.map(([id])=>q[id]||0)]);if(key===fixtureKey)return;fixtureKey=key;
-  el.innerHTML='<div class="c22-heading"><strong>'+esc(t('Wyposażenie i dodatki','Обладнання та додаткові роботи'))+'</strong><span>'+esc(t('Zaznacz, aby dodać','Позначте, щоб додати'))+'</span></div><div class="c22-grid">'+items.map(([id,v,pl,ua])=>{
-   const p=byId.get(id),on=q[id]>0;
-   return '<button type="button" class="c22-option" data-fixture="'+id+'" aria-pressed="'+on+'" '+(!valid?'disabled':'')+' title="'+esc(name(p))+'"><span class="c22-check" aria-hidden="true">'+(on?'✓':'')+'</span><span class="c22-copy"><strong>'+esc(t(pl,ua))+'</strong><small>'+esc(p.priceMode==='individual'?t('Do wyceny','За запитом'):rate(p))+'</small></span></button>';
-  }).join('')+'</div><small class="c22-hint">'+esc(t('Wizualizacja poglądowa. Ceny dotyczą montażu, nie wyposażenia.','Умовна візуалізація. Ціни за монтаж, без вартості обладнання.'))+'</small>';
+  const el=find('c22Fixtures'),r=active(),items=visualFixtures[r.kind]||[],a=parse(r.area),valid=a>=1&&a<=500,q=quantities(r,state().property),base=buildTemplateQuantities(r.kind,a,state().property,r.geometry);
+  el.hidden=mode!=='room'||!r.kind;if(el.hidden){fixtureKey='';openScope='';scopeRoom='';return;}
+  if(scopeRoom!==r.id+':'+r.kind){scopeRoom=r.id+':'+r.kind;openScope='';}
+  const fixtureIds=new Set(items.map(x=>x[0]));
+  const finish=publicPrices.filter(p=>!fixtureIds.has(p.id)&&(!p.oldOnly||state().property==='old')&&(own(base,p.id)||own(r.overrides,p.id))).map(p=>[p.id,'',p.pl,p.uk]);
+  // Keep the complete price catalogue and the detailed quantity editor intact.
+  const groups=[
+   ['finish',t('Wykończenie','Оздоблення'),t('Ściany, podłoga i pozostałe prace','Стіни, підлога та інші роботи'),'paint',finish],
+   ['equipment',r.kind==='bath'?t('Armatura i wyposażenie','Сантехніка та обладнання'):t('Meble i wyposażenie','Меблі та обладнання'),r.kind==='bath'?t('Wanna, prysznic, WC i inne','Ванна, душова, унітаз та інше'):t('Montaż wyposażenia','Монтаж обладнання'),r.kind==='bath'?'bath':r.kind==='kitchen'?'quick-kitchen':'quick-living',items.filter(x=>!['hydro','light','socket'].includes(x[1]))],
+   ['extras',t('Dodatkowe prace','Додаткові роботи'),t('Instalacje i przygotowanie','Мережі та підготовка'),'lamp',items.filter(x=>['hydro','light','socket'].includes(x[1]))]
+  ].filter(g=>g[4].length||g[0]==='finish');
+  const key=JSON.stringify([lang,r.id,r.kind,valid,openScope,groups.map(g=>g[4].map(([id])=>[id,q[id]||0,r.overrides[id]]))]);if(key===fixtureKey)return;fixtureKey=key;
+  el.innerHTML=groups.map(([group,title,empty,icon,entries])=>{
+   const chosen=entries.filter(([id])=>q[id]>0),expanded=openScope===group;
+   const summary=chosen.length?chosen.map(x=>t(x[2],x[3])).join(' · '):empty;
+   const options=entries.map(([id,v,pl,ua])=>{
+    const p=byId.get(id),on=q[id]>0,custom=own(r.overrides,id)&&!validQuantity(p,r.overrides[id]);
+    return '<button type="button" class="c22-option" '+(v?'data-fixture':'data-finish')+'="'+id+'" aria-pressed="'+on+'" '+(!valid||custom?'disabled':'')+' title="'+esc(name(p))+'"><span class="c22-copy"><strong>'+esc(t(pl,ua))+'</strong><small>'+esc(p.priceMode==='individual'?t('Do wyceny','За запитом'):rate(p))+(on?' · '+esc(nf.format(q[id])+' '+unit(p)):'')+'</small></span><span class="c22-check" aria-hidden="true">'+(on?'✓':'')+'</span></button>';
+   }).join('');
+   return '<section class="c25-group"><button type="button" class="c25-group-head" data-scope="'+group+'" aria-expanded="'+expanded+'" aria-controls="c25-'+group+'"><span class="c25-symbol">'+svg(icon)+'</span><span class="c25-summary"><strong>'+esc(title)+'</strong><small>'+esc(summary)+'</small></span><span class="c25-counter">'+chosen.length+'/'+entries.length+'</span><span class="c25-chevron" aria-hidden="true"></span></button><div id="c25-'+group+'" class="c25-group-body" '+(!expanded?'hidden':'')+'><div class="c22-grid">'+(options||'<small class="c22-hint">'+esc(t('Podaj powierzchnię, aby wybrać prace.','Вкажіть площу, щоб обрати роботи.'))+'</small>')+'</div>'+(group==='finish'?'<button type="button" class="c25-detail" data-detail="1">'+esc(t('Edytuj ilości prac','Редагувати обсяги робіт'))+'</button>':'')+'<button type="button" class="c25-done" data-scope-done="'+group+'">'+esc(t('Gotowe','Готово'))+' ✓</button></div></section>';
+  }).join('')+'<small class="c22-hint">'+esc(t('Wizualizacja poglądowa. Ceny za robociznę, bez materiałów i wyposażenia.','Умовна візуалізація. Ціни за роботи, без матеріалів та обладнання.'))+'</small>';
  }
  find('c22Fixtures').addEventListener('click',e=>{
-  const b=e.target.closest('[data-fixture]');if(!b||b.disabled)return;
-  const r=active(),id=b.dataset.fixture,entry=(visualFixtures[r.kind]||[]).find(x=>x[0]===id);if(!entry)return;
+  const scope=e.target.closest('[data-scope],[data-scope-done],[data-detail]');
+  if(scope){
+   if(scope.hasAttribute('data-detail')){review=true;query='';render();find('c20Catalog').scrollIntoView({block:'nearest'});return;}
+   const group=scope.dataset.scope||scope.dataset.scopeDone;openScope=openScope===group?'':group;renderFixtures();
+   find('c22Fixtures').querySelector('[data-scope="'+group+'"]')?.focus({preventScroll:true});return;
+  }
+  const b=e.target.closest('[data-fixture],[data-finish]');if(!b||b.disabled)return;
+  const r=active(),id=b.dataset.fixture||b.dataset.finish,p=byId.get(id);if(!p)return;
+  const entry=(visualFixtures[r.kind]||[]).find(x=>x[0]===id);
   const a=parse(r.area);if(!(a>=1&&a<=500))return;
-  const q=quantities(r,state().property),base=buildTemplateQuantities(r.kind,a,state().property,r.geometry);
-  r.overrides[id]=q[id]>0?'0':String(base[id]||1);modelPulse=entry[1];change();refresh();if(review)catalog();
-  find('c22Fixtures').querySelector('[data-fixture="'+id+'"]')?.focus({preventScroll:true});
+  const q=quantities(r,state().property),base=buildTemplateQuantities(r.kind,a,state().property,r.geometry),memo=mode+':'+r.id+':'+r.kind+':'+id;
+  if(q[id]>0){previousQty.set(memo,{value:q[id],area:a});r.overrides[id]='0';}
+  else{
+   const saved=previousQty.get(memo);
+   const value=saved&&saved.area===a?saved.value:base[id]||1;
+   const automatic={...base};applySurfaceChoices(r,automatic,a);
+   if(value>0&&automatic[id]===value)delete r.overrides[id];else r.overrides[id]=String(value);
+  }
+  modelPulse=entry?entry[1]:'';
+  change();refresh();if(review)catalog();
+  find('c22Fixtures').querySelector('['+(entry?'data-fixture':'data-finish')+'="'+id+'"]')?.focus({preventScroll:true});
  });
-
  function refresh(){
   const e=current(),r=active();
   find('c19Total').textContent=caption(e);
@@ -478,7 +507,7 @@ function mount(host,callbacks={}){
   find('c20Review').textContent=review?t('Wróć do pomieszczenia','До приміщення'):t('Sprawdź prace','Переглянути роботи')+' ('+(e.rooms.find(x=>x.room.id===r.id)?.rows.length||0)+')';
   find('c20Review').hidden=!review&&!e.rooms.find(x=>x.room.id===r.id)?.rows.length&&!e.invalid;
   find('c20AddRoom').hidden=!r.kind||!r.area||e.invalid||e.incomplete||state().rooms.length>=100;
-  const ready=!e.invalid&&!e.incomplete&&e.rows.length>0;find('c19Inquiry').disabled=!ready;find('c19Messenger').disabled=!ready;
+  const ready=!e.invalid&&!e.incomplete&&e.rows.length>0;find('c19Inquiry').disabled=!ready;find('c19Messenger').disabled=!ready;host.querySelector('.c25-bottom').classList.toggle('c25-ready',ready);
   const badArea=r.area!==''&&!(parse(r.area)>=1&&parse(r.area)<=500);find('c19Area').setAttribute('aria-invalid',String(badArea));find('c20AreaHint').hidden=!badArea&&!(r.kind&&r.area==='');find('c20AreaHint').textContent=badArea?t('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):r.kind&&r.area===''?t('Podaj powierzchnię pomieszczenia.','Вкажіть площу приміщення.'):'';
   drawModel();renderFixtures();
  }
@@ -532,7 +561,7 @@ function mount(host,callbacks={}){
   else if(b.id==='c20Selected'){selected=!selected;query='';find('c20Search').value='';catalog();refresh();}
   else if(b.id==='c20AddRoom'){if(state().rooms.length>=100)return;const r=newRoom(++state().serial);state().rooms.push(r);state().active=r.id;review=false;change();render();}
   else if(b.id==='c20Delete'&&confirm(t('Usunąć pomieszczenie?','Видалити приміщення?'))){state().rooms=state().rooms.filter(r=>r.id!==state().active);state().active=state().rooms[0].id;review=false;change();render();}
-  else if(b.id==='c20Reset'&&confirm(t('Wyczyścić ten kosztorys?','Очистити цей кошторис?'))){const p=state().property;states[mode]=fresh();state().property=p;review=false;selected=false;query='';change();render();}
+  else if(b.id==='c20Reset'&&confirm(t('Wyczyścić ten kosztorys?','Очистити цей кошторис?'))){openScope='';previousQty.clear();const p=state().property;states[mode]=fresh();state().property=p;review=false;selected=false;query='';change();render();}
  });
  find('c20MeasureToggle').onclick=()=>{const el=find('c20Measure');el.hidden=!el.hidden;find('c20MeasureToggle').setAttribute('aria-expanded',String(!el.hidden));};
  find('c20MeasureApply').onclick=()=>{const l=parse(find('c20Length').value),w=parse(find('c20Width').value),n=roundQty(l*w);const kind=active().kind;const g=['bath','room','kitchen'].includes(kind)?geometry(l,w):null;const error=find('c20MeasureError');if(!(l>0&&w>0&&n>=1&&n<=500)||(['bath','room','kitchen'].includes(kind)&&!g)){error.textContent=t('Sprawdź wymiary (powierzchnia 1–500 m²).','Перевірте розміри (площа 1–500 м²).');error.hidden=false;return;}active().area=String(n);active().geometry=g;change();render();};
