@@ -92,3 +92,16 @@
 #c19Mount #c20Mode{padding:3px;gap:3px;border:1px solid var(--line);border-radius:var(--tz-radius-control);background:color-mix(in srgb,var(--ink) 3%,var(--card));}
 #c19Mount #c20Mode button{height:36px;min-height:36px;border:0;border-radius:calc(var(--tz-radius-control) - 4px);font-size:13px;font-weight:500;background:transparent;}
 #c19Mount #c20Mode button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 16%,var(--card));color:var(--accent);font-weight:650;}
+
+/* Compact total and optional inline dimensions. */
+#c19Mount .c20-display{padding:5px 10px 7px;gap:0}
+#c19Mount #c19Total{font-size:clamp(21px,5.8vw,28px);line-height:1.12}
+#c19Mount #c20Info{width:26px;height:26px;font-size:17px}
+#c19Mount #c20Note{margin-top:4px}
+#c19Mount #c20MeasureToggle{justify-self:center;background:transparent;border:0;color:var(--accent);font-size:12px;padding:5px 6px;min-height:36px;text-align:center}
+#c19Mount #c20Measure{display:grid;gap:8px;border:1px solid var(--line);border-radius:var(--tz-radius-card);padding:10px}
+.c20-measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tz-card-gap)}
+.c20-measure-grid>label{display:grid;gap:4px;min-width:0;font-size:12px;color:var(--muted)}
+#c19Mount #c20MeasureApply{min-height:44px;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent);border:1px solid var(--accent);border-radius:var(--tz-radius-control);font-size:13px}
+#c20AreaHint,#c20MeasureError{font-size:12px;color:var(--muted);line-height:1.4}
+#c20MeasureError{color:#e47a72}
