@@ -38,6 +38,15 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   await page.reload();await page.locator('#c19Total').waitFor();assert.equal(await page.locator('#c19Total').textContent(),'380 zł');
   await page.locator('#langTrigger').click();await page.locator('#ua').click();assert.equal(await page.locator('#c19Inquiry').textContent(),'Написати');
   await page.locator('#c20Selected').click();await page.locator('[data-qty="price2026-tile-02"]').fill('0');assert.equal(await page.locator('#c19Total').textContent(),'— zł');
+  assert.ok(await page.locator('#c20Reset').isVisible());
+  page.once('dialog',d=>d.dismiss());await page.locator('#c20Reset').click();assert.ok(await page.locator('#c20Reset').isVisible());
+  page.once('dialog',d=>d.accept());await page.locator('#c20Reset').click();assert.ok(await page.locator('#c20Reset').isHidden());
+  await page.locator('[data-mode="room"]').click();assert.equal(await page.locator('#c19Total').textContent(),combined);
+  await page.locator('#c19Area').fill('501');assert.ok(await page.locator('#c19Inquiry').isDisabled());
+  await page.locator('#c19Area').fill('6,5');assert.ok(await page.locator('#c19Inquiry').isEnabled());
+  await page.locator('#c20Range').fill('15');assert.equal(await page.locator('#c19Area').inputValue(),'15');
+  await page.locator('#c20AddRoom').click();assert.equal(await page.locator('#c20Rooms [data-room]').count(),3);
+  page.once('dialog',d=>d.accept());await page.locator('#c20Delete').click();assert.equal(await page.locator('#c20Rooms [data-room]').count(),2);
   assert.equal(await page.locator('#c19Mount').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
   assert.deepEqual(errors,[]);
   await page.screenshot({path:'calculator-'+width+'.png',fullPage:false});
