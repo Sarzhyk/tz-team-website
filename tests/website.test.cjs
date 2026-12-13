@@ -135,3 +135,13 @@ test('catalog quantity drafts require a positive valid quantity, accept comma de
  assert.equal(fn('12,5',2000,false),12.5);
  assert.equal(fn('2.5',2000,true),null);assert.equal(fn('2',2000,true),2);
 });
+
+test('guided calculator resolves movable nodes before detaching the quick fields',()=>{
+ const layout=part('function setupShopUI(){','function shopCommit(');
+ assert.match(layout,/const areaHost=\$\('catalogAreaHost'\).*roomChips=\$\('roomChips'\).*reset=\$\('resetAll'\)/);
+ assert.ok(layout.indexOf("reset=$('resetAll')")<layout.indexOf('quick.append(label,fields)'));
+ assert.match(layout,/roomTools\.append\(picker,roomDelete,roomChips\)/);
+ assert.match(layout,/actions\.append\(next,reset\)/);
+ assert.doesNotMatch(layout,/shopPager|shopNext|shopPrev/);
+ assert.match(layout,/manual=document\.createElement\('details'\)/);
+});
