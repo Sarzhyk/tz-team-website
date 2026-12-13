@@ -16,6 +16,10 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   await page.locator('#c19Services button').first().waitFor();
   await page.evaluate(()=>{document.getElementById('cookieBanner').hidden=true;});
   assert.equal(await page.locator('#c19Services button').count(),6);
+  assert.ok(await page.locator('#c20Range').isVisible());assert.ok(await page.locator('.c19-title > svg').isVisible());assert.ok(await page.locator('#c19Services button svg').first().isVisible());
+  await page.locator('#c20Range').fill('7');assert.equal(await page.locator('#c19Area').inputValue(),'7');assert.ok(await page.locator('#c19Inquiry').isDisabled());
+  await page.locator('[data-kind="bath"]').click();assert.equal(await page.locator('#c19Area').inputValue(),'7');
+  page.once('dialog',d=>d.accept());await page.locator('#c20Reset').click();assert.ok(await page.locator('#c20Range').isVisible());assert.equal(await page.locator('#c19Area').inputValue(),'');
   for(const selector of ['#c19Services button','#c20Mode button','#c20Property button','.c20-contact button','.hero .cta > .btn']){const boxes=await page.locator(selector).evaluateAll(els=>els.map(x=>({w:x.getBoundingClientRect().width,h:x.getBoundingClientRect().height})));assert.ok(boxes.every(x=>Math.abs(x.w-boxes[0].w)<1.1&&Math.abs(x.h-boxes[0].h)<1.1),'asymmetric '+selector);}
 
   assert.equal(await page.locator('#c19Mount dialog').count(),0);
