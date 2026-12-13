@@ -18,6 +18,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   assert.equal(await page.locator('#c19Services button').count(),6);
   assert.equal(await page.locator('#c19Mount dialog').count(),0);
   assert.ok(await page.locator('#c19Inquiry').isDisabled());assert.ok(await page.locator('#c19Messenger').isDisabled());
+  await page.locator('#c20Info').click();assert.ok(await page.locator('#c20Explanation').isVisible());await page.locator('#c20Info').click();assert.ok(await page.locator('#c20Explanation').isHidden());
   await page.locator('[data-kind="bath"]').click();await page.locator('#c19Area').fill('6');
   assert.ok(await page.locator('#c19Inquiry').isEnabled());assert.ok(await page.locator('#c19Messenger').isEnabled());await page.locator('#c19Inquiry').click();await page.locator('#leadDialog[open]').waitFor();await page.locator('#leadClose').click();
   const bath=await page.locator('#c19Total').textContent();assert.match(bath,/zł/);assert.ok(Number(bath.replace(/[^0-9]/g,''))>=5000);
