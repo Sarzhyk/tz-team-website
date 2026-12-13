@@ -206,3 +206,8 @@
 #c19Mount .c20-catalog::-webkit-scrollbar{width:3px}
 #c19Mount .c20-catalog::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
 #c19Mount .c20-catalog::-webkit-scrollbar-track{background:transparent}
+
+
+/* v20.17 — outline-only service tiles, matching the approved concept. */
+#c19Mount .c20-services button{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--line));box-shadow:none}
+#c19Mount .c20-services button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 8%,var(--card));border-color:var(--accent);box-shadow:none}
