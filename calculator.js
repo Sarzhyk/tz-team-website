@@ -489,7 +489,8 @@ function mount(host,callbacks={}){
   else{
    const saved=previousQty.get(memo);
    const value=saved&&saved.area===a?saved.value:base[id]||1;
-   r.overrides[id]=String(value);
+   const automatic={...base};applySurfaceChoices(r,automatic,a);
+   if(value>0&&automatic[id]===value)delete r.overrides[id];else r.overrides[id]=String(value);
   }
   modelPulse=entry?entry[1]:'';
   change();refresh();if(review)catalog();
