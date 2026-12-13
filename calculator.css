@@ -278,3 +278,8 @@
 #c19Mount .c21-scene:before{opacity:.45}
 #c19Mount .c21-model-head{font-size:9px}
 #c19Mount .c21-surface-controls{gap:8px;padding:0 12px 10px}
+
+/* 21.4 — focused material previews and shaded furnishings. */
+#c19Mount .c24-sample .c21-surface-toggle{flex:0 1 220px}
+#c19Mount .c24-sample .c21-scale-note{padding-bottom:8px}
+#c19Mount .c21-scene{background:radial-gradient(ellipse at 50% 43%,#37342f 0%,#25231f 56%,#1d1b18 92%)}

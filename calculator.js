@@ -192,6 +192,7 @@ function mount(host,callbacks={}){
   const fixtures=visualFixtures[r.kind]||[],visible=fixtures.filter(([id])=>valid&&q[id]>0).map(x=>x[1]);
   const key=JSON.stringify([lang,r.id,r.kind,r.area,r.geometry,state().property,surfaces.map(x=>[x.on,x.custom]),visible,modelPulse]);
   if(key===modelKey)return;modelKey=key;
+  if(isWall||isFlat){drawMaterialSample(hostModel,r,valid,a,surfaces);modelPulse='';return;}
   const [fl,wa]=surfaces;
   const s=Math.min(300/(.866*(w+d+.3)),184/(h+.45*(w+d)+.2)),cx=170+(d-w)*.433*s,cy=24+h*s,th=.095;
   const P=(x,y,z)=>[cx+(x-z)*.866*s,cy+(x+z)*.45*s-y*s];
@@ -270,10 +271,61 @@ function mount(host,callbacks={}){
  });
 
 
+
+ function drawMaterialSample(hostModel,r,valid,a,surfaces){
+  const wall=r.kind==='walls',wood=r.kind==='floor',surface=wall?'wall':'floor',activeSurface=surfaces.find(x=>x.s===surface),on=activeSurface.on;
+  const P=(x,y,z)=>[170+(x-z)*36,wall?153+(x+z)*15-y*36:117+(x+z)*19-y*36];
+  // A bounded material sample represents a total measured surface, not an invented room length.
+  const W=wall?3.15:3.55,D=wall?1.05:2.95,H=2.5;
+  const at=pts=>pts.map(v=>P(...v).map(n=>n.toFixed(2)).join(',')).join(' ');
+  const poly=(pts,fill,extra='')=>'<polygon points="'+at(pts)+'" fill="'+fill+'" '+extra+'/>';
+  const line=(a,b,col,sw=.5)=>'<path d="M'+P(...a).join(',')+'L'+P(...b).join(',')+'" stroke="'+col+'" stroke-width="'+sw+'" fill="none"/>';
+  const hit='class="c21-hit" data-surface="'+surface+'" stroke="#b8a995" stroke-width=".45"';
+  let svg='<defs><linearGradient id="c24Bare" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9d968b"/><stop offset="1" stop-color="#716c64"/></linearGradient><linearGradient id="c24Paint" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#f3efe5"/><stop offset="1" stop-color="#c4baaa"/></linearGradient><linearGradient id="c24Side"><stop stop-color="#ada293"/><stop offset="1" stop-color="#d1c6b7"/></linearGradient><radialGradient id="c24Shadow"><stop stop-color="#090807" stop-opacity=".65"/><stop offset="1" stop-color="#090807" stop-opacity="0"/></radialGradient></defs>';
+  svg+='<ellipse cx="170" cy="205" rx="132" ry="22" fill="url(#c24Shadow)"/>';
+  if(wall){
+   // Short return is only a cutaway of a wall, never the area divided by height.
+   svg+=poly([[-W/2,0,-D/2],[W/2,0,-D/2],[W/2,0,D/2],[-W/2,0,D/2]],'#81766a');
+   svg+=poly([[-W/2,0,D/2],[W/2,0,D/2],[W/2,-.14,D/2],[-W/2,-.14,D/2]],'#554b40');
+   svg+=poly([[W/2,0,-D/2],[W/2,0,D/2],[W/2,-.14,D/2],[W/2,-.14,-D/2]],'#403a32');
+   svg+=poly([[-W/2,0,-D/2],[-W/2,0,D/2],[-W/2,H,D/2],[-W/2,H,-D/2]],on?'url(#c24Side)':'#837e75',hit);
+   svg+=poly([[-W/2,0,-D/2],[W/2,0,-D/2],[W/2,H,-D/2],[-W/2,H,-D/2]],on?'url(#c24Paint)':'url(#c24Bare)',hit);
+   svg+=poly([[-W/2,H,-D/2],[-W/2,H,D/2],[-W/2-.10,H,D/2],[-W/2-.10,H,-D/2-.10]],'#eee5d6');
+   svg+=poly([[-W/2,H,-D/2],[W/2,H,-D/2],[W/2,H,-D/2-.10],[-W/2-.10,H,-D/2-.10]],'#f3e9d8');
+   svg+=line([-W/2,.055,-D/2],[W/2,.055,-D/2],'#675d51',1.2);
+   if(on){
+    const pos=P(0,1.30,-D/2-.001);
+    svg+='<g pointer-events="none"><path d="M'+(pos[0]-15)+' '+(pos[1]-14)+'l24 10 0 12 -24 -10Z" fill="#ded2c2" stroke="#a09281" stroke-width=".45"/><path d="M'+(pos[0]+9)+' '+(pos[1]+2)+'l9 4 -1 13 -8 -3 0 13" fill="none" stroke="#756b5c" stroke-width="1.1"/><path d="M'+(pos[0]+9)+' '+(pos[1]+29)+'l0 10" stroke="#9e7954" stroke-width="4" stroke-linecap="round"/></g>';
+   }
+  }else{
+   const x0=-W/2,z0=-D/2;
+   svg+=poly([[x0,0,D/2],[W/2,0,D/2],[W/2,-.19,D/2],[x0,-.19,D/2]],'#766451');
+   svg+=poly([[W/2,0,z0],[W/2,0,D/2],[W/2,-.19,D/2],[W/2,-.19,z0]],'#554b40');
+   svg+=poly([[x0,0,z0],[W/2,0,z0],[W/2,0,D/2],[x0,0,D/2]],'url(#c24Bare)',hit);
+   if(on){
+    svg+='<g pointer-events="none" class="'+(modelPulse===surface?'c21-reveal':'')+'">';
+    const dx=wood?.22:.60,dz=wood?1.16:.60;
+    for(let i=0,x=x0;x<W/2-.001;i++,x=x0+i*dx){
+     const X=Math.min(W/2,x+dx);
+     for(let j=0,z=z0-(wood?(i%3)*dz/3:0);z<D/2-.001;j++,z+=dz){
+      const Z=Math.min(D/2,z+dz),zz=Math.max(z,z0),g=.004;if(Z-zz<.01)continue;
+      const colors=wood?['#b7a086','#c2ac91','#a99175','#bba489']:['#e4dfd5','#ded7ca','#e0dace','#d8d1c5'];
+      svg+=poly([[x+g,.006,zz+g],[X-g,.006,zz+g],[X-g,.006,Z-g],[x+g,.006,Z-g]],colors[(i*3+j)%4],'stroke="'+(wood?'#88715a':'#b8afa1')+'" stroke-width=".32" style="--delay:'+Math.min(250,(i+j)*17)+'ms"');
+      if(wood)for(let k=1;k<=2;k++)svg+=line([x+(X-x)*k/3,.008,zz+.008],[x+(X-x)*k/3,.008,Z-.008],'#ad967a',.28);
+     }
+    }
+    svg+='</g>';
+   }
+  }
+  const label=wall?t('Wykończenie ścian','Оздоблення стін'):wood?t('Panele podłogowe','Підлогове покриття'):t('Układanie płytek','Укладання плитки');
+  const title=wall?t('FRAGMENT ŚCIANY','ФРАГМЕНТ СТІНИ'):t('PRÓBKA POWIERZCHNI','ЗРАЗОК ПОВЕРХНІ');
+  hostModel.innerHTML='<div class="c21-scene c24-sample"><div class="c21-model-head"><span>'+esc(title)+'</span><b>'+(valid?esc(nf.format(a))+' m²':'— m²')+'</b></div><svg viewBox="0 0 340 238" role="img" aria-label="'+esc(label)+'">'+svg+'</svg><div class="c21-surface-controls"><button type="button" class="c21-surface-toggle" data-surface="'+surface+'" aria-pressed="'+on+'"><span class="c21-indicator"></span>'+esc(label)+'</button></div><small class="c21-scale-note">'+esc(t('Próbka materiału · powierzchnia całkowita powyżej','Зразок матеріалу · загальна площа вказана вище'))+'</small></div><small class="c21-model-hint">'+esc(t('Dotknij powierzchni, aby zmienić zakres','Натисніть на поверхню, щоб змінити роботи'))+'</small>';
+ }
+
  function drawFixtures({P:project,poly:polygon,line,p:point,w,d,h,visible,pulse,kind}){
   let transform=a=>a;
   const P=(...a)=>project(...transform(a)),p=a=>point(transform(a)),poly=(pts,...args)=>polygon(pts.map(transform),...args);
-  const on=id=>visible.includes(id),parts=[];
+  const on=id=>visible.includes(id),parts=[],materials=[];const gradCache=new Map();
   const ceramic=['#f6f4ee','#e2ded4','#bbb7ae'],oak=['#bda58d','#a18a73','#79644f'],metal=['#626561','#414540','#30332f'],fabric=['#ded5c8','#c7b9a8','#ab9b89'],worktop=['#ede8dd','#d8cfc0','#b8ac99'];
   const ring=(x,y,z,W,D,r=.06)=>{
    r=Math.max(.001,Math.min(r,W/2,D/2));let pts=[];
@@ -286,10 +338,17 @@ function mount(host,callbacks={}){
   const solid=(x,y,z,W,H,D,C=ceramic,R=.025)=>{
    if(W<=0||D<=0||H<=0)return '';
    const a=ring(x,y,z,W,D,R),b=ring(x,y+H,z,W,D,R);let s='';
-   for(let i=0;i<a.length;i++){let j=(i+1)%a.length,A=transform(a[i]),B=transform(a[j]),dx=B[0]-A[0],dz=B[2]-A[2];if(dz-dx>0.00001)s+=poly([a[i],a[j],b[j],b[i]],dz>Math.abs(dx)?C[2]:C[1]);}
-   return s+poly(b,C[0]);
+   for(let i=0;i<a.length;i++){let j=(i+1)%a.length,A=transform(a[i]),B=transform(a[j]),dx=B[0]-A[0],dz=B[2]-A[2];if(dz-dx>0.00001)s+=poly([a[i],a[j],b[j],b[i]],gradient(dz>Math.abs(dx)?C[2]:C[1],true));}
+   return s+poly(b,gradient(C[0]));
   };
-  const shadow=(x,z,W,D)=>poly(ring(x-.035,.009,z-.035,W+.07,D+.07,.12),'#392d22','none','opacity=".16"')+poly(ring(x,.011,z,W,D,.08),'#30251c','none','opacity=".17"');
+  const shadow=(x,z,W,D)=>poly(ring(x-.06,.009,z-.06,W+.12,D+.12,.12),'#392d22','none','opacity=".12" filter="url(#c24Contact)"')+poly(ring(x,.011,z,W,D,.08),'#30251c','none','opacity=".20"');
+  const gradient=(color,side=false)=>{
+   const key=color+side;if(gradCache.has(key))return gradCache.get(key);
+   const id='c24Mat'+gradCache.size, rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
+   const tone=f=>'rgb('+rgb.map(v=>Math.min(255,Math.round(v*f))).join(',')+')';
+   materials.push('<linearGradient id="'+id+'" x1="0" y1="0" x2="'+(side?'.15':'1')+'" y2="1"><stop stop-color="'+tone(side?1.045:1.07)+'"/><stop offset=".52" stop-color="'+color+'"/><stop offset="1" stop-color="'+tone(side?.86:.94)+'"/></linearGradient>');
+   const url='url(#'+id+')';gradCache.set(key,url);return url;
+  };
   const rim=(outer,inner,color)=>'<path d="'+path(outer)+path(inner)+'" fill-rule="evenodd" fill="'+color+'" stroke="#c6c2b8" stroke-width=".35"/>';
   const basin=(x,y,z,W,D,H=.08)=>{
    const outer=ring(x,y+H,z,W,D,Math.min(W,D)*.23),inner=ring(x+W*.12,y+H+.001,z+D*.12,W*.76,D*.76,Math.min(W,D)*.22);
@@ -302,6 +361,7 @@ function mount(host,callbacks={}){
    let outer=ring(bx,bh,bz,bw,bd,.19),inner=ring(bx+.085,bh+.002,bz+.10,bw-.17,bd-.20,.15);
    let bath=shadow(bx,bz,bw,bd)+solid(bx+.055,.025,bz+.055,bw-.11,.16,bd-.11,ceramic,.15)+solid(bx,.14,bz,bw,bh-.14,bd,ceramic,.19);
    bath+=poly(inner,'#9ca9a6')+poly(ring(bx+.16,bh-.12,bz+.20,bw-.32,bd-.40,.12),'#d2d9d2')+poly(oval(bx+bw*.5,bh-.11,bz+bd*.78,.028,.031),'#86918a')+rim(outer,inner,'#fbf9f2');
+   bath+=poly(oval(bx+bw*.50,bh-.035,bz+.15,.031,.021),'#89928b')+stroke([[bx+.16,bh-.03,bz+.35],[bx+.16,bh-.03,bz+bd-.35]],'#f3f5ed',.6);
    add('bath',bx+bz+bd*.6,bath);
    const sx=w-1.075,sz=.065,sw=1.00,sd=1.00,gh=2.03;
    let shower=shadow(sx,sz,sw,sd)+solid(sx,.01,sz,sw,.075,sd,ceramic,.035);
@@ -311,11 +371,14 @@ function mount(host,callbacks={}){
    for(const [x,z] of [[sx,sz+sd],[sx+sw,sz+sd],[sx+sw,sz]])shower+=stroke([[x,.085,z],[x,gh,z]],'#414943',1.05);
    shower+=stroke([[sx,gh,sz+sd],[sx+sw,gh,sz+sd],[sx+sw,gh,sz]],'#414943',1.1)+stroke([[sx+sw*.24,1.02,sz+sd],[sx+sw*.24,1.20,sz+sd]],'#3b4540',1.3);
    shower+=stroke([[sx+sw*.50,.91,sz+.015],[sx+sw*.50,1.88,sz+.015],[sx+sw*.50,1.88,sz+.22]],'#414943',1.1)+solid(sx+sw*.5-.11,1.86,sz+.16,.22,.025,.18,metal,.025);
+   shower+=poly([[sx+sw*.13,.16,sz+sd+.001],[sx+sw*.19,.16,sz+sd+.001],[sx+sw*.64,gh-.12,sz+sd+.001],[sx+sw*.58,gh-.12,sz+sd+.001]],'#f2f8f4','none','fill-opacity=".19"');
+   shower+=stroke([[sx+.06,.085,sz+sd-.06],[sx+sw-.06,.085,sz+sd-.06]],'#b3bdb5',.65);
    add('shower',sx+sz+.4,shower);
    const vx=.99,vz=.045,vw=Math.min(.94,w-2.15),vd=.49;
    let vanity=shadow(vx,vz,vw,vd)+solid(vx,.34,vz,vw,.43,vd,oak,.025)+solid(vx-.015,.77,vz-.008,vw+.03,.035,vd+.025,worktop,.015);
    vanity+=basin(vx+.09,.805,vz+.08,vw-.18,vd-.15,.09)+stroke([[vx+.025,.55,vz+vd+.002],[vx+vw-.025,.55,vz+vd+.002]],'#796653',.6);
    vanity+=stroke([[vx+.28,.69,vz+vd+.004],[vx+.48,.69,vz+vd+.004]],'#544a3d',1)+stroke([[vx+.28,.47,vz+vd+.004],[vx+.48,.47,vz+vd+.004]],'#544a3d',1);
+   for(let i=0;i<5;i++)vanity+=stroke([[vx+.04,.38+i*.065,vz+vd+.006],[vx+vw-.04,.38+i*.065,vz+vd+.006]],'#d6bca2',.22);
    add('sink',vx+vz+.24,vanity);
    // Toilet faces the open aisle; cistern against the opposite wall.
    const wcZ=d-.48,ww=.39,wd=.69;
@@ -339,6 +402,7 @@ function mount(host,callbacks={}){
     couch+=solid(xx,.35,z+.20,ww,.13,D-.25,fabric,.055)+solid(xx,.48,z+.21,ww,.31,.12,['#e7ded1','#cfc2b0','#b5a694'],.05);
    }
    couch+=solid(x,.31,z+.12,.16,.26,D-.15,fabric,.06)+solid(x+W-.16,.31,z+.12,.16,.26,D-.15,fabric,.06);
+   for(let i=0;i<3;i++){const xx=x+.18+i*(W-.34)/3,ww=(W-.34)/3-.035;couch+=stroke([[xx+.02,.47,z+D-.06],[xx+ww-.02,.47,z+D-.06]],'#ede3d5',.55);}
    add('sofa',x+z+D*.55,couch);
    const wx=w-1.15-.12,wz=.12,Ww=1.15,Dw=.60;
    let wardrobe=shadow(wx,wz,Ww,Dw)+solid(wx,.025,wz,Ww,2.04,Dw,oak,.014);
@@ -353,6 +417,7 @@ function mount(host,callbacks={}){
     let xx=x+i*module+.008;
     cab+=solid(xx,.13,z+D-.003,module-.016,.71,.024,['#c1ad94','#a48a6e','#877058'],.009)+stroke([[xx+module*.36,.77,z+D+.023],[xx+module*.64,.77,z+D+.023]],'#4c443a',.8);
    }
+   for(let j=0;j<3;j++)cab+=stroke([[x+.03,.29+j*.17,z+D+.026],[x+module-.03,.29+j*.17,z+D+.026]],'#776653',.55);
    cab+=solid(x-.018,.875,z-.01,W+.036,.045,D+.045,worktop,.013);
    const sx=x+W*.29,sz=z+.19;
    cab+=poly(ring(sx,.921,sz,.46,.32,.055),'#82938b','#b8beb1')+poly(ring(sx+.05,.923,sz+.05,.36,.22,.04),'#bac5bc');
@@ -382,7 +447,7 @@ function mount(host,callbacks={}){
    glow+=solid(x-.12,y-.045,z-.04,.24,.09,.075,metal,.025)+solid(x-.105,y-.025,z+.015,.21,.05,.10,['#fff2c8','#e6d3a1','#c9ae7d'],.025);
    add('light',0,glow);
   }
-  return parts.sort((a,b)=>a.depth-b.depth).map(x=>x.body).join('');
+  return '<defs><filter id="c24Contact" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>'+materials.join('')+'</defs>'+parts.sort((a,b)=>a.depth-b.depth).map(x=>x.body).join('');
  }
  function renderFixtures(){
   const el=find('c22Fixtures'),r=active(),items=visualFixtures[r.kind]||[],valid=parse(r.area)>=1&&parse(r.area)<=500,q=quantities(r,state().property);
