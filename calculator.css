@@ -33,7 +33,10 @@
 #c20Range::-moz-range-track{height:5px;border-radius:99px;background:var(--line)}
 #c20Range::-moz-range-progress{height:5px;border-radius:99px;background:var(--accent)}
 #c20Range::-moz-range-thumb{width:16px;height:16px;border:2px solid var(--card);border-radius:50%;background:var(--accent)}
-#c19Mount #c20Range:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:9px}
+#c19Mount #c20Range:focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px;border-radius:9px}
+#c19Mount #c20Range{accent-color:var(--accent);-webkit-tap-highlight-color:transparent}
+#c19Mount #c20Range:focus:not(:focus-visible),#c19Mount #c20Range:active{outline:none!important;box-shadow:none!important}
+#c20Range::-webkit-slider-thumb{-webkit-tap-highlight-color:transparent}
 #c20AreaLabel{font-size:13px;font-weight:600}
 .c20-number{display:flex;align-items:center;gap:4px;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:var(--tz-radius-field);padding:0 7px;background:transparent}
 #c19Mount .c20-number input{appearance:none;width:100%;min-width:0;flex:1;border:0!important;outline:none!important;box-shadow:none!important;background:transparent;padding:8px 0;font-size:16px;text-align:center;border-radius:8px}
