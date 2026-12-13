@@ -1,4 +1,4 @@
-/* TZ TEAM 20.1 — isolated calculator, no legacy panels. */
+/* TZ TEAM 20.3 — isolated calculator, no legacy panels. */
 #kalkulator.c19-section{scroll-margin-top:16px}
 .c19-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .c19-title h2{margin:0 0 4px;font-size:clamp(22px,5.4vw,30px);line-height:1.2}
@@ -23,9 +23,9 @@
 #c19Mount .c20-property button[aria-pressed=true]{border-color:var(--accent)}
 #c20Room,#c20Manual,#c20AreaBlock{display:grid;gap:10px;min-width:0}
 .c20-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#c19Mount .c20-services button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;border:1px solid var(--line);border-radius:12px;background:transparent;font-size:13px}
+#c19Mount .c20-services button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:51px;border:1px solid var(--line);border-radius:10px;background:transparent;font-size:12px}
 #c19Mount .c20-services button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
-.c20-services .c19-icon{width:25px;height:25px}
+.c20-services .c19-icon{width:19px;height:19px;opacity:.72}.c20-services button[aria-pressed=true] .c19-icon{opacity:1}
 .c20-area{display:grid;grid-template-columns:minmax(0,1fr) 105px;align-items:center;gap:12px}
 #c19Mount #c20Range{appearance:none;-webkit-appearance:none;width:100%;height:44px;min-height:44px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;box-shadow:none;outline:none}
 #c20Range::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(to right,var(--accent) 0 var(--progress,0%),var(--line) var(--progress,0%) 100%)}
@@ -49,7 +49,7 @@
 #c19Mount .c20-groups button,#c19Mount .c20-rooms button{flex:0 0 auto;border:1px solid transparent;border-radius:9px;background:color-mix(in srgb,var(--ink) 4%,var(--card));padding:7px 10px;min-height:44px;font-size:11px;display:flex;align-items:center;justify-content:center;gap:4px}
 #c19Mount .c20-groups button{flex-direction:column;min-width:70px}
 #c19Mount :is(.c20-groups,.c20-rooms) button[aria-pressed=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--card));border-color:var(--accent)}
-.c20-groups .c19-icon{width:18px;height:18px}
+.c20-groups .c19-icon{width:16px;height:16px;opacity:.72}.c20-groups button[aria-pressed=true] .c19-icon{opacity:1}
 #c20CatalogTitle{font-size:13px}
 .c20-catalog{max-height:260px;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;min-width:0;border-top:1px solid var(--line)}
 .c20-row{display:grid;grid-template-columns:minmax(0,1fr) 98px;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);min-height:54px}
@@ -68,3 +68,5 @@
 #c19Mount .c20-messenger{background:#0866ff;color:white;opacity:1}
 @media(min-width:760px){.c20-shell{padding:20px;gap:14px}.c20-catalog{max-height:300px}}
 @media(max-width:360px){.c20-shell{padding:10px;gap:9px}.c20-row{grid-template-columns:minmax(0,1fr) 88px}}
+
+#c19Mount .c20-contact button:disabled{opacity:.42;cursor:not-allowed}
