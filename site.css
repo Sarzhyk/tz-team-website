@@ -1935,3 +1935,13 @@ html[data-theme] .hero .cta{display:grid;grid-template-columns:minmax(0,1fr);wid
 html[data-theme] .hero .cta>.btn{width:100%;height:var(--tz-action-height);min-height:var(--tz-action-height);box-sizing:border-box;border-radius:var(--tz-radius-control);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;font-size:14px;font-weight:600;text-align:center;line-height:1.25}
 html[data-theme] .hero .cta>.btn>.ico{width:19px;height:19px;flex:0 0 19px}
 @media(min-width:761px){html[data-theme] .hero .cta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v20.5 — compact review section without invented testimonials. */
+html[data-theme] #opinie .review-summary{display:grid;gap:var(--tz-card-gap);padding:var(--tz-card-padding);background:var(--card);border:1px solid var(--line);border-radius:var(--tz-radius-card);min-width:0}
+html[data-theme] #opinie .review-summary-intro{display:flex;align-items:center;gap:12px;min-width:0;padding:2px 0}
+html[data-theme] #opinie .review-summary-intro>.ico{width:28px;height:28px;flex:0 0 28px;color:var(--accent);fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+html[data-theme] #opinie .review-summary-intro>div{min-width:0}
+html[data-theme] #opinie .review-summary-intro strong{font-size:14px;font-weight:650;line-height:1.4}
+html[data-theme] #opinie .review-summary-intro p{margin:3px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
+html[data-theme] #opinie .review-summary .review-link{margin:0;width:100%;min-width:0;box-sizing:border-box;background:transparent;border:1px solid var(--line);border-radius:var(--tz-radius-control);padding:8px 10px;min-height:var(--tz-action-height)}
+html[data-theme] #opinie .review-summary .review-facebook-copy strong{font-size:13px;font-weight:600}
