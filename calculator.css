@@ -283,3 +283,54 @@
 #c19Mount .c24-sample .c21-surface-toggle{flex:0 1 220px}
 #c19Mount .c24-sample .c21-scale-note{padding-bottom:8px}
 #c19Mount .c21-scene{background:radial-gradient(ellipse at 50% 43%,#37342f 0%,#25231f 56%,#1d1b18 92%)}
+
+/* 21.5 — continuous architectural canvas and compact progressive disclosure. */
+#c19Mount .c20-shell{gap:12px;padding:12px;border:0;border-radius:0;background:transparent}
+#c19Mount :is(#c20Room,#c20AreaBlock){gap:10px}
+#c19Mount #c20Mode{padding:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;gap:10px}
+#c19Mount #c20Mode button{height:44px;border:0;border-radius:0;background:none;border-bottom:2px solid transparent}
+#c19Mount #c20Mode button[aria-pressed=true]{background:none;border-bottom-color:var(--accent)}
+#c19Mount #c20Property{padding:3px;gap:4px;background:color-mix(in srgb,var(--ink) 4%,var(--card));border-radius:10px}
+#c19Mount #c20Property button{border:0;border-radius:7px;min-height:42px}
+#c19Mount .c20-services{grid-auto-rows:54px;gap:4px}
+#c19Mount .c20-services button{min-height:54px;font-size:12px}
+#c19Mount .c21-scene{border:0;border-radius:0;overflow:visible;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--accent) 6%,transparent),transparent 72%);margin-inline:-10px}
+#c19Mount .c21-scene:before{opacity:1;background-image:linear-gradient(color-mix(in srgb,var(--accent) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 7%,transparent) 1px,transparent 1px);background-size:17px 17px;mask-image:linear-gradient(transparent,#000 13%,#000 78%,transparent)}
+#c19Mount .c21-scene svg{max-height:290px}
+#c19Mount .c21-surface-controls{gap:22px;padding:0 12px 3px}
+#c19Mount .c21-surface-toggle{border:0;border-radius:0;background:none;min-height:44px;flex:0 1 auto;padding:8px 12px;color:var(--muted);font-size:12px}
+#c19Mount .c21-surface-toggle[aria-pressed=true]{background:none;color:var(--accent)}
+#c19Mount #c20MeasureToggle{background:none;border:0;padding-inline:0;min-height:44px}
+#c19Mount #c20MeasureToggle .c20-measure-icon{background:none}
+#c19Mount #c20RoomActions button{border:0;background:none;min-height:44px;text-align:left;padding:0}
+#c19Mount #c20RoomActions button:last-child{text-align:right}
+#c19Mount .c22-fixtures{gap:0;margin:0;border-top:1px solid var(--line)}
+#c19Mount .c25-group{border-bottom:1px solid var(--line)}
+#c19Mount .c25-group-head{display:flex;align-items:center;gap:10px;width:100%;min-height:65px;text-align:left;padding:12px 0;border:0;background:none}
+#c19Mount .c25-symbol{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:9px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#c19Mount .c25-symbol svg{width:19px;height:19px}
+#c19Mount .c25-summary{flex:1;min-width:0}
+#c19Mount .c25-summary strong{display:block;font-size:13px;line-height:1.3;font-weight:600}
+#c19Mount .c25-summary small{display:block;font-size:11px;color:var(--muted);line-height:1.35;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:4px}
+#c19Mount .c25-counter{font-size:11px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+#c19Mount .c25-chevron{width:7px;height:7px;flex:0 0 7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 4px 0}
+#c19Mount .c25-group-head[aria-expanded=true] .c25-chevron{transform:rotate(225deg);margin-bottom:0}
+#c19Mount .c25-group-body{padding:0 0 7px;animation:c25-open .17s ease-out}
+#c19Mount .c25-group-body .c22-grid{grid-template-columns:1fr;gap:0}
+#c19Mount .c25-group-body .c22-option{min-height:48px;gap:12px;padding:9px 5px;border:0;border-radius:7px}
+#c19Mount .c25-group-body .c22-option[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+#c19Mount .c25-group-body .c22-copy{flex:1}
+#c19Mount .c25-group-body .c22-copy strong{font-size:13px}
+#c19Mount .c25-group-body .c22-copy small{font-size:11px}
+#c19Mount .c25-group-body .c22-check{width:19px;height:19px;flex-basis:19px}
+#c19Mount :is(.c25-done,.c25-detail){display:block;width:100%;min-height:44px;border:0;background:none;font-size:12px;color:var(--accent);text-align:center}
+#c19Mount .c22-hint{padding:8px 0 0;font-size:10px}
+#c19Mount .c25-bottom{min-width:0;display:grid;gap:5px;background:var(--card);padding:8px 0 2px;border-top:1px solid var(--line)}
+#c19Mount .c25-bottom .c20-display{background:none;border:0;text-align:left;padding:0 2px}
+#c19Mount .c25-bottom .c20-display-head{justify-content:flex-start}
+#c19Mount .c25-bottom .c20-contact{gap:8px}
+#c19Mount .c25-bottom #c20Note{margin:0}
+@media(max-width:760px){#c19Mount .c25-bottom.c25-ready:not(:has(#c20Explanation:not([hidden]))){position:sticky;bottom:0;z-index:5;padding:8px 4px max(7px,env(safe-area-inset-bottom));box-shadow:0 -8px 20px color-mix(in srgb,var(--card) 80%,transparent)}}
+@media(max-height:520px){#c19Mount .c25-bottom.c25-ready{position:static!important}}
+@media(prefers-reduced-motion:reduce){#c19Mount .c25-group-body{animation:none}}
+@keyframes c25-open{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
