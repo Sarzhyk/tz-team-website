@@ -79,9 +79,15 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   await page.locator('[data-scope-done="extras"]').click();
   assert.equal(await page.locator('#c22Fixtures [aria-expanded="true"]').count(),0);
   const bath=await page.locator('#c19Total').textContent();assert.match(bath,/zł/);assert.ok(Number(bath.replace(/[^0-9]/g,''))>=5000);
-  await pick('kitchen');await page.locator('#c19Area').fill('12');
+  await page.locator('#c20AddRoom').click();
+  await pick('kitchen');
+  assert.ok(await page.locator('.c28-empty-preview').isVisible());
+  assert.ok(await page.locator('#c22Fixtures').isHidden());
+  assert.equal(await page.locator('#c20Rooms [data-room]').count(),2);
+  assert.ok(await page.locator('#c19Inquiry').isEnabled(),'completed rooms can be quoted while another draft is incomplete');
+  await page.locator('#c19Area').fill('12');
   const combined=await page.locator('#c19Total').textContent();assert.notEqual(combined,bath);
-  await pick('bath');assert.equal(await page.locator('#c19Area').inputValue(),'6');assert.equal(await page.locator('#c19Total').textContent(),combined);
+  await page.locator('#c20Rooms [data-room]').first().click();assert.equal(await page.locator('#c19Area').inputValue(),'6');assert.equal(await page.locator('#c19Total').textContent(),combined);
   assert.equal(await page.locator('#c20Rooms [data-room]').count(),2);
   await page.locator('[data-mode="manual"]').click();assert.equal(await page.locator('#c19Total').textContent(),'— zł');
   assert.equal(await page.locator('#c20Groups button').count(),6);assert.ok(await page.locator('#c20Groups').evaluate(el=>getComputedStyle(el).overflowX==='auto'&&parseFloat(getComputedStyle(el).paddingBottom)>=8));
@@ -102,6 +108,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   await page.locator('#c19Area').fill('6,5');assert.ok(await page.locator('#c19Inquiry').isEnabled());
   await page.locator('#c20Range').fill('15');assert.equal(await page.locator('#c19Area').inputValue(),'15');
   await page.locator('#c20AddRoom').click();assert.equal(await page.locator('#c20Rooms [data-room]').count(),3);
+  await pick('tile');await pick('walls');assert.equal(await page.locator('#c20Rooms [data-room]').count(),3,'changing a draft type must not create another room');
   page.once('dialog',d=>d.accept());await page.locator('#c20Delete').click();assert.equal(await page.locator('#c20Rooms [data-room]').count(),2);
   assert.equal(await page.locator('#c19Mount').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
   assert.deepEqual(errors,[]);
