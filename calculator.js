@@ -193,14 +193,14 @@ function mount(host,callbacks={}){
   const key=JSON.stringify([lang,r.id,r.kind,r.area,r.geometry,state().property,surfaces.map(x=>[x.on,x.custom]),visible,modelPulse]);
   if(key===modelKey)return;modelKey=key;
   const [fl,wa]=surfaces;
-  const s=Math.min(290/(.866*(w+d+.3)),169/(h+.5*(w+d)+.2)),cx=170+(d-w)*.433*s,cy=25+h*s,th=.13;
-  const P=(x,y,z)=>[cx+(x-z)*.866*s,cy+(x+z)*.5*s-y*s];
+  const s=Math.min(300/(.866*(w+d+.3)),184/(h+.45*(w+d)+.2)),cx=170+(d-w)*.433*s,cy=24+h*s,th=.095;
+  const P=(x,y,z)=>[cx+(x-z)*.866*s,cy+(x+z)*.45*s-y*s];
   const p=xyz=>P(...xyz).map(v=>v.toFixed(2)).join(',');
-  const poly=(pts,fill,stroke='none',extra='')=>'<polygon points="'+pts.map(p).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".55" stroke-linejoin="round" '+extra+'/>';
+  const poly=(pts,fill,stroke='none',extra='')=>'<polygon points="'+pts.map(p).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".35" stroke-linejoin="round" '+extra+'/>';
   const line=(a,b,color,op=.7)=>'<line x1="'+P(...a)[0]+'" y1="'+P(...a)[1]+'" x2="'+P(...b)[0]+'" y2="'+P(...b)[1]+'" stroke="'+color+'" stroke-opacity="'+op+'" stroke-width=".65"/>';
   const txt=(x,y,label,fill='#cbb9a4')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="10" text-anchor="middle">'+esc(label)+'</text>';
   let out='<defs><linearGradient id="c21WallA" x2="1" y2="1"><stop stop-color="#a49b8c"/><stop offset="1" stop-color="#6b645b"/></linearGradient><linearGradient id="c21WallB" x2="0" y2="1"><stop stop-color="#b7ad9e"/><stop offset="1" stop-color="#8d8374"/></linearGradient><linearGradient id="c21Slab" x2="1" y2="1"><stop stop-color="#8b8173"/><stop offset="1" stop-color="#565049"/></linearGradient><radialGradient id="c21Shadow"><stop stop-color="#080706" stop-opacity=".64"/><stop offset="1" stop-color="#080706" stop-opacity="0"/></radialGradient></defs>';
-  out+='<ellipse cx="170" cy="192" rx="153" ry="23" fill="url(#c21Shadow)"/>';
+  out+='<ellipse cx="170" cy="196" rx="153" ry="27" fill="url(#c21Shadow)"/>';
   out+=poly([[0,0,d],[w,0,d],[w,-.17,d],[0,-.17,d]],'#62554a','#a19079');
   out+=poly([[w,0,0],[w,0,d],[w,-.17,d],[w,-.17,0]],'#423a32','#8c7c67');
   out+=poly([[-th,0,d],[0,0,d],[0,h,d],[-th,h,d]],'#8e806d','#bba98e');
@@ -218,8 +218,8 @@ function mount(host,callbacks={}){
    if(tiledWall){
     const ny=5,nx=Math.min(22,Math.ceil(w/.60)),nz=Math.min(22,Math.ceil(d/.60));
     for(let j=0;j<ny;j++){
-     for(let i=0;i<nx;i++){const x=i*w/nx,X=(i+1)*w/nx,y=j*h/ny,Y=(j+1)*h/ny,g=.009;out+=poly([[x+g,y+g,0],[X-g,y+g,0],[X-g,Y-g,0],[x+g,Y-g,0]],['#d9c9b1','#dfd1bd','#cdbba1'][(i+2*j)%3],'#aa9985','style="--delay:'+Math.min(280,(i+j)*24)+'ms"');}
-     for(let i=0;i<nz;i++){const z=i*d/nz,Z=(i+1)*d/nz,y=j*h/ny,Y=(j+1)*h/ny,g=.009;out+=poly([[0,y+g,z+g],[0,y+g,Z-g],[0,Y-g,Z-g],[0,Y-g,z+g]],['#bcaa92','#c9b79e','#c3b09a'][(i+2*j)%3],'#98866f','style="--delay:'+Math.min(280,(i+j)*24)+'ms"');}
+     for(let i=0;i<nx;i++){const x=i*w/nx,X=(i+1)*w/nx,y=j*h/ny,Y=(j+1)*h/ny,g=.009;out+=poly([[x+g,y+g,0],[X-g,y+g,0],[X-g,Y-g,0],[x+g,Y-g,0]],['#e4ded2','#e2dacf','#e6dfd4'][(i+2*j)%3],'#bcb2a4','style="--delay:'+Math.min(280,(i+j)*24)+'ms"');}
+     for(let i=0;i<nz;i++){const z=i*d/nz,Z=(i+1)*d/nz,y=j*h/ny,Y=(j+1)*h/ny,g=.009;out+=poly([[0,y+g,z+g],[0,y+g,Z-g],[0,Y-g,Z-g],[0,Y-g,z+g]],['#c8c0b3','#c5bdb0','#ccc3b6'][(i+2*j)%3],'#a69c8d','style="--delay:'+Math.min(280,(i+j)*24)+'ms"');}
     }
    }else{
     out+=poly([[0,0,0],[0,0,d],[0,h,d],[0,h,0]],'#bfb1a0');
@@ -232,8 +232,8 @@ function mount(host,callbacks={}){
    const nx=Math.min(30,Math.ceil(w/(wood?.20:.60))),nz=Math.min(25,Math.ceil(d/(wood?1.2:.60)));
    for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){
     let x=i*w/nx,X=(i+1)*w/nx,z=j*d/nz,Z=(j+1)*d/nz,g=.008;
-    const col=wood?['#b19a80','#bda78e','#a99479','#b6a086'][(i*3+j)%4]:['#c9baa4','#c5b69f','#cebea9','#c6b8a4'][(i*3+j)%4];
-    out+=poly([[x+g,.005,z+g],[X-g,.005,z+g],[X-g,.005,Z-g],[x+g,.005,Z-g]],col,'#8b765f','style="--delay:'+Math.min(280,(i+j)*22)+'ms"');
+    const col=wood?['#b19a80','#bda78e','#a99479','#b6a086'][(i*3+j)%4]:['#c6bdae','#c4bbad','#c9c0b2','#c5bcaf'][(i*3+j)%4];
+    out+=poly([[x+g,.005,z+g],[X-g,.005,z+g],[X-g,.005,Z-g],[x+g,.005,Z-g]],col,wood?'#917c65':'#a59a8a','style="--delay:'+Math.min(280,(i+j)*22)+'ms"');
     if(wood)out+=line([x+(X-x)*.35,.01,z+g],[x+(X-x)*.35,.01,Z-g],'#79624c',.12);
    }
    out+='</g>';
@@ -251,7 +251,7 @@ function mount(host,callbacks={}){
   out+='</g>';
   const textFor=x=>x.s==='floor'?t('Podłoga','Підлога'):t('Ściany','Стіни');
   const controls=surfaces.map(x=>'<button type="button" class="c21-surface-toggle" data-surface="'+x.s+'" aria-pressed="'+x.on+'" '+(r.kind&&!x.ids.length?'disabled':'')+'><span class="c21-indicator"></span>'+esc(textFor(x))+(x.custom?' · '+esc(t('własne','власні')):'')+'</button>').join('');
-  hostModel.innerHTML='<div class="c21-scene"><div class="c21-model-head"><span>'+esc(t('MODEL POMIESZCZENIA','МОДЕЛЬ ПРИМІЩЕННЯ'))+'</span><b>'+(valid?esc(nf.format(a))+' m²':'— m²')+'</b></div><svg viewBox="0 0 340 229" role="img" aria-label="'+esc(t('Schemat pomieszczenia','Схема приміщення'))+'">'+out+'</svg><div class="c21-surface-controls">'+controls+'</div></div><small class="c21-model-hint">'+esc(!r.kind?t('Wybierz pomieszczenie lub powierzchnię','Оберіть приміщення або поверхню'):!valid?t('Podaj powierzchnię, aby zobaczyć zakres prac','Вкажіть площу, щоб побачити обсяг робіт'):surfaces.some(x=>x.custom)?t('Własne ilości edytuj w wykazie prac','Власні кількості редагуйте у переліку робіт'):t('Dotknij ściany lub podłogi, aby zmienić zakres','Натисніть на стіну чи підлогу, щоб змінити роботи'))+'</small>';
+  hostModel.innerHTML='<div class="c21-scene"><div class="c21-model-head"><span>'+esc(t('MODEL POMIESZCZENIA','МОДЕЛЬ ПРИМІЩЕННЯ'))+'</span><b>'+(valid?esc(nf.format(a))+' m²':'— m²')+'</b></div><svg viewBox="0 0 340 238" role="img" aria-label="'+esc(t('Schemat pomieszczenia','Схема приміщення'))+'">'+out+'</svg><div class="c21-surface-controls">'+controls+'</div></div><small class="c21-model-hint">'+esc(!r.kind?t('Wybierz pomieszczenie lub powierzchnię','Оберіть приміщення або поверхню'):!valid?t('Podaj powierzchnię, aby zobaczyć zakres prac','Вкажіть площу, щоб побачити обсяг робіт'):surfaces.some(x=>x.custom)?t('Własne ilości edytuj w wykazie prac','Власні кількості редагуйте у переліку робіт'):t('Dotknij ściany lub podłogi, aby zmienić zakres','Натисніть на стіну чи підлогу, щоб змінити роботи'))+'</small>';
   if(schematic&&valid){
    const note=document.createElement('small');note.className='c21-scale-note';
    note.textContent=t('Wymiary: ','Розміри: ')+nf.format(actualW)+' × '+nf.format(actualD)+' m · '+t('schemat poglądowy, nie w skali','умовна схема, не в масштабі');
@@ -270,7 +270,9 @@ function mount(host,callbacks={}){
  });
 
 
- function drawFixtures({P,poly,line,p,w,d,h,visible,pulse,kind}){
+ function drawFixtures({P:project,poly:polygon,line,p:point,w,d,h,visible,pulse,kind}){
+  let transform=a=>a;
+  const P=(...a)=>project(...transform(a)),p=a=>point(transform(a)),poly=(pts,...args)=>polygon(pts.map(transform),...args);
   const on=id=>visible.includes(id),parts=[];
   const ceramic=['#f6f4ee','#e2ded4','#bbb7ae'],oak=['#bda58d','#a18a73','#79644f'],metal=['#626561','#414540','#30332f'],fabric=['#ded5c8','#c7b9a8','#ab9b89'],worktop=['#ede8dd','#d8cfc0','#b8ac99'];
   const ring=(x,y,z,W,D,r=.06)=>{
@@ -284,7 +286,7 @@ function mount(host,callbacks={}){
   const solid=(x,y,z,W,H,D,C=ceramic,R=.025)=>{
    if(W<=0||D<=0||H<=0)return '';
    const a=ring(x,y,z,W,D,R),b=ring(x,y+H,z,W,D,R);let s='';
-   for(let i=0;i<a.length;i++){let j=(i+1)%a.length,dx=a[j][0]-a[i][0],dz=a[j][2]-a[i][2];if(dz-dx>0.00001)s+=poly([a[i],a[j],b[j],b[i]],dz>Math.abs(dx)?C[2]:C[1]);}
+   for(let i=0;i<a.length;i++){let j=(i+1)%a.length,A=transform(a[i]),B=transform(a[j]),dx=B[0]-A[0],dz=B[2]-A[2];if(dz-dx>0.00001)s+=poly([a[i],a[j],b[j],b[i]],dz>Math.abs(dx)?C[2]:C[1]);}
    return s+poly(b,C[0]);
   };
   const shadow=(x,z,W,D)=>poly(ring(x-.035,.009,z-.035,W+.07,D+.07,.12),'#392d22','none','opacity=".16"')+poly(ring(x,.011,z,W,D,.08),'#30251c','none','opacity=".17"');
@@ -296,12 +298,12 @@ function mount(host,callbacks={}){
   const add=(id,depth,body)=>{if(on(id))parts.push({depth,body:'<g pointer-events="none" data-visual="'+id+'" class="'+(pulse===id?'c22-arrive':'')+'">'+body+'</g>'});};
   const faucet=(x,y,z)=>solid(x-.028,y,z-.028,.056,.025,.056,metal,.02)+stroke([[x,y+.02,z],[x,y+.19,z],[x,y+.23,z+.025],[x,y+.23,z+.15],[x,y+.18,z+.15]],'#343b37',1.35)+stroke([[x+.012,y+.06,z],[x+.012,y+.19,z]],'#9da29a',.4);
   if(kind==='bath'){
-   const bx=.09,bz=.26,bw=.76,bd=1.70,bh=.55;
+   const bx=.065,bz=.10,bw=.78,bd=1.70,bh=.55;
    let outer=ring(bx,bh,bz,bw,bd,.19),inner=ring(bx+.085,bh+.002,bz+.10,bw-.17,bd-.20,.15);
    let bath=shadow(bx,bz,bw,bd)+solid(bx+.055,.025,bz+.055,bw-.11,.16,bd-.11,ceramic,.15)+solid(bx,.14,bz,bw,bh-.14,bd,ceramic,.19);
    bath+=poly(inner,'#9ca9a6')+poly(ring(bx+.16,bh-.12,bz+.20,bw-.32,bd-.40,.12),'#d2d9d2')+poly(oval(bx+bw*.5,bh-.11,bz+bd*.78,.028,.031),'#86918a')+rim(outer,inner,'#fbf9f2');
    add('bath',bx+bz+bd*.6,bath);
-   const sx=w-.99,sz=.075,sw=.90,sd=.90,gh=2.03;
+   const sx=w-1.075,sz=.065,sw=1.00,sd=1.00,gh=2.03;
    let shower=shadow(sx,sz,sw,sd)+solid(sx,.01,sz,sw,.075,sd,ceramic,.035);
    shower+=poly(oval(sx+sw*.5,.09,sz+sd*.5,.06,.06),'#747c76');
    shower+=poly([[sx,.085,sz+sd],[sx+sw,.085,sz+sd],[sx+sw,gh,sz+sd],[sx,gh,sz+sd]],'#afc9c4','#5d7069','fill-opacity=".18"');
@@ -310,15 +312,18 @@ function mount(host,callbacks={}){
    shower+=stroke([[sx,gh,sz+sd],[sx+sw,gh,sz+sd],[sx+sw,gh,sz]],'#414943',1.1)+stroke([[sx+sw*.24,1.02,sz+sd],[sx+sw*.24,1.20,sz+sd]],'#3b4540',1.3);
    shower+=stroke([[sx+sw*.50,.91,sz+.015],[sx+sw*.50,1.88,sz+.015],[sx+sw*.50,1.88,sz+.22]],'#414943',1.1)+solid(sx+sw*.5-.11,1.86,sz+.16,.22,.025,.18,metal,.025);
    add('shower',sx+sz+.4,shower);
-   const vx=.97,vz=.055,vw=.76,vd=.47;
+   const vx=.99,vz=.045,vw=Math.min(.94,w-2.15),vd=.49;
    let vanity=shadow(vx,vz,vw,vd)+solid(vx,.34,vz,vw,.43,vd,oak,.025)+solid(vx-.015,.77,vz-.008,vw+.03,.035,vd+.025,worktop,.015);
    vanity+=basin(vx+.09,.805,vz+.08,vw-.18,vd-.15,.09)+stroke([[vx+.025,.55,vz+vd+.002],[vx+vw-.025,.55,vz+vd+.002]],'#796653',.6);
    vanity+=stroke([[vx+.28,.69,vz+vd+.004],[vx+.48,.69,vz+vd+.004]],'#544a3d',1)+stroke([[vx+.28,.47,vz+vd+.004],[vx+.48,.47,vz+vd+.004]],'#544a3d',1);
    add('sink',vx+vz+.24,vanity);
-   const wx=w-.62,wz=1.25,ww=.38,wd=.67;
-   let toilet=shadow(wx,wz,ww,wd)+solid(wx+.055,.025,wz+.22,ww-.11,.28,.39,ceramic,.11)+solid(wx,.31,wz,ww,.43,.18,ceramic,.055);
-   toilet+=basin(wx-.005,.32,wz+.18,ww+.01,.49,.13)+poly(oval(wx+ww*.5,.765,wz+.085,.045,.028),'#a1aaa2');
-   add('wc',wx+wz+.45,toilet);
+   // Toilet faces the open aisle; cistern against the opposite wall.
+   const wcZ=d-.48,ww=.39,wd=.69;
+   transform=([x,y,z])=>[.065+z,y,wcZ-x];
+   let toilet=shadow(0,0,ww,wd)+solid(.045,.025,.19,ww-.09,.29,.43,ceramic,.13)+solid(0,.30,0,ww,.45,.19,ceramic,.045);
+   toilet+=basin(-.005,.31,.17,ww+.01,.52,.135)+poly(oval(ww*.5,.751,.085,.038,.024),'#a1aaa2');
+   transform=a=>a;
+   add('wc',wcZ+.42,toilet);
    const mx=vx+.025,mw=vw-.05;
    let mirror=poly([[mx,1.01,.008],[mx+mw,1.01,.008],[mx+mw,1.78,.008],[mx,1.78,.008]],'#a9b7b1','#504d45');
    mirror+=poly([[mx+.06,1.06,.012],[mx+.15,1.06,.012],[mx+mw-.08,1.73,.012],[mx+mw-.17,1.73,.012]],'#e6eae0','none','opacity=".63"');
@@ -409,7 +414,7 @@ function mount(host,callbacks={}){
   find('c20Review').hidden=!review&&!e.rooms.find(x=>x.room.id===r.id)?.rows.length&&!e.invalid;
   find('c20AddRoom').hidden=!r.kind||!r.area||e.invalid||e.incomplete||state().rooms.length>=100;
   const ready=!e.invalid&&!e.incomplete&&e.rows.length>0;find('c19Inquiry').disabled=!ready;find('c19Messenger').disabled=!ready;
-  const badArea=r.area!==''&&!(parse(r.area)>=1&&parse(r.area)<=500);find('c19Area').setAttribute('aria-invalid',String(badArea));find('c20AreaHint').hidden=!badArea;find('c20AreaHint').textContent=badArea?t('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):'';
+  const badArea=r.area!==''&&!(parse(r.area)>=1&&parse(r.area)<=500);find('c19Area').setAttribute('aria-invalid',String(badArea));find('c20AreaHint').hidden=!badArea&&!(r.kind&&r.area==='');find('c20AreaHint').textContent=badArea?t('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):r.kind&&r.area===''?t('Podaj powierzchnię pomieszczenia.','Вкажіть площу приміщення.'):'';
   drawModel();renderFixtures();
  }
  function catalog(){
