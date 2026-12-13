@@ -100,3 +100,8 @@ test('invalid quantities and areas cannot produce actionable estimates',()=>{
  }}
  for(const v of ['0','-1','500.01','abc','Infinity']){const s=fresh();s.rooms[0].kind='bath';s.rooms[0].area=v;assert.equal(estimate(s).invalid,true);}
 });
+
+test('compact reviews are visible, link to Facebook and do not invent reviews',()=>{
+ const block=html.match(/<section class="section" id="opinie"[\s\S]*?<\/section>/)[0];
+ assert.match(block,/class="review-summary"/);assert.match(block,/facebook\.com/);assert.doesNotMatch(block,/pexels|review-card|aggregateRating/);
+});
