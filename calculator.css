@@ -137,3 +137,17 @@
 
 /* Expand usable calculator width on phones without page overflow. */
 @media(max-width:760px){#kalkulator #c19Mount{margin-inline:-6px;width:calc(100% + 12px);max-width:none}#c19Mount .c20-shell{padding:7px;gap:8px}#c19Mount .c20-services{gap:7px}#c19Mount .c20-services button{min-height:48px}}
+
+/* Connected app-like selector, rather than independent shortcut tiles. */
+#c19Mount .c20-shell{padding:10px;gap:12px}
+#c19Mount :is(#c20Room,#c20Manual,#c20AreaBlock){gap:10px}
+#c19Mount .c20-services{gap:1px;grid-auto-rows:minmax(58px,auto);border:1px solid var(--line);border-radius:var(--tz-radius-control);overflow:hidden;background:var(--line)}
+#c19Mount .c20-services button{border:0;border-radius:0;min-height:58px;background:var(--card);gap:4px;font-size:13px;line-height:1.25;padding:6px 3px}
+#c19Mount .c20-services button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 15%,var(--card));color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+#c19Mount .c20-services .c19-icon{width:19px;height:19px}
+#c19Mount #c20AreaBlock{padding:10px 0 0;border-top:1px solid var(--line)}
+#c19Mount #c20Mode button{min-height:40px}
+#c19Mount #c20Property button{min-height:42px}
+#c19Mount .c20-display{padding:10px;gap:3px}
+#c19Mount #c19Total{font-size:clamp(24px,6.8vw,32px)}
+@media(min-width:761px){#c19Mount .c20-shell{padding:14px}}
