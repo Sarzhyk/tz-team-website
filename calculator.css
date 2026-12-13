@@ -211,3 +211,11 @@
 /* v20.17 — outline-only service tiles, matching the approved concept. */
 #c19Mount .c20-services button{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--line));box-shadow:none}
 #c19Mount .c20-services button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 8%,var(--card));border-color:var(--accent);box-shadow:none}
+
+
+/* v20.18 — smaller visual slider, retaining the existing touch target. */
+#c20Range::-webkit-slider-runnable-track{height:4.5px}
+#c20Range::-webkit-slider-thumb{width:16px;height:16px;margin-top:-5.75px}
+#c20Range::-moz-range-track{height:4.5px}
+#c20Range::-moz-range-progress{height:4.5px}
+#c20Range::-moz-range-thumb{width:13px;height:13px}
