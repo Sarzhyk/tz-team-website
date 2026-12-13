@@ -21,12 +21,12 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   await page.locator('#c19Inquiry').click();await page.locator('#leadDialog[open]').waitFor();await page.locator('#leadClose').click();
   await page.locator('[data-kind="tile"]').click();await page.locator('#c19Area').fill('10');
   assert.equal(await page.locator('#c19Total').textContent(),'1800 zł');
-  await page.locator('#c19Manual summary').click();await page.locator('#c19Search').fill('60×60');
-  await page.locator('[data-work="price2026-tile-02"]').click();await page.locator('#c19EditQty').fill('2');
+  await page.locator('#c19Manual').click();await page.locator('#c19Search').fill('60×60');
+  await page.locator('[data-work="price2026-tile-02"]').click();await page.locator('[data-catalog-qty="price2026-tile-02"]').fill('2');
   assert.equal(await page.locator('#c19Total').textContent(),'2180 zł');
-  await page.locator('#c19Basket summary').click();await page.locator('[data-remove="price2026-tile-01"]').click();
+  assert.equal(await page.locator('#c19Sheet[open]').count(),1);await page.locator('#c19Done').click();await page.locator('#c19Basket').click();await page.locator('[data-remove="price2026-tile-01"]').click();
   assert.equal(await page.locator('#c19Total').textContent(),'380 zł');
-  await page.reload();await page.locator('#c19Total').waitFor();assert.equal(await page.locator('#c19Total').textContent(),'380 zł');
+  await page.locator('#c19Done').click();assert.equal(await page.locator('#c19Sheet[open]').count(),0);await page.reload();await page.locator('#c19Total').waitFor();assert.equal(await page.locator('#c19Total').textContent(),'380 zł');
   await page.locator('#langTrigger').click();await page.locator('#ua').click();assert.equal(await page.locator('#c19Prompt').textContent(),'Що ремонтуємо?');
   assert.equal(await page.locator('#c19Mount').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
   assert.deepEqual(errors,[]);
