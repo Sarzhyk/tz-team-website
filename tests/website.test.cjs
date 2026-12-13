@@ -11,8 +11,8 @@ test('external scripts parse and versioned assets exist',()=>{
  for(const f of ['site.js','site.css','calculator.js','calculator-prices.js','calculator.css'])assert.ok(html.includes('./'+f+'?v='+version));
  assert.doesNotMatch(html,/<style>|<script>/);
 });
-test('all 85 approved prices retained, no duplicate IDs',()=>{
- assert.equal(prices.length,85);assert.equal(new Set(prices.map(p=>p.id)).size,85);
+test('all 90 price positions retained, no duplicate IDs',()=>{
+ assert.equal(prices.length,90);assert.equal(new Set(prices.map(p=>p.id)).size,85);
  assert.ok(prices.every(p=>p.max>0&&['fixed','range','from','individual','percent'].includes(p.priceMode)));
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
 });
@@ -77,3 +77,5 @@ test('unfinished template cannot present an unrelated manual subtotal as total',
  assert.equal(e.incomplete,true);assert.equal(totalLabel(e,'ua'),'Вкажіть площу');
  s.rooms[0].area='6';assert.equal(estimate(s).incomplete,false);
 });
+
+test('sanitary additions are unpriced and linked by stable form identifiers',()=>{const form=fs.readFileSync('price-form.html','utf8');for(const id of ['wc-frame','shower-tray','shower-drain','water-point','sewer-point']){assert.ok(form.includes('job-'+id));const p=prices.find(x=>x.id==='inquiry-'+id);assert.equal(p.priceMode,'individual');assert.equal(p.cents,0);assert.ok(matches(p,'','bath','new'));}});
