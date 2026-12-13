@@ -1929,3 +1929,9 @@ html[data-theme] #kontakt .contact-copy{min-width:0;overflow-wrap:anywhere}
  mask-image:linear-gradient(to bottom,#000 0%,#000 22%,rgba(0,0,0,.96) 36%,rgba(0,0,0,.82) 50%,rgba(0,0,0,.60) 64%,rgba(0,0,0,.34) 77%,rgba(0,0,0,.12) 89%,rgba(0,0,0,.025) 96%,transparent 100%)}
  html[data-theme=dark] .hero::before{opacity:.12}
 }
+
+/* v20.3 — hero actions align with the full content column. */
+html[data-theme] .hero .cta{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:none;margin-inline:auto;gap:var(--tz-card-gap);align-self:stretch;justify-self:stretch}
+html[data-theme] .hero .cta>.btn{width:100%;height:var(--tz-action-height);min-height:var(--tz-action-height);box-sizing:border-box;border-radius:var(--tz-radius-control);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;font-size:14px;font-weight:600;text-align:center;line-height:1.25}
+html[data-theme] .hero .cta>.btn>.ico{width:19px;height:19px;flex:0 0 19px}
+@media(min-width:761px){html[data-theme] .hero .cta{grid-template-columns:repeat(2,minmax(0,1fr))}}
