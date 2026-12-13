@@ -1970,3 +1970,13 @@ html[data-theme] #kalkulator #c19Mount .c20-shell{border:0;background:transparen
  html[data-theme] #kalkulator.c19-section{padding:9px}
 }
 @media(max-width:350px){html[data-theme] .tz-approach h2{font-size:21px}}
+
+
+/* v20.14 — align calculator heading with other sections; frame controls only. */
+html[data-theme] #kalkulator.c19-section{padding:0;border:0;border-radius:0;background:transparent;gap:0}
+html[data-theme] #kalkulator .c19-title{margin:0 0 12px;gap:8px;align-items:center}
+html[data-theme] #kalkulator .c19-title>div{min-width:0}
+html[data-theme] #kalkulator .c19-title h2::before{content:"";display:block;width:32px;height:2px;background:var(--accent);margin-bottom:var(--tz-space-2)}
+html[data-theme] #kalkulator #c19Mount .c20-shell{box-sizing:border-box;padding:var(--tz-card-padding);border:1px solid var(--line);border-radius:var(--tz-radius-card);background:var(--card)}
+html[data-theme=dark] #kalkulator #c19Mount .c20-shell{border-color:rgba(197,139,82,.32)}
+@media(max-width:760px){html[data-theme] #kalkulator #c19Mount .c20-shell{padding:9px}}
