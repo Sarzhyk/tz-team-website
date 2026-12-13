@@ -134,3 +134,6 @@
 #c19Mount .c20-area{gap:9px}
 #c19Mount .c20-groups{padding-bottom:8px}
 @media(min-width:761px){#c19Mount .c20-shell{padding:12px}}
+
+/* Expand usable calculator width on phones without page overflow. */
+@media(max-width:760px){#kalkulator #c19Mount{margin-inline:-6px;width:calc(100% + 12px);max-width:none}#c19Mount .c20-shell{padding:7px;gap:8px}#c19Mount .c20-services{gap:7px}#c19Mount .c20-services button{min-height:48px}}
