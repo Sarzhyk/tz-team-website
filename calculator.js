@@ -166,7 +166,7 @@ function mount(host,callbacks={}){
  }
  function render(){
   const r=active();
-  find('c20Mode').innerHTML=[['room',t('Pomieszczenia','За приміщенням')],['manual',t('Osobne prace','За видами робіт')]].map(([k,v])=>'<button type="button" data-mode="'+k+'" aria-pressed="'+(mode===k)+'">'+esc(v)+'</button>').join('');
+  find('c20Mode').innerHTML=[['room',t('Pomieszczenia','Приміщення')],['manual',t('Rodzaje prac','Види робіт')]].map(([k,v])=>'<button type="button" data-mode="'+k+'" aria-pressed="'+(mode===k)+'">'+esc(v)+'</button>').join('');
   find('c20Property').innerHTML=['new','old'].map(k=>'<button type="button" data-property="'+k+'" aria-pressed="'+(state().property===k)+'">'+esc(propertyLabels[k][lang])+'</button>').join('');
   find('c20Room').hidden=mode!=='room';find('c20Manual').hidden=mode==='room'&&!review;
   find('c19Services').innerHTML=Object.keys(quickLabels).map(k=>'<button type="button" data-kind="'+k+'" aria-pressed="'+(r.kind===k)+'">'+svg(serviceIcons[k])+esc(quickLabels[k][lang])+'</button>').join('');
