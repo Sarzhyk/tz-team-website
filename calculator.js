@@ -165,7 +165,7 @@ function mount(host,callbacks={}){
  }
 
  // A schematic axonometric preview driven by the real estimate state.
- let modelKey='',modelPulse='',fixtureKey='',openScope='',scopeRoom='';
+ let modelKey='',modelPulse='',fixtureKey='',fixtureShape='',openScope='',scopeRoom='',areaFrame=0;
  const previousQty=new Map();
  function drawModel(){
   const hostModel=find('c21Model'),r=active();
@@ -191,8 +191,8 @@ function mount(host,callbacks={}){
    return {s,ids,custom,on};
   });
   const fixtures=visualFixtures[r.kind]||[],visible=fixtures.filter(([id])=>valid&&q[id]>0).map(x=>x[1]);
-  const key=JSON.stringify([lang,r.id,r.kind,r.area,r.geometry,state().property,surfaces.map(x=>[x.on,x.custom]),visible,modelPulse]);
-  if(key===modelKey)return;modelKey=key;
+  const key=JSON.stringify([lang,r.id,r.kind,r.area,r.geometry,state().property,surfaces.map(x=>[x.on,x.custom]),visible]);
+  if(key===modelKey){modelPulse='';return;}modelKey=key;
   if(isWall||isFlat){drawMaterialSample(hostModel,r,valid,a,surfaces);modelPulse='';return;}
   const [fl,wa]=surfaces;
   const s=Math.min(300/(.866*(w+d+.3)),184/(h+.45*(w+d)+.2)),cx=170+(d-w)*.433*s,cy=24+h*s,th=.095;
@@ -254,11 +254,9 @@ function mount(host,callbacks={}){
   const textFor=x=>x.s==='floor'?t('Podłoga','Підлога'):t('Ściany','Стіни');
   const controls=surfaces.map(x=>'<button type="button" class="c21-surface-toggle" data-surface="'+x.s+'" aria-pressed="'+x.on+'" '+(r.kind&&!x.ids.length?'disabled':'')+'><span class="c21-indicator"></span>'+esc(textFor(x))+(x.custom?' · '+esc(t('własne','власні')):'')+'</button>').join('');
   hostModel.innerHTML='<div class="c21-scene"><div class="c21-model-head"><span>'+esc(t('MODEL POMIESZCZENIA','МОДЕЛЬ ПРИМІЩЕННЯ'))+'</span><b>'+(valid?esc(nf.format(a))+' m²':'— m²')+'</b></div><svg viewBox="0 0 340 238" role="img" aria-label="'+esc(t('Schemat pomieszczenia','Схема приміщення'))+'">'+out+'</svg><div class="c21-surface-controls">'+controls+'</div></div><small class="c21-model-hint">'+esc(!r.kind?t('Wybierz pomieszczenie lub powierzchnię','Оберіть приміщення або поверхню'):!valid?t('Podaj powierzchnię, aby zobaczyć zakres prac','Вкажіть площу, щоб побачити обсяг робіт'):surfaces.some(x=>x.custom)?t('Własne ilości edytuj w wykazie prac','Власні кількості редагуйте у переліку робіт'):t('Dotknij ściany lub podłogi, aby zmienić zakres','Натисніть на стіну чи підлогу, щоб змінити роботи'))+'</small>';
-  if(schematic&&valid){
-   const note=document.createElement('small');note.className='c21-scale-note';
-   note.textContent=t('Wymiary: ','Розміри: ')+nf.format(actualW)+' × '+nf.format(actualD)+' m · '+t('schemat poglądowy, nie w skali','умовна схема, не в масштабі');
-   hostModel.querySelector('.c21-scene').append(note);
-  }
+  const note=document.createElement('small');note.className='c21-scale-note c26-stable-note';
+  note.textContent=schematic&&valid?t('Schemat poglądowy, nie w skali','Умовна схема, не в масштабі')+' · '+nf.format(actualW)+' × '+nf.format(actualD)+' m':'';
+  hostModel.querySelector('.c21-scene').append(note);
   modelPulse='';
  }
  find('c21Model').addEventListener('click',e=>{
@@ -452,7 +450,7 @@ function mount(host,callbacks={}){
  }
  function renderFixtures(){
   const el=find('c22Fixtures'),r=active(),items=visualFixtures[r.kind]||[],a=parse(r.area),valid=a>=1&&a<=500,q=quantities(r,state().property),base=buildTemplateQuantities(r.kind,a,state().property,r.geometry);
-  el.hidden=mode!=='room'||!r.kind;if(el.hidden){fixtureKey='';openScope='';scopeRoom='';return;}
+  el.hidden=mode!=='room'||!r.kind;if(el.hidden){fixtureKey='';fixtureShape='';openScope='';scopeRoom='';return;}
   if(scopeRoom!==r.id+':'+r.kind){scopeRoom=r.id+':'+r.kind;openScope='';}
   const fixtureIds=new Set(items.map(x=>x[0]));
   const finish=publicPrices.filter(p=>!fixtureIds.has(p.id)&&(!p.oldOnly||state().property==='old')&&(own(base,p.id)||own(r.overrides,p.id))).map(p=>[p.id,'',p.pl,p.uk]);
@@ -463,12 +461,31 @@ function mount(host,callbacks={}){
    ['extras',t('Dodatkowe prace','Додаткові роботи'),t('Instalacje i przygotowanie','Мережі та підготовка'),'lamp',items.filter(x=>['hydro','light','socket'].includes(x[1]))]
   ].filter(g=>g[4].length||g[0]==='finish');
   const key=JSON.stringify([lang,r.id,r.kind,valid,openScope,groups.map(g=>g[4].map(([id])=>[id,q[id]||0,r.overrides[id]]))]);if(key===fixtureKey)return;fixtureKey=key;
+  const summaryFor=(chosen,empty)=>chosen.length?chosen.slice(0,2).map(x=>t(x[2],x[3])).join(' · ')+(chosen.length>2?' +'+(chosen.length-2):''):empty;
+  const optionCaption=(p,on)=> (p.priceMode==='individual'?t('Do wyceny','За запитом'):rate(p))+(on?' · '+nf.format(q[p.id])+' '+unit(p):'');
+  const shape=JSON.stringify([lang,r.id,r.kind,groups.map(g=>[g[0],g[4].map(x=>x[0])])]);
+  if(shape===fixtureShape){
+   for(const [group,title,empty,icon,entries] of groups){
+    const head=el.querySelector('[data-scope="'+group+'"]'),body=el.querySelector('#c25-'+group),chosen=entries.filter(([id])=>q[id]>0);
+    head.setAttribute('aria-expanded',String(openScope===group));body.hidden=openScope!==group;
+    head.querySelector('.c25-summary small').textContent=summaryFor(chosen,empty);
+    head.querySelector('.c25-counter').textContent=chosen.length+'/'+entries.length;
+    for(const [id,v] of entries){
+     const p=byId.get(id),on=q[id]>0,b=body.querySelector('['+(v?'data-fixture':'data-finish')+'="'+id+'"]');
+     b.setAttribute('aria-pressed',String(on));b.disabled=!valid||own(r.overrides,id)&&!validQuantity(p,r.overrides[id]);
+     b.querySelector('.c22-copy small').textContent=optionCaption(p,on);
+     b.querySelector('.c22-check').textContent=on?'✓':'';
+    }
+   }
+   return;
+  }
+  fixtureShape=shape;
   el.innerHTML=groups.map(([group,title,empty,icon,entries])=>{
    const chosen=entries.filter(([id])=>q[id]>0),expanded=openScope===group;
-   const summary=chosen.length?chosen.map(x=>t(x[2],x[3])).join(' · '):empty;
+   const summary=summaryFor(chosen,empty);
    const options=entries.map(([id,v,pl,ua])=>{
     const p=byId.get(id),on=q[id]>0,custom=own(r.overrides,id)&&!validQuantity(p,r.overrides[id]);
-    return '<button type="button" class="c22-option" '+(v?'data-fixture':'data-finish')+'="'+id+'" aria-pressed="'+on+'" '+(!valid||custom?'disabled':'')+' title="'+esc(name(p))+'"><span class="c22-copy"><strong>'+esc(t(pl,ua))+'</strong><small>'+esc(p.priceMode==='individual'?t('Do wyceny','За запитом'):rate(p))+(on?' · '+esc(nf.format(q[id])+' '+unit(p)):'')+'</small></span><span class="c22-check" aria-hidden="true">'+(on?'✓':'')+'</span></button>';
+    return '<button type="button" class="c22-option" '+(v?'data-fixture':'data-finish')+'="'+id+'" aria-pressed="'+on+'" '+(!valid||custom?'disabled':'')+' title="'+esc(name(p))+'"><span class="c22-copy"><strong>'+esc(t(pl,ua))+'</strong><small>'+esc(optionCaption(p,on))+'</small></span><span class="c22-check" aria-hidden="true">'+(on?'✓':'')+'</span></button>';
    }).join('');
    return '<section class="c25-group"><button type="button" class="c25-group-head" data-scope="'+group+'" aria-expanded="'+expanded+'" aria-controls="c25-'+group+'"><span class="c25-symbol">'+svg(icon)+'</span><span class="c25-summary"><strong>'+esc(title)+'</strong><small>'+esc(summary)+'</small></span><span class="c25-counter">'+chosen.length+'/'+entries.length+'</span><span class="c25-chevron" aria-hidden="true"></span></button><div id="c25-'+group+'" class="c25-group-body" '+(!expanded?'hidden':'')+'><div class="c22-grid">'+(options||'<small class="c22-hint">'+esc(t('Podaj powierzchnię, aby wybrać prace.','Вкажіть площу, щоб обрати роботи.'))+'</small>')+'</div>'+(group==='finish'?'<button type="button" class="c25-detail" data-detail="1">'+esc(t('Edytuj ilości prac','Редагувати обсяги робіт'))+'</button>':'')+'<button type="button" class="c25-done" data-scope-done="'+group+'">'+esc(t('Gotowe','Готово'))+' ✓</button></div></section>';
   }).join('')+'<small class="c22-hint">'+esc(t('Wizualizacja poglądowa. Ceny za robociznę, bez materiałów i wyposażenia.','Умовна візуалізація. Ціни за роботи, без матеріалів та обладнання.'))+'</small>';
@@ -509,7 +526,7 @@ function mount(host,callbacks={}){
   find('c20AddRoom').hidden=!r.kind||!r.area||e.invalid||e.incomplete||state().rooms.length>=100;
   const ready=!e.invalid&&!e.incomplete&&e.rows.length>0;find('c19Inquiry').disabled=!ready;find('c19Messenger').disabled=!ready;host.querySelector('.c25-bottom').classList.toggle('c25-ready',ready);
   const badArea=r.area!==''&&!(parse(r.area)>=1&&parse(r.area)<=500);find('c19Area').setAttribute('aria-invalid',String(badArea));find('c20AreaHint').hidden=!badArea&&!(r.kind&&r.area==='');find('c20AreaHint').textContent=badArea?t('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):r.kind&&r.area===''?t('Podaj powierzchnię pomieszczenia.','Вкажіть площу приміщення.'):'';
-  drawModel();renderFixtures();
+  if(!areaFrame)drawModel();renderFixtures();
  }
  function catalog(){
   const r=active(),q=quantities(r,state().property);
@@ -527,6 +544,7 @@ function mount(host,callbacks={}){
   find('c20Groups').hidden=mode==='room';find('c20Search').hidden=mode==='room';find('c20Selected').hidden=mode==='room';
  }
  function render(){
+  if(areaFrame){cancelAnimationFrame(areaFrame);areaFrame=0;}
   const r=active();
   find('c20Mode').innerHTML=[['room',t('Pomieszczenia','Приміщення')],['manual',t('Rodzaje prac','Види робіт')]].map(([k,v])=>'<button type="button" data-mode="'+k+'" aria-pressed="'+(mode===k)+'">'+esc(v)+'</button>').join('');
   find('c20Property').innerHTML=['new','old'].map(k=>'<button type="button" data-property="'+k+'" aria-pressed="'+(state().property===k)+'">'+esc(propertyLabels[k][lang])+'</button>').join('');
@@ -544,7 +562,10 @@ function mount(host,callbacks={}){
  function area(v){active().area=v;active().geometry=null;change();refresh();if(review)catalog();}
  function syncRange(v){const el=find('c20Range'),n=Math.max(0,Math.min(50,parse(v)||0));el.value=n;el.style.setProperty('--progress',(n/50*100)+'%');}
  find('c19Area').oninput=e=>{syncRange(e.target.value);area(e.target.value);};
- find('c20Range').oninput=e=>{const v=e.target.value==='0'?'':e.target.value;find('c19Area').value=v;syncRange(v);area(v);};
+ find('c20Range').oninput=e=>{const v=e.target.value==='0'?'':e.target.value;find('c19Area').value=v;syncRange(v);
+ if(!areaFrame)areaFrame=requestAnimationFrame(()=>{areaFrame=0;drawModel();});
+ area(v);
+ };
  find('c20Search').oninput=e=>{query=e.target.value;selected=false;catalog();refresh();};
  host.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[inputmode="decimal"],input[inputmode="numeric"]')&&!e.isComposing){e.preventDefault();e.target.blur();}});
  find('c20Catalog').oninput=e=>{const input=e.target.closest('[data-qty]');if(!input)return;const p=byId.get(input.dataset.qty);active().overrides[p.id]=input.value===''?'0':input.value;input.setAttribute('aria-invalid',String(input.value!==''&&!validQuantity(p,input.value)));change();refresh();};
