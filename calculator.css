@@ -83,3 +83,12 @@
 #c20RoomActions:has(button[hidden]){grid-template-columns:1fr}
 #c20RoomActions:has(button[hidden]):not(:has(button:not([hidden]))){display:none}
 #c19Mount .c20-line:has(#c20Count:empty):has(#c20Reset[hidden]){display:none}
+
+#c19Mount .c20-reset{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:var(--tz-radius-control);background:transparent;color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+#c19Mount .c20-reset .c19-icon{width:16px;height:16px;color:inherit}
+#c19Mount .c20-reset:hover,#c19Mount .c20-reset:focus-visible{color:var(--accent);border-color:var(--accent)}
+
+/* Compact mode switch, distinct from property controls. */
+#c19Mount #c20Mode{padding:3px;gap:3px;border:1px solid var(--line);border-radius:var(--tz-radius-control);background:color-mix(in srgb,var(--ink) 3%,var(--card));}
+#c19Mount #c20Mode button{height:36px;min-height:36px;border:0;border-radius:calc(var(--tz-radius-control) - 4px);font-size:13px;font-weight:500;background:transparent;}
+#c19Mount #c20Mode button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 16%,var(--card));color:var(--accent);font-weight:650;}

@@ -77,3 +77,26 @@ test('unfinished template cannot present an unrelated manual subtotal as total',
  assert.equal(e.incomplete,true);assert.equal(totalLabel(e,'ua'),'Вкажіть площу');
  s.rooms[0].area='6';assert.equal(estimate(s).incomplete,false);
 });
+
+test('exhaustive catalog arithmetic: every rate, property, valid quantity and boundary',()=>{
+ for(const p of prices)for(const property of ['new','old'])for(const n of [0,1,2,p.max,p.integer?3:1.25]){
+ const rows=calc.priceRows(prices,{[p.id]:n},property);
+ if(!n||(p.oldOnly&&property==='new')){assert.equal(rows.length,0,p.id);continue;}
+ assert.equal(rows.length,1,p.id);
+ const r=rows[0],lo=['individual','percent'].includes(p.priceMode)?null:Math.round(p.cents*n);
+ assert.equal(r.lo,lo,p.id);
+ assert.equal(r.hi,lo===null||p.priceMode==='from'?null:p.priceMode==='range'?Math.round(p.maxCents*n):lo,p.id);
+ }
+});
+test('template matrix and persistence preserve results across all six types and both property modes',()=>{
+ for(const kind of ['bath','room','kitchen','tile','walls','floor'])for(const property of ['new','old'])for(const area of [1,1.25,6,10,25,50,100,250,500]){
+ const s=fresh();s.property=property;s.rooms[0].kind=kind;s.rooms[0].area=String(area);
+ const e=estimate(s);assert.equal(e.invalid,false,kind+' '+area);assert.ok(e.summary.lo>0);assert.ok(e.summary.hi===null||e.summary.hi>=e.summary.lo);assert.deepEqual(estimate(restore(JSON.parse(JSON.stringify(s)))).summary,e.summary);
+ }
+});
+test('invalid quantities and areas cannot produce actionable estimates',()=>{
+ for(const p of prices){if(p.priceMode==='percent')continue;for(const v of ['-1','abc','Infinity','1e3',String(p.max+1)]){
+ const s=fresh();s.property='old';s.rooms[0].overrides[p.id]=v;assert.equal(estimate(s).invalid,true,p.id+' '+v);
+ }}
+ for(const v of ['0','-1','500.01','abc','Infinity']){const s=fresh();s.rooms[0].kind='bath';s.rooms[0].area=v;assert.equal(estimate(s).invalid,true);}
+});
