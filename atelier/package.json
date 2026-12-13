@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "three": "^0.187.0"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "npm run check && npm run build && node test.cjs",
+    "check": "esbuild checks.js --bundle --platform=node --outfile=node_modules/.cache/checks.cjs && node node_modules/.cache/checks.cjs"
+  }
+}

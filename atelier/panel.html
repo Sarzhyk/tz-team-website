@@ -1,0 +1,43 @@
+<div class="workspace">
+  <section class="selector">
+    <div id="modes"></div>
+    <div id="property"></div>
+    <div class="row" id="rooms"></div>
+    <div id="kinds"></div>
+    <div id="fixtures"></div>
+    <div class="row" id="tools"></div>
+  </section>
+  <section class="studio">
+    <div id="stage">
+      <canvas></canvas>
+      <div id="dims"></div>
+      <div id="caption"></div>
+      <div id="hint"></div>
+      <button id="resetView"></button><button id="expand"></button>
+    </div>
+    <div id="surfaces"></div>
+  </section>
+  <section class="controls">
+    <div id="measure">
+      <div class="row">
+        <button id="size"></button>
+        <label class="number"
+          ><input id="area" inputmode="decimal" maxlength="12" /><span
+            >m²</span
+          ></label
+        >
+      </div>
+      <input type="range" min="1" step=".1" max="50" />
+    </div>
+    <button id="total"></button>
+    <slot></slot>
+  </section>
+</div>
+<dialog>
+  <div class="row">
+    <h2></h2>
+    <button id="close">×</button>
+  </div>
+  <section id="body"></section>
+</dialog>
+<output hidden></output>
