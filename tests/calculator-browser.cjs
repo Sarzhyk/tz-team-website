@@ -16,7 +16,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   await page.locator('#c19Services button').first().waitFor();
   await page.evaluate(()=>{document.getElementById('cookieBanner').hidden=true;});
   assert.equal(await page.locator('#c19Services button').count(),6);
-  assert.ok(await page.locator('#c20Range').isVisible());assert.ok(await page.locator('.c19-title > svg').isVisible());assert.ok(await page.locator('#c19Services button svg').first().isVisible());
+  assert.ok(await page.locator('#c20Range').isVisible());assert.deepEqual(await page.locator('.calculator-heading-icon').evaluate(el=>{const a=getComputedStyle(el),b=getComputedStyle(document.querySelector('#kontakt .contact-heading-icon'));return ['width','height','backgroundColor','borderRadius','color'].map(k=>a[k]===b[k]);}),[true,true,true,true,true]);assert.ok(await page.locator('.c19-title > .calculator-heading-icon svg').isVisible());assert.ok(await page.locator('#c19Services button svg').first().isVisible());
   await page.locator('#c20Range').fill('7');assert.equal(await page.locator('#c19Area').inputValue(),'7');assert.ok(await page.locator('#c19Inquiry').isDisabled());
   await page.locator('[data-kind="bath"]').click();assert.equal(await page.locator('#c19Area').inputValue(),'7');
   page.once('dialog',d=>d.accept());await page.locator('#c20Reset').click();assert.ok(await page.locator('#c20Range').isVisible());assert.equal(await page.locator('#c19Area').inputValue(),'');
