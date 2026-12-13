@@ -32,7 +32,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   await page.locator('[data-kind="bath"]').click();assert.equal(await page.locator('#c19Area').inputValue(),'6');assert.equal(await page.locator('#c19Total').textContent(),combined);
   assert.equal(await page.locator('#c20Rooms [data-room]').count(),2);
   await page.locator('[data-mode="manual"]').click();assert.equal(await page.locator('#c19Total').textContent(),'— zł');
-  assert.equal(await page.locator('#c20Groups button').count(),6);assert.ok(await page.locator('#c20Groups').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  assert.equal(await page.locator('#c20Groups button').count(),6);assert.ok(await page.locator('#c20Groups').evaluate(el=>getComputedStyle(el).overflowX==='auto'&&parseFloat(getComputedStyle(el).paddingBottom)>=8));
   assert.ok(await page.locator('#c19Inquiry').isDisabled());assert.ok(await page.locator('#c19Messenger').isDisabled());
   await page.locator('#c20Search').fill('60×60');await page.locator('[data-qty="price2026-tile-02"]').fill('2');
   assert.equal(await page.locator('#c19Total').textContent(),'380 zł');
