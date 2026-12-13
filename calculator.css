@@ -12,9 +12,9 @@
 #c19Mount button{cursor:pointer;touch-action:manipulation}
 #c19Mount button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .c20-shell{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);max-width:740px;margin:auto;min-width:0}
-.c20-display{display:grid;gap:4px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--accent) 5%,var(--card));border:1px solid var(--line)}
+.c20-display{display:grid;gap:3px;padding:10px 12px;text-align:center;border-radius:14px;background:color-mix(in srgb,var(--accent) 5%,var(--card));border:1px solid var(--line)}
 .c20-display span,.c20-display small,.c20-line small{font-size:12px;color:var(--muted);line-height:1.4}
-#c19Total{font-size:clamp(24px,7vw,36px);font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.2;overflow-wrap:anywhere}
+#c19Total{font-size:clamp(23px,6.4vw,32px);font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.2;overflow-wrap:anywhere}
 .c20-segment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:3px;border-radius:12px;background:var(--bg)}
 #c19Mount .c20-segment button{min-height:42px;border:0;background:transparent;border-radius:8px;padding:6px 4px;font-size:12px;color:var(--muted);line-height:1.25}
 #c19Mount .c20-segment button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 15%,var(--card));color:var(--accent);font-weight:650}
@@ -70,3 +70,7 @@
 @media(max-width:360px){.c20-shell{padding:10px;gap:9px}.c20-row{grid-template-columns:minmax(0,1fr) 88px}}
 
 #c19Mount .c20-contact button:disabled{opacity:.42;cursor:not-allowed}
+
+.c20-display-head{display:flex;align-items:center;justify-content:center;gap:4px}
+#c19Mount #c20Info{display:inline-grid;place-items:center;width:32px;height:32px;border:0;background:transparent;color:var(--muted);font-size:19px;line-height:1;padding:0}
+#c20Explanation{font-size:12px;line-height:1.5;color:var(--muted);margin:5px 0 0;padding-top:8px;border-top:1px solid var(--line);text-align:left}
