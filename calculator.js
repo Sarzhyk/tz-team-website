@@ -11,7 +11,7 @@ const groups=[['walls','Ściany i sufity','Стіни та стелі','paint',[
 const propertyLabels={new:{pl:'Stan deweloperski',ua:'Новобудова'},old:{pl:'Rynek wtórny',ua:'Вторинне житло'}};
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const parse=v=>{const s=String(v??'').trim().replace(',','.');return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)&&Number.isFinite(Number(s))?Number(s):NaN;};
-const newRoom=id=>({id:String(id),kind:'',area:'',geometry:null,overrides:{}});
+const newRoom=id=>({id:String(id),kind:'',area:'',geometry:null,overrides:{},surfaceOff:{}});
 const fresh=()=>({version:1,property:'new',active:'1',serial:1,rooms:[newRoom(1)]});
 const normal=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/[’'ʼ]/g,'');
 const validQuantity=(p,v)=>{const n=parse(v);return Number.isFinite(n)&&n>=0&&n<=p.max&&(!p.integer||Number.isInteger(n));};
@@ -61,8 +61,29 @@ function buildTemplateQuantities(kind,area,property,geometry=null){
  return q;
 }
 
+
+function surfaceIds(kind,surface){
+ const tile=['price2026-tile-01','price2026-tile-10'];
+ const floor=['price2026-floor-01','price2026-floor-07','price2026-skirting-01'];
+ const wall=['price2026-putty-01','price2026-putty-03','price2026-painting-01','price2026-painting-04'];
+ if(kind==='bath')return tile;
+ if(surface==='floor')return kind==='room'||kind==='floor'?floor:kind==='kitchen'||kind==='tile'?tile:[];
+ return ['room','kitchen','walls'].includes(kind)?wall:[];
+}
+function applySurfaceChoices(room,base,area){
+ const off=room.surfaceOff||{};
+ if(room.kind==='bath'){
+  for(const id of surfaceIds('bath','floor')){
+   if(!base[id])continue;
+   const floor=Math.min(area,base[id]),wall=Math.max(0,base[id]-floor);
+   base[id]=roundQty((off.floor?0:floor)+(off.wall?0:wall));
+  }
+ }else for(const s of ['floor','wall'])if(off[s])for(const id of surfaceIds(room.kind,s))if(own(base,id))base[id]=0;
+}
+
 function quantities(room,property){
  const area=parse(room.area),base=buildTemplateQuantities(room.kind,area,property,room.geometry);
+ applySurfaceChoices(room,base,area);
  for(const [id,value] of Object.entries(room.overrides)){const p=byId.get(id);if(!p)continue;base[id]=validQuantity(p,value)?parse(value):0;}
  return base;
 }
@@ -79,7 +100,7 @@ function cleanRoom(d,id){
  const kind=own(quickLabels,d?.kind)?d.kind:'',area=typeof d?.area==='string'&&d.area.length<=20?d.area:'';
  const overrides={};for(const [key,value] of Object.entries(d?.overrides||{})){const p=byId.get(key);if(p&&typeof value==='string'&&value.length<=20)overrides[key]=value;}
  const g=d?.geometry,geom=g&&Number.isFinite(g.floor)&&Number.isFinite(g.perimeter)&&g.floor>0&&g.perimeter>0?{floor:g.floor,perimeter:g.perimeter}:null;
- return {id,kind,area,geometry:geom,overrides};
+ return {id,kind,area,geometry:geom,overrides,surfaceOff:{floor:d?.surfaceOff?.floor===true,wall:d?.surfaceOff?.wall===true}};
 }
 function restore(value){
  if(!value||value.version!==1||!Array.isArray(value.rooms)||!value.rooms.length)return fresh();
@@ -127,7 +148,7 @@ function mount(host,callbacks={}){
  const unit=p=>lang==='ua'?unitUA[p.unit]||p.unit:p.unit;
  const rate=p=>p.priceMode==='individual'?t('Wycena indywidualna','Індивідуальна ціна'):p.priceMode==='percent'?'+'+p.percent+'%':amountText(p.cents,p.priceMode==='range'?p.maxCents:p.priceMode==='from'?null:p.cents,lang)+' / '+unit(p);
  const find=id=>host.querySelector('#'+id);
- host.innerHTML='<div class="c20-shell"><div id="c20Mode" class="c20-segment"></div><div id="c20Property" class="c20-segment c20-property"></div><div id="c20Rooms" class="c20-rooms" hidden></div><section id="c20Room"><div id="c19Services" class="c20-services"></div><div id="c20AreaBlock" hidden><label for="c19Area" id="c20AreaLabel"></label><div class="c20-area"><input id="c20Range" type="range" min="0" max="50" step="1"><label class="c20-number"><input id="c19Area" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m²</span></label></div><button id="c20MeasureToggle" type="button" aria-expanded="false" aria-controls="c20Measure"></button><div id="c20Measure" hidden><div class="c20-measure-grid"><label><span id="c20LengthLabel"></span><span class="c20-number"><input id="c20Length" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m</span></span></label><label><span id="c20WidthLabel"></span><span class="c20-number"><input id="c20Width" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m</span></span></label></div><button id="c20MeasureApply" type="button"></button><small id="c20MeasureError" role="status" hidden></small></div><small id="c20AreaHint" hidden></small><div id="c20RoomActions" class="c20-line"><button id="c20Review" type="button" class="c20-link"></button><button id="c20AddRoom" type="button" class="c20-link"></button></div></div></section><section id="c20Manual" hidden><input id="c20Search" type="search" autocomplete="off"><div id="c20Groups" class="c20-groups"></div><div class="c20-line"><strong id="c20CatalogTitle"></strong><button id="c20Selected" class="c20-link" type="button"></button></div><div id="c20Catalog" class="c20-catalog" tabindex="0"></div></section><div class="c20-line"><small id="c20Count"></small><button id="c20Reset" type="button" class="c20-reset" hidden></button></div><div class="c20-display"><div class="c20-display-head"><span id="c20TotalLabel"></span><button id="c20Info" type="button" aria-expanded="false" aria-controls="c20Explanation">ⓘ</button></div><strong id="c19Total" aria-live="polite">— zł</strong><small id="c20Note" hidden></small><div id="c20Explanation" hidden><p id="c20ExplanationText"></p><p id="c20Assumptions" hidden></p></div></div><div class="c20-contact"><button id="c19Inquiry" class="c20-primary" type="button"></button><button id="c19Messenger" class="c20-messenger" type="button">Messenger</button></div><p id="c20Status" role="status"></p></div>';
+ host.innerHTML='<div class="c20-shell"><div id="c20Mode" class="c20-segment"></div><div id="c20Property" class="c20-segment c20-property"></div><div id="c20Rooms" class="c20-rooms" hidden></div><section id="c20Room"><div id="c19Services" class="c20-services"></div><div id="c21Model" class="c21-model"></div><div id="c20AreaBlock" hidden><label for="c19Area" id="c20AreaLabel"></label><div class="c20-area"><input id="c20Range" type="range" min="0" max="50" step="1"><label class="c20-number"><input id="c19Area" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m²</span></label></div><button id="c20MeasureToggle" type="button" aria-expanded="false" aria-controls="c20Measure"></button><div id="c20Measure" hidden><div class="c20-measure-grid"><label><span id="c20LengthLabel"></span><span class="c20-number"><input id="c20Length" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m</span></span></label><label><span id="c20WidthLabel"></span><span class="c20-number"><input id="c20Width" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0"><span>m</span></span></label></div><button id="c20MeasureApply" type="button"></button><small id="c20MeasureError" role="status" hidden></small></div><small id="c20AreaHint" hidden></small><div id="c20RoomActions" class="c20-line"><button id="c20Review" type="button" class="c20-link"></button><button id="c20AddRoom" type="button" class="c20-link"></button></div></div></section><section id="c20Manual" hidden><input id="c20Search" type="search" autocomplete="off"><div id="c20Groups" class="c20-groups"></div><div class="c20-line"><strong id="c20CatalogTitle"></strong><button id="c20Selected" class="c20-link" type="button"></button></div><div id="c20Catalog" class="c20-catalog" tabindex="0"></div></section><div class="c20-line"><small id="c20Count"></small><button id="c20Reset" type="button" class="c20-reset" hidden></button></div><div class="c20-display"><div class="c20-display-head"><span id="c20TotalLabel"></span><button id="c20Info" type="button" aria-expanded="false" aria-controls="c20Explanation">ⓘ</button></div><strong id="c19Total" aria-live="polite">— zł</strong><small id="c20Note" hidden></small><div id="c20Explanation" hidden><p id="c20ExplanationText"></p><p id="c20Assumptions" hidden></p></div></div><div class="c20-contact"><button id="c19Inquiry" class="c20-primary" type="button"></button><button id="c19Messenger" class="c20-messenger" type="button">Messenger</button></div><p id="c20Status" role="status"></p></div>';
  function save(){try{localStorage.setItem(key,JSON.stringify({mode,...states}));}catch(e){}}
  function change(){save();callbacks.onChange?.(current());}
  function caption(e){return e.invalid||e.incomplete||!e.rows.length?'— zł':totalLabel(e,lang);}
@@ -135,6 +156,97 @@ function mount(host,callbacks={}){
   const rows=e.rooms.filter(({room,rows})=>room.kind||rows.length).flatMap(({room,rows})=>[label(room)+(room.area?' · '+room.area+' m²':''),...(!e.invalid?rows:[]).map(r=>r.pl+': '+(r.lo===null?'Do indywidualnej wyceny':amountText(r.lo,r.hi,'pl')))]);
   return {total:e.invalid||e.incomplete?'—':caption(e),scope:propertyLabels[state().property][lang],rows:e.invalid?[]:e.rows,msg:['Dzień dobry, proszę o wycenę remontu.','Rodzaj inwestycji: '+propertyLabels[state().property].pl,...rows,...(!e.invalid&&!e.incomplete&&e.summary.count?['Orientacyjny koszt wybranych prac: '+totalLabel(e,'pl')]:[]),...(e.summary.pending?['Pozycje bez ustalonej ceny nie są wliczone.']:[]),'Bez kosztów materiałów.'].join('\n')};
  }
+
+ // A schematic axonometric preview driven by the real estimate state.
+ let modelKey='',modelPulse='';
+ function drawModel(){
+  const hostModel=find('c21Model'),r=active();
+  hostModel.hidden=mode!=='room';if(hostModel.hidden)return;
+  const valid=parse(r.area)>=1&&parse(r.area)<=500, a=valid?parse(r.area):9;
+  const isWall=r.kind==='walls',isFlat=['tile','floor'].includes(r.kind);
+  let w=Math.sqrt(a),d=w,h=2.5;
+  if(isWall){w=a/h;d=Math.min(2,w*.65);}
+  else if(r.geometry&&valid){const half=r.geometry.perimeter/2,disc=Math.max(0,half*half-4*a);w=(half+Math.sqrt(disc))/2;d=a/w;}
+  const q=quantities(r,state().property);
+  const surfaces=['floor','wall'].map(s=>{
+   const ids=surfaceIds(r.kind,s);
+   const custom=ids.some(id=>own(r.overrides,id));
+   const on=valid&&ids.length>0&&(custom?ids.some(id=>q[id]>0):!r.surfaceOff?.[s]);
+   return {s,ids,custom,on};
+  });
+  const key=JSON.stringify([lang,r.kind,r.area,r.geometry,state().property,surfaces.map(x=>[x.on,x.custom]),modelPulse]);
+  if(key===modelKey)return;modelKey=key;
+  const [fl,wa]=surfaces;
+  const s=Math.min(255/(.866*(w+d+.3)),145/(h+.5*(w+d)+.2)),cx=170+(d-w)*.433*s,cy=23+h*s,th=.13;
+  const P=(x,y,z)=>[cx+(x-z)*.866*s,cy+(x+z)*.5*s-y*s];
+  const p=xyz=>P(...xyz).map(v=>v.toFixed(2)).join(',');
+  const poly=(pts,fill,stroke='none',extra='')=>'<polygon points="'+pts.map(p).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".55" stroke-linejoin="round" '+extra+'/>';
+  const line=(a,b,color,op=.7)=>'<line x1="'+P(...a)[0]+'" y1="'+P(...a)[1]+'" x2="'+P(...b)[0]+'" y2="'+P(...b)[1]+'" stroke="'+color+'" stroke-opacity="'+op+'" stroke-width=".65"/>';
+  const txt=(x,y,label,fill='#cbb9a4')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="10" text-anchor="middle">'+esc(label)+'</text>';
+  let out='<defs><linearGradient id="c21WallA" x2="1" y2="1"><stop stop-color="#a49b8c"/><stop offset="1" stop-color="#6b645b"/></linearGradient><linearGradient id="c21WallB" x2="0" y2="1"><stop stop-color="#b7ad9e"/><stop offset="1" stop-color="#8d8374"/></linearGradient><linearGradient id="c21Slab" x2="1" y2="1"><stop stop-color="#8b8173"/><stop offset="1" stop-color="#565049"/></linearGradient><radialGradient id="c21Shadow"><stop stop-color="#080706" stop-opacity=".64"/><stop offset="1" stop-color="#080706" stop-opacity="0"/></radialGradient></defs>';
+  out+='<ellipse cx="170" cy="167" rx="145" ry="25" fill="url(#c21Shadow)"/>';
+  out+=poly([[0,0,d],[w,0,d],[w,-.17,d],[0,-.17,d]],'#62554a','#a19079');
+  out+=poly([[w,0,0],[w,0,d],[w,-.17,d],[w,-.17,0]],'#423a32','#8c7c67');
+  out+=poly([[-th,0,d],[0,0,d],[0,h,d],[-th,h,d]],'#8e806d','#bba98e');
+  out+=poly([[w,0,0],[w,0,-th],[w,h,-th],[w,h,0]],'#807262','#b5a38b');
+  out+=poly([[-th,h,d],[0,h,d],[0,h,0],[-th,h,-th]],'#dccbb1','#efddc3');
+  out+=poly([[-th,h,-th],[w,h,-th],[w,h,0],[0,h,0]],'#e0d0b8','#ebd9bf');
+  const hit=s=>'class="c21-hit" data-surface="'+s+'"';
+  out+=poly([[0,0,0],[0,0,d],[0,h,d],[0,h,0]],'url(#c21WallA)','#c3b39d',hit('wall'));
+  out+=poly([[0,0,0],[w,0,0],[w,h,0],[0,h,0]],'url(#c21WallB)','#c3b39d',hit('wall'));
+  out+=poly([[0,0,0],[w,0,0],[w,0,d],[0,0,d]],'url(#c21Slab)','#a99983',hit('floor'));
+  const tiledWall=r.kind==='bath',wood=['room','floor'].includes(r.kind);
+  const group=(surface)=>'<g pointer-events="none" class="'+(modelPulse===surface?'c21-reveal':'')+'">';
+  if(wa.on){
+   out+=group('wall');
+   if(tiledWall){
+    const ny=5,nx=Math.min(22,Math.ceil(w/.60)),nz=Math.min(22,Math.ceil(d/.60));
+    for(let j=0;j<ny;j++){
+     for(let i=0;i<nx;i++){const x=i*w/nx,X=(i+1)*w/nx,y=j*h/ny,Y=(j+1)*h/ny,g=.009;out+=poly([[x+g,y+g,0],[X-g,y+g,0],[X-g,Y-g,0],[x+g,Y-g,0]],['#d9c9b1','#dfd1bd','#cdbba1'][(i+2*j)%3],'#aa9985','style="--delay:'+Math.min(280,(i+j)*24)+'ms"');}
+     for(let i=0;i<nz;i++){const z=i*d/nz,Z=(i+1)*d/nz,y=j*h/ny,Y=(j+1)*h/ny,g=.009;out+=poly([[0,y+g,z+g],[0,y+g,Z-g],[0,Y-g,Z-g],[0,Y-g,z+g]],['#bcaa92','#c9b79e','#c3b09a'][(i+2*j)%3],'#98866f','style="--delay:'+Math.min(280,(i+j)*24)+'ms"');}
+    }
+   }else{
+    out+=poly([[0,0,0],[0,0,d],[0,h,d],[0,h,0]],'#bfb1a0');
+    out+=poly([[0,0,0],[w,0,0],[w,h,0],[0,h,0]],'#e0d5c5');
+   }
+   out+='</g>';
+  }
+  if(fl.on){
+   out+=group('floor');
+   const nx=Math.min(30,Math.ceil(w/(wood?.20:.60))),nz=Math.min(25,Math.ceil(d/(wood?1.2:.60)));
+   for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){
+    let x=i*w/nx,X=(i+1)*w/nx,z=j*d/nz,Z=(j+1)*d/nz,g=.008;
+    const col=wood?['#b3916b','#c2a17d','#aa8965','#bb9872'][(i*3+j)%4]:['#c5ae92','#b9a187','#cbb69b','#bea88d'][(i*3+j)%4];
+    out+=poly([[x+g,.005,z+g],[X-g,.005,z+g],[X-g,.005,Z-g],[x+g,.005,Z-g]],col,'#8b765f','style="--delay:'+Math.min(280,(i+j)*22)+'ms"');
+    if(wood)out+=line([x+(X-x)*.33,.01,z+g],[x+(X-x)*.33,.01,Z-g],'#6d5237',.30);
+   }
+   out+='</g>';
+  }
+  out+='<g pointer-events="none">';
+  out+=poly([[0,0,0],[0,.09,0],[0,.09,d],[0,0,d]],'#52483b','none','opacity=".23"');
+  out+=poly([[0,0,0],[w,0,0],[w,.09,0],[0,.09,0]],'#52483b','none','opacity=".18"');
+  out+=line([0,0,0],[0,h,0],'#5b4f40');out+=line([0,h,0],[0,h,d],'#f1dec4');out+=line([0,h,0],[w,h,0],'#f1dec4');
+  if(valid){
+   const dim=(a,b,dx,dy,label)=>{let [x,y]=P(...a),[X,Y]=P(...b);return '<g fill="none" stroke="#aa9982" stroke-width=".65"><path d="M'+x+' '+y+'l'+dx+' '+dy+' M'+X+' '+Y+'l'+dx+' '+dy+' M'+(x+dx)+' '+(y+dy)+'L'+(X+dx)+' '+(Y+dy)+'"/></g>'+txt((x+X)/2+dx,(y+Y)/2+dy+10,label);};
+   if(!isWall){out+=dim([0,0,d],[w,0,d],-6,10,nf.format(w)+' m');out+=dim([w,0,d],[w,0,0],6,10,nf.format(d)+' m');}
+   else {out+=dim([0,0,0],[w,0,0],0,8,nf.format(w)+' m');}
+  }
+  out+='</g>';
+  const textFor=x=>x.s==='floor'?t('Podłoga','Підлога'):t('Ściany','Стіни');
+  const controls=surfaces.map(x=>'<button type="button" class="c21-surface-toggle" data-surface="'+x.s+'" aria-pressed="'+x.on+'" '+(r.kind&&!x.ids.length?'disabled':'')+'><span class="c21-indicator"></span>'+esc(textFor(x))+(x.custom?' · '+esc(t('własne','власні')):'')+'</button>').join('');
+  hostModel.innerHTML='<div class="c21-scene"><div class="c21-model-head"><span>'+esc(t('MODEL POMIESZCZENIA','МОДЕЛЬ ПРИМІЩЕННЯ'))+'</span><b>'+(valid?esc(nf.format(a))+' m²':'— m²')+'</b></div><svg viewBox="0 0 340 205" role="img" aria-label="'+esc(t('Schemat pomieszczenia','Схема приміщення'))+'">'+out+'</svg><div class="c21-surface-controls">'+controls+'</div></div><small class="c21-model-hint">'+esc(!r.kind?t('Wybierz pomieszczenie lub powierzchnię','Оберіть приміщення або поверхню'):!valid?t('Podaj powierzchnię, aby zobaczyć zakres prac','Вкажіть площу, щоб побачити обсяг робіт'):surfaces.some(x=>x.custom)?t('Własne ilości edytuj w wykazie prac','Власні кількості редагуйте у переліку робіт'):t('Dotknij ściany lub podłogi, aby zmienić zakres','Натисніть на стіну чи підлогу, щоб змінити роботи'))+'</small>';
+  modelPulse='';
+ }
+ find('c21Model').addEventListener('click',e=>{
+  const item=e.target.closest('[data-surface]');if(!item||item.disabled)return;
+  const r=active(),surface=item.dataset.surface;
+  if(!r.kind){host.querySelector('[data-kind="'+(surface==='floor'?'floor':'walls')+'"]')?.click();return;}
+  const ids=surfaceIds(r.kind,surface);if(!ids.length)return;
+  if(!(parse(r.area)>=1&&parse(r.area)<=500)){find('c19Area').focus();return;}
+  if(ids.some(id=>own(r.overrides,id))){review=true;query='';render();find('c20Catalog').scrollIntoView({block:'nearest'});return;}
+  r.surfaceOff=r.surfaceOff||{};r.surfaceOff[surface]=!r.surfaceOff[surface];modelPulse=surface;change();refresh();if(review)catalog();
+ });
+
  function refresh(){
   const e=current(),r=active();
   find('c19Total').textContent=caption(e);
@@ -144,14 +256,15 @@ function mount(host,callbacks={}){
   find('c20Reset').hidden=!state().rooms.some(x=>x.kind||x.area||Object.keys(x.overrides).length);
   find('c20Selected').textContent=selected||review?t('Wszystkie prace','Усі послуги'):t('Wybrane','Вибрано')+' ('+e.rows.length+')';
   find('c20Review').textContent=review?t('Wróć do pomieszczenia','До приміщення'):t('Sprawdź prace','Переглянути роботи')+' ('+(e.rooms.find(x=>x.room.id===r.id)?.rows.length||0)+')';
-  find('c20Review').hidden=!e.rooms.find(x=>x.room.id===r.id)?.rows.length&&!e.invalid;
+  find('c20Review').hidden=!review&&!e.rooms.find(x=>x.room.id===r.id)?.rows.length&&!e.invalid;
   find('c20AddRoom').hidden=!r.kind||!r.area||e.invalid||e.incomplete||state().rooms.length>=100;
   const ready=!e.invalid&&!e.incomplete&&e.summary.lo>0;find('c19Inquiry').disabled=!ready;find('c19Messenger').disabled=!ready;
   const badArea=r.area!==''&&!(parse(r.area)>=1&&parse(r.area)<=500);find('c19Area').setAttribute('aria-invalid',String(badArea));find('c20AreaHint').hidden=!badArea;find('c20AreaHint').textContent=badArea?t('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):'';
+  drawModel();
  }
  function catalog(){
   const r=active(),q=quantities(r,state().property);
-  const included=p=>q[p.id]>0||own(r.overrides,p.id)&&!validQuantity(p,r.overrides[p.id]);
+  const included=p=>q[p.id]>0||own(r.overrides,p.id)&&(review||!validQuantity(p,r.overrides[p.id]));
   find('c20Search').placeholder=t('Szukaj usługi…','Знайти послугу…');
   find('c20Search').setAttribute('aria-label',find('c20Search').placeholder);
   find('c20Groups').innerHTML=groups.map(g=>'<button type="button" data-group="'+g[0]+'" aria-pressed="'+(!selected&&!query&&category===g[0])+'">'+svg(g[3])+esc(t(g[1],g[2]))+'</button>').join('');
@@ -191,7 +304,7 @@ function mount(host,callbacks={}){
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mode){mode=b.dataset.mode;selected=false;review=false;query='';change();render();}
   else if(b.dataset.property){state().property=b.dataset.property;change();render();}
-  else if(b.dataset.kind){let r=active();const kind=b.dataset.kind;if(r.kind===kind)return;const existing=state().rooms.find(x=>x.kind===kind);if(existing&&r.kind){state().active=existing.id;state().rooms=state().rooms.filter(x=>x!==r||x.kind||x.area||Object.keys(x.overrides).length);}else{if(r.kind&&(r.area||Object.keys(r.overrides).length)){if(state().rooms.length>=100)return;r=newRoom(++state().serial);state().rooms.push(r);state().active=r.id;}const pendingArea=r.kind?'':r.area;r.kind=kind;r.area=pendingArea;r.geometry=null;r.overrides={};}review=false;change();render();}
+  else if(b.dataset.kind){let r=active();const kind=b.dataset.kind;if(r.kind===kind)return;const existing=state().rooms.find(x=>x.kind===kind);if(existing&&r.kind){state().active=existing.id;state().rooms=state().rooms.filter(x=>x!==r||x.kind||x.area||Object.keys(x.overrides).length);}else{if(r.kind&&(r.area||Object.keys(r.overrides).length)){if(state().rooms.length>=100)return;r=newRoom(++state().serial);state().rooms.push(r);state().active=r.id;}const pendingArea=r.kind?'':r.area;r.kind=kind;r.area=pendingArea;r.geometry=null;r.overrides={};r.surfaceOff={};}review=false;change();render();}
   else if(b.dataset.group){category=b.dataset.group;query='';selected=false;find('c20Search').value='';catalog();refresh();}
   else if(b.dataset.percent){const p=byId.get(b.dataset.percent);active().overrides[p.id]=quantities(active(),state().property)[p.id]>0?'0':'1';change();catalog();refresh();}
   else if(b.dataset.room){state().active=b.dataset.room;review=false;change();render();}
