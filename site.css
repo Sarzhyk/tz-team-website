@@ -1953,3 +1953,20 @@ html[data-theme] .tz-approach{padding-top:12px;padding-bottom:0}
 html[data-theme] .tz-approach h2{font-size:clamp(19px,4.8vw,24px);line-height:1.25;margin:0 0 8px;font-weight:600;color:var(--ink)}
 html[data-theme] .tz-approach h2::before{content:"";display:block;width:32px;height:2px;background:var(--accent);margin-bottom:10px}
 html[data-theme] .tz-approach p{font-size:var(--tz-body-size);line-height:1.5;color:var(--muted);margin:0;max-width:70ch}
+
+
+/* v20.10 — hero-style editorial title and unified calculator card. */
+html[data-theme] .tz-approach{gap:0}
+html[data-theme] .tz-approach h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-.035em;font-weight:750;text-wrap:balance;margin:0 0 8px}
+html[data-theme] .tz-approach h2::before{width:48px;margin-bottom:12px}
+html[data-theme] #kalkulator.c19-section{box-sizing:border-box;min-width:0;width:100%;padding:var(--tz-card-padding);gap:0;border:1px solid var(--line);border-radius:var(--tz-radius-card);background:var(--card)}
+html[data-theme=dark] #kalkulator.c19-section{border-color:rgba(197,139,82,.32)}
+html[data-theme] #kalkulator .c19-title{margin:0 0 10px;gap:8px}
+html[data-theme] #kalkulator #c19Mount{width:100%;max-width:100%;min-width:0;margin:0}
+html[data-theme] #kalkulator #c19Mount .c20-shell{border:0;background:transparent;border-radius:0;padding:0;box-shadow:none}
+@media(max-width:760px){
+ html[data-theme] .tz-approach h2{font-size:clamp(22px,5.8vw,28px);line-height:1.16}
+ html[data-theme] .tz-approach h2::before{width:34px;margin-bottom:6px}
+ html[data-theme] #kalkulator.c19-section{padding:9px}
+}
+@media(max-width:350px){html[data-theme] .tz-approach h2{font-size:21px}}
