@@ -116,7 +116,7 @@ function mount(host,callbacks={}){
   if(saved){states={room:restore(saved.room),manual:restore(saved.manual)};mode=saved.mode==='manual'?'manual':'room';}
   else{
    const old=JSON.parse(localStorage.getItem(legacy)||'null');
-   if(old){const v=restore(old),r=v.rooms.filter(x=>['bath','room','kitchen'].includes(x.kind)),m=v.rooms.filter(x=>!['bath','room','kitchen'].includes(x.kind)).map(x=>({...x,kind:'',area:'',geometry:null,overrides:Object.fromEntries(Object.entries(quantities(x,v.property)).map(([id,n])=>[id,String(n)]))}));
+   if(old){const v=restore(old),r=v.rooms.filter(x=>['bath','room','kitchen','tile','walls','floor'].includes(x.kind)),m=v.rooms.filter(x=>!['bath','room','kitchen','tile','walls','floor'].includes(x.kind)).map(x=>({...x,kind:'',area:'',geometry:null,overrides:Object.fromEntries(Object.entries(quantities(x,v.property)).map(([id,n])=>[id,String(n)]))}));
     for(const [k,rooms] of [['room',r],['manual',m]])if(rooms.length)states[k]=restore({...v,rooms,active:rooms.some(x=>x.id===v.active)?v.active:rooms[0].id});
     mode=r.some(x=>x.id===v.active)?'room':m.length?'manual':'room';
    }
@@ -140,13 +140,13 @@ function mount(host,callbacks={}){
   find('c19Total').textContent=caption(e);
   find('c20TotalLabel').textContent=e.summary.pending?t('Suma prac z ustaloną ceną','Сума робіт із відомою ціною'):t('Orientacyjny koszt prac','Орієнтовна вартість робіт');
   find('c20Note').textContent=t('Bez materiałów','Без матеріалів')+(e.summary.pending?' · '+t('Nie wyceniono: ','Не включено в суму: ')+e.summary.pending:'')+(mode==='room'?t(' · zakres orientacyjny',' · приблизний обсяг'):'');
-  find('c20Count').textContent=e.rows.length?t('Wybrane prace: ','Вибрано робіт: ')+e.rows.length:t('Suma aktualizuje się automatycznie','Сума оновлюється автоматично');
+  find('c20Count').textContent=e.rows.length?t('Pozycje: ','Робіт: ')+e.rows.length:'';
   find('c20Reset').hidden=!state().rooms.some(x=>x.kind||Object.keys(x.overrides).length);
   find('c20Selected').textContent=selected||review?t('Wszystkie prace','Усі послуги'):t('Wybrane','Вибрано')+' ('+e.rows.length+')';
   find('c20Review').textContent=review?t('Wróć do pomieszczenia','До приміщення'):t('Sprawdź prace','Переглянути роботи')+' ('+(e.rooms.find(x=>x.room.id===r.id)?.rows.length||0)+')';
   find('c20Review').hidden=!e.rooms.find(x=>x.room.id===r.id)?.rows.length&&!e.invalid;
   find('c20AddRoom').hidden=!r.kind||!r.area||e.invalid||e.incomplete;
-  find('c19Inquiry').disabled=false;find('c19Messenger').disabled=false;
+  const ready=!e.invalid&&!e.incomplete&&e.summary.lo>0;find('c19Inquiry').disabled=!ready;find('c19Messenger').disabled=!ready;
   find('c19Area').setAttribute('aria-invalid',String(r.area!==''&&!(parse(r.area)>=1&&parse(r.area)<=500)));
  }
  function catalog(){
@@ -169,13 +169,13 @@ function mount(host,callbacks={}){
   find('c20Mode').innerHTML=[['room',t('Pomieszczenia','За приміщенням')],['manual',t('Osobne prace','За видами робіт')]].map(([k,v])=>'<button type="button" data-mode="'+k+'" aria-pressed="'+(mode===k)+'">'+esc(v)+'</button>').join('');
   find('c20Property').innerHTML=['new','old'].map(k=>'<button type="button" data-property="'+k+'" aria-pressed="'+(state().property===k)+'">'+esc(propertyLabels[k][lang])+'</button>').join('');
   find('c20Room').hidden=mode!=='room';find('c20Manual').hidden=mode==='room'&&!review;
-  find('c19Services').innerHTML=['bath','room','kitchen'].map(k=>'<button type="button" data-kind="'+k+'" aria-pressed="'+(r.kind===k)+'">'+svg(serviceIcons[k])+esc(quickLabels[k][lang])+'</button>').join('');
+  find('c19Services').innerHTML=Object.keys(quickLabels).map(k=>'<button type="button" data-kind="'+k+'" aria-pressed="'+(r.kind===k)+'">'+svg(serviceIcons[k])+esc(quickLabels[k][lang])+'</button>').join('');
   find('c20Rooms').hidden=state().rooms.length<2;
   find('c20Rooms').innerHTML=state().rooms.map((x,i)=>'<button type="button" data-room="'+x.id+'" aria-pressed="'+(x.id===r.id)+'">'+(i+1)+'. '+esc(label(x))+'</button>').join('')+(state().rooms.length>1?'<button type="button" id="c20Delete" aria-label="'+esc(t('Usuń pomieszczenie','Видалити приміщення'))+'">×</button>':'');
   find('c20AreaBlock').hidden=!r.kind;
-  find('c20AreaLabel').textContent=t('Powierzchnia podłogi','Площа підлоги приміщення');
+  find('c20AreaLabel').textContent=r.kind==='walls'?t('Powierzchnia ścian','Площа стін'):r.kind==='tile'?t('Powierzchnia płytek','Площа плитки'):t('Powierzchnia podłogi','Площа підлоги');
   find('c19Area').value=r.area;syncRange(r.area);find('c20Range').setAttribute('aria-label',find('c20AreaLabel').textContent);
-  find('c20Assumptions').textContent=r.kind==='bath'?t('Orientacyjnie: płytki, sufit i wybrane prace sanitarne. Przyjęto prysznic; instalacje do uzgodnienia. Wysokość 2,5 m, szacowany obwód.','Орієнтовно: плитка, стеля та окремі сантехнічні роботи. У шаблоні душ; мережі — за погодженням. Висота 2,5 м, периметр приблизний.'):r.kind==='room'?t('Panele, listwy, szpachlowanie i malowanie. Bez instalacji i mebli. Wysokość 2,5 m, szacowany obwód.','Ламінат, плінтуси, шпаклювання та фарбування. Без мереж і меблів. Висота 2,5 м, периметр приблизний.'):t('Płytki, szpachlowanie i malowanie. Bez mebli, AGD i instalacji. Wysokość 2,5 m, szacowany obwód.','Плитка, шпаклювання та фарбування. Без меблів, техніки та мереж. Висота 2,5 м, периметр приблизний.');
+  find('c20Assumptions').textContent=r.kind==='walls'?t('Szpachlowanie, gruntowanie, malowanie.','Шпаклювання, ґрунтування, фарбування.'):r.kind==='tile'?t('Płytki standardowe, bez przygotowania podłoża.','Стандартна плитка, без підготовки основи.'):r.kind==='floor'?t('Panele laminowane, bez przygotowania podłoża.','Ламінат, без підготовки основи.'):r.kind==='bath'?t('Orientacyjnie: płytki, sufit i wybrane prace sanitarne. Przyjęto prysznic; instalacje do uzgodnienia. Wysokość 2,5 m, szacowany obwód.','Орієнтовно: плитка, стеля та окремі сантехнічні роботи. У шаблоні душ; мережі — за погодженням. Висота 2,5 м, периметр приблизний.'):r.kind==='room'?t('Panele, listwy, szpachlowanie i malowanie. Bez instalacji i mebli. Wysokość 2,5 m, szacowany obwód.','Ламінат, плінтуси, шпаклювання та фарбування. Без мереж і меблів. Висота 2,5 м, периметр приблизний.'):t('Płytki, szpachlowanie i malowanie. Bez mebli, AGD i instalacji. Wysokość 2,5 m, szacowany obwód.','Плитка, шпаклювання та фарбування. Без меблів, техніки та мереж. Висота 2,5 м, периметр приблизний.');
   find('c20AddRoom').textContent=t('+ Dodaj pomieszczenie','+ Додати приміщення');find('c20Reset').textContent=t('Wyczyść','Скинути');find('c19Inquiry').innerHTML=svg('mail')+esc(t('Napisz','Написати'));
   find('c20Search').value=query;catalog();refresh();
  }
