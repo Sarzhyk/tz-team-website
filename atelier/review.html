@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uk">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TZ Team · Порівняння калькулятора</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #121110;
+      color: #fafafa;
+      margin: 0 auto;
+      max-width: 860px;
+      font: 14px system-ui;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #121110;
+      padding: 8px;
+    }
+    a,
+    button {
+      font: inherit;
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      text-decoration: none;
+      color: #eee2d5;
+      padding: 0 10px;
+      border: none;
+      border-radius: 10px;
+      background: #262321;
+      cursor: pointer;
+    }
+    a {
+      margin-left: auto;
+      background: #c58b52;
+      color: #171615;
+      font-weight: 600;
+    }
+    [aria-pressed="true"] {
+      background: #382b20;
+      color: #efbd8b;
+      box-shadow: inset 0 0 0 1px #bd8b58;
+    }
+    main {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: start;
+    }
+    figure {
+      margin: 0;
+      width: min(100%, 390px);
+    }
+    figcaption {
+      color: #dab08a;
+      font-weight: 500;
+      padding: 12px;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    @media (max-width: 799px) {
+      figure:not(.active),
+      figcaption {
+        display: none;
+      }
+    }
+    @media (min-width: 800px) {
+      button {
+        display: none;
+      }
+    }
+  </style>
+  <nav>
+    <button aria-pressed="false">Було</button
+    ><button aria-pressed="true">Стало</button
+    ><a href="./#kalkulator">До калькулятора</a>
+  </nav>
+  <main>
+    <figure>
+      <figcaption>Було</figcaption>
+      <img
+        width="390"
+        height="844"
+        src="screenshots/before.png"
+        alt="Попередній варіант із сіткою всіх типів приміщень"
+      />
+    </figure>
+    <figure class="active">
+      <figcaption>Стало</figcaption>
+      <img
+        width="390"
+        height="844"
+        src="screenshots/390.png"
+        alt="Картка з поточним приміщенням, площею і сумою"
+      />
+    </figure>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll("button"),
+      figures = document.querySelectorAll("figure");
+    buttons.forEach(
+      (b, i) =>
+        (b.onclick = () =>
+          buttons.forEach((button, k) => {
+            button.setAttribute("aria-pressed", i === k);
+            figures[k].classList.toggle("active", i === k);
+          })),
+    );
+  </script>
+</html>

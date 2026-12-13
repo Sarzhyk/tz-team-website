@@ -18,12 +18,11 @@ import {
   selected,
   geometry,
   number,
-  totalLabel,
+  totalLabel as rawTotal,
   defaults,
   validQuantity,
   matches,
   unit,
-  format,
   amount,
   rate,
   surfaceOn,
@@ -32,6 +31,11 @@ import panel from "./panel.html";
 import css from "./style.css";
 import { names, kits } from "./labels";
 import { icon } from "./icons";
+// Keep currency fractions aligned without changing the approved calculation.
+const totalLabel = (e, lang) =>
+  rawTotal(e, lang)
+    .replace(/,(\d)(?!\d)/g, ",$10")
+    .replace(/\b(\d)(\d{3})\b/g, "$1\u00a0$2");
 window.TZCalculator = {
   mount(host, callbacks) {
     host.closest("#kalkulator").querySelector(".c19-title p").hidden = true;
@@ -109,9 +113,6 @@ window.TZCalculator = {
         s = state(),
         m = manual();
 
-      $("#modes").innerHTML =
-        btn("mode room", t("Pomieszczenia", "Приміщення"), !m) +
-        btn("mode manual", t("Rodzaje prac", "Види робіт"), m);
       $("#property").innerHTML =
         btn(
           "prop new",
@@ -123,31 +124,25 @@ window.TZCalculator = {
           t("Rynek wtórny", "Вторинне житло"),
           s.property === "old",
         );
-      $("#rooms").hidden = m || s.rooms.length === 1;
+      const roomName = m ? t("Osobne prace", "Окремі роботи") : name(r.kind);
+      const position =
+        !m && s.rooms.length > 1
+          ? "<small>" +
+            (s.rooms.indexOf(r) + 1) +
+            " / " +
+            s.rooms.length +
+            "</small>"
+          : "";
       $("#rooms").innerHTML =
-        "<div>" +
-        (!m
-          ? s.rooms
-              .map((x, i) =>
-                btn("room " + x.id, i + 1 + ". " + name(x.kind), x === r),
-              )
-              .join("")
-          : "") +
-        "</div>" +
-        btn("rooms", "•••");
-      const current = $("#rooms [aria-pressed=true]");
-      if (current)
-        current.parentElement.scrollLeft =
-          current.offsetLeft - current.parentElement.offsetLeft;
-      $("[data-act=rooms]").ariaLabel = t(
-        "Zarządzaj pomieszczeniami",
-        "Керування приміщеннями",
-      );
-      $("#kinds").hidden = m || equipment;
-      $("#fixtures").hidden = !m && !equipment;
-      $("#kinds").innerHTML = Object.keys(defaults)
-        .map((k) => btn("type " + k, icon(k) + name(k), r.kind === k))
-        .join("");
+        btn(
+          "rooms",
+          icon(m ? "list" : r.kind) + roomName + position + icon("down"),
+        ) +
+        (m
+          ? btn("mode room", t("Pomieszczenia", "Приміщення"))
+          : btn("add", icon("plus") + t("Dodaj", "Додати")));
+      $("#settings").hidden = equipment;
+      $("#fixtures").hidden = !equipment;
       $("#measure").hidden = m;
       const title =
         r.kind === "walls"
@@ -160,18 +155,15 @@ window.TZCalculator = {
       range.setAttribute("aria-label", title);
       panelKey = null;
       $("#tools").innerHTML =
-        (m
-          ? ""
-          : btn(
-              "equipment",
-              equipment
-                ? icon("down") + name(r.kind)
-                : (["walls", "floor", "tile"].includes(r.kind)
-                    ? t("Wykończenie", "Оздоблення")
-                    : t("Wyposażenie", "Обладнання")) + icon("next"),
-            )) +
-        btn("catalog", "") +
-        (m ? "" : btn("add", icon("plus")));
+        btn(
+          "equipment",
+          equipment
+            ? icon("check") + t("Gotowe", "Готово")
+            : (["walls", "floor", "tile"].includes(r.kind)
+                ? t("Wykończenie", "Оздоблення")
+                : t("Wyposażenie", "Обладнання")) + icon("down"),
+          equipment,
+        ) + btn("catalog", "");
       const add = $("[data-act=add]");
       if (add) add.ariaLabel = t("Dodaj pomieszczenie", "Додати приміщення");
       $("#write").innerHTML =
@@ -244,29 +236,24 @@ window.TZCalculator = {
           .map((k) => btn("surface " + k, name(k), surfaceOn(r, k, q)))
           .join("");
         $("#tools [data-act=catalog]").innerHTML =
-          t("Zakres prac", "Обсяг робіт") + " · " + rows.length + icon("next");
+          t("Zakres prac", "Обсяг робіт") +
+          " <small>" +
+          rows.length +
+          "</small>" +
+          icon("next");
       }
       total(e);
       cancelAnimationFrame(paintFrame);
       paintFrame = requestAnimationFrame(() => {
         const p = display?.(r, q);
         if (p) host.dataset.ready = "true";
-        $("#caption").textContent =
-          (r.kind ? name(r.kind) : t("Prace", "Роботи")) +
-          " / " +
-          String(state().rooms.indexOf(r) + 1).padStart(2, "0");
-
         $("#hint").textContent = failed
           ? t("3D wymaga WebGL 2", "Для 3D потрібен WebGL 2")
-          : !p
-            ? ""
-            : p.schematic || manual()
+          : p?.sample
+            ? t("Próbka", "Зразок")
+            : p?.schematic || manual()
               ? t("Widok poglądowy", "Схематично")
-              : p.sample
-                ? t("Próbka", "Зразок")
-                : n
-                  ? format(n) + " m²"
-                  : "";
+              : "";
       });
     }
     function total(e) {
@@ -275,17 +262,19 @@ window.TZCalculator = {
         : e.summary.pending
           ? t("Do wyceny", "За запитом") + " · " + e.summary.pending
           : t("Bez materiałów", "Без матеріалів");
+      const title =
+        e.rooms.length > 1
+          ? t("Razem", "Загалом")
+          : t("Koszt prac", "Вартість робіт");
       $("#total").innerHTML =
-        "<div><small>" +
-        t("Koszt prac", "Вартість робіт") +
-        " " +
-        icon("info") +
-        "</small><b>" +
-        esc(totalLabel(e, app.lang)) +
-        "</b></div><span>" +
+        "<span>" +
+        title +
+        "<small>" +
         note +
-        icon("next") +
-        "</span>";
+        "</small></span><b>" +
+        esc(totalLabel(e, app.lang)) +
+        "</b>" +
+        icon("next");
     }
     area.oninput = () => {
       resize(area.value);
@@ -341,7 +330,7 @@ window.TZCalculator = {
         add
           ? t("Dodaj pomieszczenie", "Додати приміщення")
           : t("Pomieszczenia", "Приміщення"),
-        (!add
+        (!add && s.rooms.length > 1
           ? s.rooms
               .map(
                 (x, i) =>
@@ -656,9 +645,11 @@ window.TZCalculator = {
           equipment = !equipment;
           break;
         case "room":
+          equipment = false;
           s.active = k;
           break;
         case "remove":
+          equipment = false;
           if (!confirm(t("Usunąć pomieszczenie?", "Видалити приміщення?")))
             return;
           remove(k);

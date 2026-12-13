@@ -77,7 +77,7 @@ async function main() {
         await page.locator("#c19Mount[data-ready]").waitFor({ timeout: 60000 });
       }
       await capture(width);
-      assert((await page.locator("#kalkulator").boundingBox()).height < 840);
+      assert((await page.locator("#kalkulator").boundingBox()).height < 700);
       assert(
         await page
           .locator("#c19Mount canvas")
@@ -123,14 +123,19 @@ async function main() {
     const verify = async () => {
       const data = await stored();
       const sum = core.totalLabel(core.estimate(data[data.mode]), data.lang);
-      assert.equal(await page.locator("#total b").textContent(), sum);
+      const normalize = (s) =>
+        s.replace(/\s/g, "").replace(/,(\d)0(?=zł|–|$)/g, ",$1");
+      assert.equal(
+        normalize(await page.locator("#total b").textContent()),
+        normalize(sum),
+      );
       assert(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       );
     };
-    assert.equal(await page.locator("#hint").textContent(), "12 m²");
+    assert.equal(await page.inputValue("#area"), "12");
     await verify();
     const canvas = page.locator("#c19Mount canvas");
     const start = await canvas.screenshot();
@@ -148,6 +153,22 @@ async function main() {
     await click("#close");
     assert.equal((await stored()).room.rooms.length, 1);
 
+    await act("equipment");
+    await act("rooms");
+    await act("type room");
+    await act("add");
+    await act("new bath");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await capture("two-rooms");
+    await verify();
+    assert.match(await page.locator("#rooms").textContent(), /2 \/ 2/);
+    await act("rooms");
+    await capture("choose-room");
+    page.once("dialog", (d) => d.accept());
+    await act("remove 2");
+    await act("rooms");
+    await act("type bath");
+    await page.setViewportSize({ width: 430, height: 920 });
     await act("prop old");
     await page.fill("#area", "6,5");
     await verify();
@@ -157,6 +178,7 @@ async function main() {
     await click("#c19Mount form button");
     await verify();
     assert.equal((await stored()).room.rooms[0].geometry.perimeter, 11);
+    await act("equipment");
     await act("toggle light");
     await act("toggle socket");
     await capture("bath");
@@ -181,6 +203,7 @@ async function main() {
     await verify();
     await capture("kitchen");
     await act("equipment");
+    await act("rooms");
     await act("type room");
     await act("equipment");
     for (const k of [
@@ -199,6 +222,7 @@ async function main() {
       "2",
     );
     await act("equipment");
+    await act("rooms");
     await act("type kitchen");
     assert.equal(
       (await stored()).room.rooms[1].overrides["price2026-furniture-07"],
@@ -209,8 +233,9 @@ async function main() {
     await click("#close");
     await act("rooms");
     page.once("dialog", (dialog) => dialog.accept());
-    await act("remove 2");
+    await act("remove 3");
     assert.equal((await stored()).room.rooms.length, 1);
+    await act("rooms");
     await act("mode manual");
     await act("catalog");
     await act("filter electric");
@@ -224,18 +249,21 @@ async function main() {
     await act("done");
     await verify();
     await act("mode room");
+    await act("rooms");
     await act("type walls");
     await capture("walls");
+    await act("rooms");
     await act("type floor");
     await act("equipment");
     await act("toggle parquet");
+    await act("equipment");
     await page.fill("#area", "23");
     assert.equal(
       (await stored()).room.rooms[0].overrides["price2026-floor-04"],
       "23",
     );
     await capture("floor");
-    await act("equipment");
+    await act("rooms");
     await act("type bath");
     await page.locator("input[type=range]").press("ArrowRight");
     assert.equal(await page.inputValue("#area"), "7.6");

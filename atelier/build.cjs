@@ -34,3 +34,6 @@ buildSync({
   outfile: "dist/view.mjs",
   format: "esm",
 });
+// Optional review page with matched mobile captures.
+cp("review.html", "dist/review.html");
+cp("screenshots", "dist/screenshots", { recursive: true });
