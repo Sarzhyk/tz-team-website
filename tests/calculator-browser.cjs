@@ -1,0 +1,36 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.mp4':'video/mp4'};
+(async()=>{
+ const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost'),file=path.resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browser=await chromium.launch({headless:true});
+ try{
+ for(const width of [360,390,430,1280]){
+  const page=await browser.newPage({viewport:{width,height:width===1280?900:820},isMobile:width!==1280,hasTouch:width!==1280});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:'+server.address().port);
+  await page.locator('#c19Services button').first().waitFor();
+  await page.evaluate(()=>{document.getElementById('cookieBanner').hidden=true;});
+  assert.equal(await page.locator('#c19Services button').count(),6);
+  assert.equal(await page.locator('#c19Mount select').count(),0);
+  assert.equal(await page.locator('#c19Inquiry').isEnabled(),true);
+  await page.locator('#c19Inquiry').click();await page.locator('#leadDialog[open]').waitFor();await page.locator('#leadClose').click();
+  await page.locator('[data-kind="tile"]').click();await page.locator('#c19Area').fill('10');
+  assert.equal(await page.locator('#c19Total').textContent(),'1800 zł');
+  await page.locator('#c19Manual summary').click();await page.locator('#c19Search').fill('60×60');
+  await page.locator('[data-work="price2026-tile-02"]').click();await page.locator('#c19EditQty').fill('2');
+  assert.equal(await page.locator('#c19Total').textContent(),'2180 zł');
+  await page.locator('#c19Basket summary').click();await page.locator('[data-remove="price2026-tile-01"]').click();
+  assert.equal(await page.locator('#c19Total').textContent(),'380 zł');
+  await page.reload();await page.locator('#c19Total').waitFor();assert.equal(await page.locator('#c19Total').textContent(),'380 zł');
+  await page.locator('#langTrigger').click();await page.locator('#ua').click();assert.equal(await page.locator('#c19Prompt').textContent(),'Що ремонтуємо?');
+  assert.equal(await page.locator('#c19Mount').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+  assert.deepEqual(errors,[]);
+  await page.screenshot({path:'calculator-'+width+'.png',fullPage:false});
+  await page.close();
+ }
+ }finally{await browser.close();server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
