@@ -13,6 +13,12 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>localStorage.setItem('tz-privacy-v2',JSON.stringify({analytics:false,marketing:false,at:Date.now()})));
   await page.goto('http://127.0.0.1:'+server.address().port);
+  if(await page.locator('#kalkulator').getAttribute('data-calculator-paused')==='true'){
+    assert.ok(await page.locator('#kalkulator').isHidden());
+    assert.equal(await page.locator('.hero .cta .primary').getAttribute('href'),'#kontakt');
+    // Exercise the retained calculator only in the regression harness during its temporary pause.
+    await page.locator('#kalkulator').evaluate(el=>{el.hidden=false;el.style.removeProperty('display');});
+  }
   await page.locator('#c19Services button').first().waitFor();
   await page.evaluate(()=>{document.getElementById('cookieBanner').hidden=true;});
   assert.equal(await page.locator('#c19Services button').count(),6);
