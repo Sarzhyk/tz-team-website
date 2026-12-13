@@ -71,3 +71,9 @@ test('portfolio and review regression guards retained',()=>{
  assert.match(css,/#opinie \.review-card\.is-current\{border-color:/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
 });
+
+test('unfinished template cannot present an unrelated manual subtotal as total',()=>{
+ const s=fresh();s.rooms[0].kind='bath';s.rooms[0].overrides['price2026-tile-01']='1';const e=estimate(s);
+ assert.equal(e.incomplete,true);assert.equal(totalLabel(e,'ua'),'Вкажіть площу');
+ s.rooms[0].area='6';assert.equal(estimate(s).incomplete,false);
+});
