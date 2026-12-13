@@ -137,3 +137,26 @@
 
 /* Expand usable calculator width on phones without page overflow. */
 @media(max-width:760px){#kalkulator #c19Mount{margin-inline:-6px;width:calc(100% + 12px);max-width:none}#c19Mount .c20-shell{padding:7px;gap:8px}#c19Mount .c20-services{gap:7px}#c19Mount .c20-services button{min-height:48px}}
+
+/* Text-led calculator: readable controls, clear hierarchy and a prominent estimate. */
+#c19Mount .c20-shell{padding:12px;gap:14px}
+#c19Mount :is(#c20Room,#c20Manual,#c20AreaBlock){gap:12px}
+#c19Mount #c20Mode button{min-height:44px;height:auto;font-size:14px}
+#c19Mount #c20Property button{min-height:44px;height:auto;font-size:13px}
+#c19Mount .c20-services{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(48px,auto);gap:8px}
+#c19Mount .c20-services button{flex-direction:row;justify-content:flex-start;text-align:left;gap:8px;padding:10px;font-size:14px;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+#c19Mount .c20-services .c19-icon{display:none}
+#c19Mount .c20-services button::before{content:"";width:12px;height:12px;flex:0 0 12px;border:1px solid var(--muted);border-radius:50%}
+#c19Mount .c20-services button[aria-pressed=true]::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--card)}
+#c19Mount .c20-groups button{flex-direction:row;min-height:44px;min-width:0;font-size:13px;padding:8px 12px}
+#c19Mount .c20-groups .c19-icon{display:none}
+#c19Mount #c20AreaBlock{padding-top:12px;border-top:1px solid var(--line)}
+#c19Mount #c20AreaLabel,#c19Mount #c20CatalogTitle{font-size:15px}
+#c19Mount .c20-work strong{font-size:14px}
+#c19Mount .c20-work small{font-size:12px}
+#c19Mount .c20-display{padding:14px 10px;gap:4px;border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--card))}
+#c19Mount .c20-display-head span{font-size:13px}
+#c19Mount #c19Total{font-size:clamp(28px,7.5vw,36px);line-height:1.2;font-weight:700}
+#c19Mount .c20-contact{gap:8px}
+#c19Mount #c20MeasureToggle,#c19Mount .c20-reset{min-height:44px;font-size:13px}
+@media(min-width:761px){#c19Mount .c20-shell{padding:16px}#c19Mount .c20-services{grid-template-columns:repeat(3,minmax(0,1fr))}}
