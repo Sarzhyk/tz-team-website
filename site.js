@@ -175,7 +175,7 @@ function renderSelectedWorks(rows,property){
     input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();input.blur();}});
     const unit=document.createElement('span');unit.className='selected-unit';qty.append(input,unit);
    }else{const unit=document.createElement('span');unit.className='selected-percent';unit.textContent='+'+p.percent+'%';qty.append(unit);}
-   const remove=document.createElement('button');remove.type='button';remove.className='selected-remove';remove.textContent='×';remove.onclick=()=>{if(source.type==='checkbox')source.checked=false;else source.value='';calculate();saveCalc();};
+   const remove=document.createElement('button');remove.type='button';remove.className='selected-remove';remove.textContent='×';remove.onclick=()=>{if(source.type==='checkbox')source.checked=false;else source.value='';if(typeof shopState!=='undefined'&&shopState)shopState.open.delete(p.id);calculate();saveCalc();};
    const cost=document.createElement('small');cost.className='selected-cost';el.append(label,qty,remove,cost);host.append(el);
   }
   el.querySelector('.selected-name').textContent=lang==='ua'?p.uk:p.pl;el.querySelector('.selected-rate').textContent=rateLabel(p);
@@ -316,6 +316,7 @@ function renderWorkCatalog(){
  updateWorkFooter();
 }
 function showWorkCatalog(tab='selected'){
+ if($('kalkulator').classList.contains('shop-calculator')){ $('shopCatalog').scrollIntoView({block:'nearest'});return; }
  const d=$('workCatalog');if(!d.open){workPending.clear();workFilterId=({bath:'bath',walls:'walls',tile:'floor',room:'walls',kitchen:'floor'})[$('quickRoom').value]||'all';workExpanded.clear();$('workSearch').value='';$('workResults').scrollTop=0;workTab=tab;d.showModal();$('catalogToggle').setAttribute('aria-expanded','true');$('workClose').focus({preventScroll:true});}else setWorkTab(tab);
  renderWorkCatalog();
 }
@@ -390,7 +391,7 @@ function setupUnifiedUI(){
  const summary=$('quickScope').querySelector('summary>span');summary.innerHTML='<span id="templateScopeLabel"></span><small id="templateCount"></small>';
  setCalcMode('detail',{persist:false,recalculate:false});
 }
-function setCatalogOpen(open){$('catalogPanel').hidden=true;if(open&&!$('workCatalog').open)showWorkCatalog('selected');if(!open)openCategory(null);}
+function setCatalogOpen(open){if($('kalkulator').classList.contains('shop-calculator'))return;$('catalogPanel').hidden=true;if(open&&!$('workCatalog').open)showWorkCatalog('selected');if(!open)openCategory(null);}
 function setCalcMode(mode,{persist=true,recalculate=true}={}){
  form.dataset.calcMode='detail';
  $('kalkulator').dataset.estimateMode=form.dataset.calcMode;
@@ -412,6 +413,7 @@ function calculate(){
  const activeRows=priceRows(publicPrices,quantities,property);for(const d of roomDrafts)syncSavedRoom(d,property);
  const rows=[...roomDrafts.flatMap(d=>priceRows(publicPrices,draftQuantities(d),property).map(r=>({...r,roomId:d.id,roomName:roomName(d)}))),...activeRows.map(r=>({...r,roomId:activeRoomId,roomName:roomName({kind:$('quickRoom').value})}))],raw=totals(rows);
  renderSelectedWorks(activeRows,property);
+ renderShop(activeRows,property);
  const pendingLabel=tr('Do wyceny','Уточнюється');
  const total=invalid?'—':raw.count?amountText(raw.lo,raw.pending?null:raw.hi):rows.length?pendingLabel:'—';
  const roundedTotal=invalid?'—':raw.count?amountText(Math.round(raw.lo/100)*100,raw.pending||raw.hi===null?null:Math.round(raw.hi/100)*100):rows.length?pendingLabel:'—';
@@ -770,7 +772,89 @@ window.addEventListener('pagehide',saveCalc);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCalc()});
 document.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',saveCalc));
 $('resetAll').onclick=()=>{if(!isCalcDirty()||!window.confirm(tr('Wyczyścić wszystkie wybrane prace i wymiary?','Очистити всі роботи та введені розміри?')))return;const mode=form.dataset.calcMode,property=form.querySelector('[name=property]:checked')?.value||'new';roomDrafts=[];activeRoomId='1';roomSerial=1;templateState=freshTemplate();if($('workCatalog').open)$('workCatalog').close();setCatalogOpen(false);form.reset();form.querySelectorAll('[name=property]').forEach(x=>x.checked=x.value===property);$('quickRoom').value='';$('areaForm').reset();openCategory(null);form.querySelectorAll('.price-group').forEach(x=>x.open=false);setCalcMode(mode,{persist:false});saveCalc()};
-setupUnifiedUI();restoreCalc();calculate();saveCalc();
+
+/* Catalog-first calculator: the existing price inputs remain the single source of truth. */
+let shopState=null;
+function setupShopUI(){
+ const section=$('kalkulator'),result=section.querySelector('.result'),fields=form.querySelector('.quick-fields');
+ section.classList.add('shop-calculator');
+ const host=document.createElement('div');host.id='shopCatalog';
+ host.innerHTML='<div class="shop-head"><h3 data-pl="Wybierz prace" data-ua="Оберіть роботи">Wybierz prace</h3></div><input id="shopSearch" type="search" autocomplete="off"><div id="shopFilters" role="group"></div><div id="shopRows"></div>';
+ const optional=document.createElement('details');optional.id='shopTemplates';
+ optional.innerHTML='<summary><span data-pl="Szybka wycena pomieszczenia" data-ua="Швидкий розрахунок приміщення">Szybka wycena pomieszczenia</span><small data-pl="Opcjonalnie" data-ua="Необов’язково">Opcjonalnie</small></summary><p data-pl="Wybierz pomieszczenie i metraż, aby dodać typowe prace. Możesz je później zmienić." data-ua="Оберіть приміщення і площу, щоб додати типові роботи. Їх можна змінити.">Wybierz pomieszczenie i metraż, aby dodać typowe prace. Możesz je później zmienić.</p>';
+ optional.append(fields,$('catalogAreaHost'));fields.querySelector('.quick-room-card:not([data-quick-room])')?.remove();
+ const basket=document.createElement('section');basket.id='shopBasket';
+ basket.append($('selectedTitle'),$('catalogAssumptions'),$('selectedWorks'),$('selectedEmpty'));
+ const roomTools=document.createElement('div');roomTools.id='shopRoomTools';roomTools.append($('roomChips'),$('templateNext'));
+ host.querySelector('.shop-head').append($('resetAll'));
+ form.querySelector('.property-type').after(optional,roomTools,host,basket);
+ $('templateNext').addEventListener('click',()=>{optional.open=true;},{capture:true});
+ shopState={filter:'walls',key:'',open:new Set(),room:activeRoomId};
+ $('shopSearch').addEventListener('input',e=>{e.stopPropagation();renderShop(priceRows(publicPrices,activeQuantities(),form.querySelector('[name=property]:checked')?.value||'new'),form.querySelector('[name=property]:checked')?.value||'new');});
+ $('resetAll').addEventListener('click',()=>{if(!isCalcDirty()){shopState.open.clear();shopState.filter='walls';shopState.key='';$('shopSearch').value='';optional.open=false;calculate();}});
+}
+function shopCommit(p,value){
+ const x=$(p.id);
+ if(p.priceMode==='percent')x.checked=Boolean(value);else x.value=value;
+ x.dispatchEvent(new Event('input',{bubbles:true}));saveCalc();
+}
+function renderShop(activeRows,property){
+ if(!shopState)return;
+ if(shopState.room!==activeRoomId){shopState.room=activeRoomId;shopState.open.clear();}
+ const search=$('shopSearch'),query=search.value.trim(),host=$('shopRows'),filters=$('shopFilters');
+ search.placeholder=tr('Szukaj pracy…','Знайти роботу…');search.setAttribute('aria-label',search.placeholder);
+ filters.setAttribute('aria-label',tr('Kategorie prac','Категорії робіт'));
+ const filterKey=JSON.stringify([lang,shopState.filter,Boolean(query)]);
+ if(filters.dataset.key!==filterKey){
+  filters.dataset.key=filterKey;filters.replaceChildren(...workFilters.slice(1).map(f=>{
+   const b=document.createElement('button');b.type='button';b.textContent=tr(f[1],f[2]);b.setAttribute('aria-pressed',String(!query&&shopState.filter===f[0]));
+   b.onclick=()=>{shopState.filter=f[0];search.value='';calculate();};return b;
+  }));
+ }
+ const entries=publicPrices.filter(p=>workMatches(p,query,query?'all':shopState.filter,property));
+ const key=JSON.stringify([lang,property,shopState.filter,query,activeRoomId]);
+ if(shopState.key!==key){
+  shopState.key=key;host.replaceChildren();
+  for(const p of entries){
+   const row=document.createElement('div');row.className='shop-row';row.dataset.work=p.id;
+   const info=document.createElement('div');info.className='shop-copy';
+   const name=document.createElement('strong'),rate=document.createElement('small');name.textContent=tr(p.pl,p.uk);rate.textContent=rateLabel(p);info.append(name,rate);
+   const toggle=document.createElement('button');toggle.type='button';toggle.className='shop-toggle';row.append(info,toggle);
+   const editor=document.createElement('div');editor.className='shop-editor';
+   let input=null;
+   if(p.priceMode!=='percent'){
+    input=document.createElement('input');input.type='text';input.inputMode=$(p.id).dataset.step==='1'?'numeric':'decimal';input.autocomplete='off';input.enterKeyHint='done';input.maxLength=12;input.placeholder='0';
+    input.setAttribute('aria-label',tr(p.pl,p.uk)+' · '+tr('Ilość','Кількість'));
+    input.addEventListener('input',e=>{e.stopPropagation();shopCommit(p,input.value);});
+    input.addEventListener('change',e=>e.stopPropagation());
+    input.addEventListener('blur',()=>{if(readNumber($(p.id))===0){shopState.open.delete(p.id);shopCommit(p,'');}});
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();input.blur();}});
+    const unit=document.createElement('small');unit.textContent=lang==='ua'?(unitUA[p.unit]||p.unit):p.unit;editor.append(input,unit);
+   }
+   const cost=document.createElement('strong');cost.className='shop-cost';editor.append(cost);row.append(editor);
+   toggle.onclick=()=>{
+    const x=$(p.id),opened=shopState.open.has(p.id)||workChosen(p)||x.value.trim()!==''&&p.priceMode!=='percent';
+    if(p.priceMode==='percent'){shopCommit(p,!x.checked);return;}
+    if(opened){shopState.open.delete(p.id);shopCommit(p,'');}
+    else{shopState.open.add(p.id);calculate();input.focus({preventScroll:true});}
+   };
+   host.append(row);
+  }
+  if(!entries.length){const p=document.createElement('p');p.textContent=tr('Nie znaleziono prac.','Робіт не знайдено.');host.append(p);}
+ }
+ const byId=new Map(activeRows.map(r=>[r.id,r]));
+ for(const el of host.querySelectorAll('.shop-row')){
+  const p=publicPriceById.get(el.dataset.work),source=$(p.id),r=byId.get(p.id),invalid=source.getAttribute('aria-invalid')==='true';
+  const open=p.priceMode==='percent'?source.checked:shopState.open.has(p.id)||source.value.trim()!=='';
+  const toggle=el.querySelector('.shop-toggle'),editor=el.querySelector('.shop-editor'),input=editor.querySelector('input');
+  toggle.textContent=open?'×':'+';toggle.setAttribute('aria-label',tr(open?'Usuń ':'Dodaj ',open?'Видалити ':'Додати ')+tr(p.pl,p.uk));toggle.setAttribute('aria-pressed',String(open));
+  editor.hidden=!open;el.classList.toggle('is-selected',open);
+  if(input){if(document.activeElement!==input)input.value=source.value;input.setAttribute('aria-invalid',String(invalid));}
+  el.querySelector('.shop-cost').textContent=invalid?tr('Sprawdź ilość','Перевірте кількість'):!r?'—':r.lo===null?tr('Do wyceny','Уточнюється'):amountText(r.lo,r.hi);
+ }
+}
+
+setupUnifiedUI();setupShopUI();restoreCalc();calculate();saveCalc();
 
 
  // Service-area information, with direct navigation to existing sections.
@@ -918,7 +1002,7 @@ setupUnifiedUI();restoreCalc();calculate();saveCalc();
  detailBar.type='button';detailBar.id='detailFloatingTotal';detailBar.hidden=true;
  detailBar.innerHTML='<span><small id="detailFloatingLabel"></small><strong id="detailFloatingAmount"></strong></span><span id="detailFloatingAction"></span>';
  $('kalkulator').append(detailBar);
- detailBar.addEventListener('click',()=>{if(leadEstimate&&form.dataset.calcMode==='detail')$('modal').showModal()});
+ detailBar.addEventListener('click',()=>{if(leadEstimate) $('shopBasket').scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
  let reuseSource=null;
  const reuse=document.createElement('div');reuse.className='detail-reuse';reuse.hidden=true;
  const reuseText=document.createElement('span'),reuseCancel=document.createElement('button');reuseCancel.type='button';reuse.append(reuseText,reuseCancel);
@@ -937,7 +1021,7 @@ setupUnifiedUI();restoreCalc();calculate();saveCalc();
  function updateFloatingDetail(){
   const calc=$('kalkulator').getBoundingClientRect(),result=$('details').getBoundingClientRect(),height=window.innerHeight;
   const keyboard=window.visualViewport&&window.visualViewport.height<height*.75;
-  const show=false;
+  const show=Boolean(leadEstimate&&!keyboard&&calc.top<height*.65&&calc.bottom>100&&!(result.top>=0&&result.bottom<=height)&&!['modal','leadDialog','areaDialog'].some(id=>$(id).open));
   detailBar.hidden=!show;document.documentElement.classList.toggle('detail-floating-visible',show);
  }
  function updateDetailUX(){
@@ -954,7 +1038,7 @@ setupUnifiedUI();restoreCalc();calculate();saveCalc();
   }
   for(const id of categoryIds){const el=$(id),count=publicPrices.filter(x=>x.cat===id&&!$(x.id).disabled&&($(x.id).type==='checkbox'?$(x.id).checked:readNumber($(x.id))>0)).length;el.classList.toggle('has-works',count>0);let badge=el.querySelector('.detail-category-count');if(!badge){badge=document.createElement('small');badge.className='detail-category-count';el.querySelector('.v12-name').append(badge)}badge.textContent=count?tr('Pozycje: ','Робіт: ')+count:'';const clear=el.querySelector('[data-reset]');if(clear)clear.hidden=![...el.querySelectorAll('input')].some(i=>!i.disabled&&(i.type==='checkbox'?i.checked:i.value.trim()!==''));}
   $('detailFloatingLabel').textContent=tr('Szacunkowy koszt · ','Орієнтовна вартість · ')+(leadEstimate?.rows.length||0)+tr(' poz.',' робіт');
-  $('detailFloatingAmount').textContent=leadEstimate?.total||'—';$('detailFloatingAction').textContent=tr('Szczegóły ›','Деталі ›');
+  $('detailFloatingAmount').textContent=leadEstimate?.total||'—';$('detailFloatingAction').textContent=tr('Zobacz wycenę ›','До кошторису ›');
   updateFloatingDetail();
  }
  window.addEventListener('scroll',updateFloatingDetail,{passive:true});window.addEventListener('resize',updateFloatingDetail);window.visualViewport?.addEventListener('resize',updateFloatingDetail);
