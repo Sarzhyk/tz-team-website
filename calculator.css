@@ -175,3 +175,12 @@
 #c19Mount .c20-contact button{height:44px;min-height:44px}
 .c19-title{margin-bottom:10px}
 @media(min-width:761px){#c19Mount .c20-shell{padding:12px}}
+
+
+/* v20.12 — compact, clearly interactive dimension calculator. */
+#c19Mount #c20MeasureToggle{display:flex;align-items:center;justify-content:center;gap:7px;justify-self:stretch;min-height:38px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--accent) 48%,var(--line));border-radius:var(--tz-radius-field);background:color-mix(in srgb,var(--accent) 7%,var(--card));font-size:12px;font-weight:600;line-height:1.25}
+#c19Mount #c20MeasureToggle::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 2px 3px;flex:none}
+#c19Mount #c20MeasureToggle[aria-expanded=true]::after{transform:rotate(225deg);margin:3px 2px 0}
+#c19Mount #c20MeasureToggle[aria-expanded=true]{border-color:var(--accent)}
+#c19Mount #c20MeasureToggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#c19Mount #c20AreaHint[hidden]{display:none}
