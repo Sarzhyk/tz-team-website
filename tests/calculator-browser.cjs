@@ -42,7 +42,12 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   const tub=page.locator('[data-fixture="inquiry-bath"]');
   assert.equal(await tub.getAttribute('aria-pressed'),'false');
   assert.equal(await page.locator('[data-visual="bath"]').count(),0);
+  await tub.evaluate(el=>el.dataset.stabilityProbe='keep');
+  const beforeY=await tub.evaluate(el=>el.getBoundingClientRect().top+window.scrollY);
   await tub.click();assert.equal(await tub.getAttribute('aria-pressed'),'true');
+  assert.equal(await tub.getAttribute('data-stability-probe'),'keep');
+  assert.ok(Math.abs((await tub.evaluate(el=>el.getBoundingClientRect().top+window.scrollY))-beforeY)<2,'fixture jumped');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow with fixtures');
   assert.equal(await page.locator('[data-visual="bath"]').count(),1);
   assert.equal(await page.locator('#c19Total').textContent(),base);
   await tub.click();assert.equal(await page.locator('[data-visual="bath"]').count(),0);
@@ -53,6 +58,15 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   assert.notEqual(await page.locator('#c19Total').textContent(),base);
   await lamp.click();assert.equal(await page.locator('[data-visual="light"]').count(),0);
   assert.equal(await page.locator('#c19Total').textContent(),base);
+  await page.locator('[data-scope="equipment"]').click();
+  for(const id of ['inquiry-bath','inquiry-shower','inquiry-wc','inquiry-sink','inquiry-mirror','inquiry-tap']){
+    const option=page.locator('[data-fixture="'+id+'"]');if(await option.getAttribute('aria-pressed')==='false')await option.click();
+  }
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow with all fixtures');
+  for(const id of ['inquiry-bath','inquiry-shower','inquiry-wc','inquiry-sink','inquiry-mirror','inquiry-tap']){
+    const option=page.locator('[data-fixture="'+id+'"]');if(await option.getAttribute('aria-pressed')==='true')await option.click();
+  }
+  await page.locator('[data-scope="extras"]').click();
   await page.locator('[data-scope-done="extras"]').click();
   assert.equal(await page.locator('#c22Fixtures [aria-expanded="true"]').count(),0);
   const bath=await page.locator('#c19Total').textContent();assert.match(bath,/zł/);assert.ok(Number(bath.replace(/[^0-9]/g,''))>=5000);
