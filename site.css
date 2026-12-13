@@ -1945,3 +1945,9 @@ html[data-theme] #opinie .review-summary-intro strong{font-size:14px;font-weight
 html[data-theme] #opinie .review-summary-intro p{margin:3px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
 html[data-theme] #opinie .review-summary .review-link{margin:0;width:100%;min-width:0;box-sizing:border-box;background:transparent;border:1px solid var(--line);border-radius:var(--tz-radius-control);padding:8px 10px;min-height:var(--tz-action-height)}
 html[data-theme] #opinie .review-summary .review-facebook-copy strong{font-size:13px;font-weight:600}
+
+html[data-theme] .hero .hero-promise{margin:3px 0 6px;color:var(--muted);font-size:13px;line-height:1.4;text-align:center}
+html[data-theme] .tz-approach{padding-top:12px;padding-bottom:0}
+.tz-approach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tz-card-gap)}
+.tz-approach-grid>div{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-width:0;min-height:64px;padding:7px 4px;border:1px solid var(--line);border-radius:var(--tz-radius-control);background:var(--card);text-align:center;font-size:12px;line-height:1.25;color:var(--muted)}
+.tz-approach-grid .ico{width:19px;height:19px;color:var(--accent);flex:none}
