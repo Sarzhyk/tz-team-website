@@ -219,3 +219,30 @@
 #c20Range::-moz-range-track{height:4.5px}
 #c20Range::-moz-range-progress{height:4.5px}
 #c20Range::-moz-range-thumb{width:13px;height:13px}
+
+
+/* 21.0 — architectural calculator: a single surface-led composition. */
+#c19Mount .c20-shell{gap:10px}
+#c19Mount .c20-services{grid-auto-rows:44px;gap:4px 6px}
+#c19Mount .c20-services button{border-color:transparent;border-radius:9px;background:none;font-size:11px;gap:2px}
+#c19Mount .c20-services button[aria-pressed=true]{border-color:color-mix(in srgb,var(--accent) 58%,transparent);background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--accent)}
+#c19Mount .c20-services .c19-icon{width:17px;height:17px}
+#c19Mount .c21-model{min-width:0;display:grid;gap:4px}
+#c19Mount .c21-scene{position:relative;overflow:hidden;isolation:isolate;border-radius:12px;background:radial-gradient(ellipse at 50% 45%,#373027 0%,#24211d 52%,#1d1b18 92%)}
+#c19Mount .c21-scene:before{position:absolute;inset:0;content:"";pointer-events:none;background-image:linear-gradient(#c0a1800a 1px,transparent 1px),linear-gradient(90deg,#c0a1800a 1px,transparent 1px);background-size:18px 18px;mask-image:radial-gradient(ellipse at center,#000,transparent 83%);z-index:-1}
+#c19Mount .c21-model-head{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-size:9px;letter-spacing:.09em;color:#b7a795}
+#c19Mount .c21-model-head b{font-size:13px;letter-spacing:0;color:#d5ad85;font-weight:600}
+#c19Mount .c21-scene svg{display:block;width:100%;height:auto;max-height:225px;font-family:inherit;touch-action:manipulation}
+#c19Mount .c21-hit{cursor:pointer;transition:stroke .2s ease}
+@media(hover:hover){#c19Mount .c21-hit:hover{stroke:#f4d3ad;stroke-width:1.5}}
+#c19Mount .c21-surface-controls{display:flex;justify-content:center;gap:7px;padding:0 10px 9px}
+#c19Mount .c21-surface-toggle{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;flex:0 1 135px;border:1px solid #70604c;background:#211e1acc;border-radius:7px;color:#c9bdaf;font-size:11px;padding:5px 8px}
+#c19Mount .c21-surface-toggle[aria-pressed=true]{background:#c99b7018;border-color:#bd956e;color:#edc59c}
+#c19Mount .c21-surface-toggle:disabled{opacity:.36;cursor:default}
+#c19Mount .c21-indicator{width:7px;height:7px;flex:0 0 7px;border:1px solid currentColor;border-radius:50%}
+#c19Mount .c21-surface-toggle[aria-pressed=true] .c21-indicator{background:#d6ad84;border-color:#d6ad84}
+#c19Mount .c21-model-hint{text-align:center;color:var(--muted);font-size:10px;line-height:1.35;padding:3px 2px}
+#c19Mount .c21-reveal>polygon{animation:c21-appear .32s ease both;animation-delay:var(--delay,0ms)}
+@keyframes c21-appear{from{opacity:0}to{opacity:1}}
+#c19Mount .c20-display{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:12px 4px 5px}
+@media(prefers-reduced-motion:reduce){#c19Mount .c21-reveal>polygon{animation:none}#c19Mount .c21-hit{transition:none}}
