@@ -3119,3 +3119,41 @@ html[data-theme] #kalkulator .result .calc-contact-actions .ico{width:18px;heigh
 #kalkulator.shop-calculator #shopBasket .selected-work{min-height:44px;padding:5px 0}
 #kalkulator.shop-calculator #detailFloatingTotal{padding:7px 10px}
 #kalkulator.shop-calculator #detailFloatingTotal strong{font-size:17px}
+
+/* v18 — service-first calculator, compact and without pagination. */
+#kalkulator.guided-calculator #form{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+#kalkulator.guided-calculator #form>*,#kalkulator.guided-calculator #form>.result{grid-column:1/-1!important;grid-row:auto!important;min-width:0}
+#kalkulator.guided-calculator #shopTop:empty{display:none}
+#kalkulator.guided-calculator #shopQuick{display:grid;gap:8px}
+#kalkulator.guided-calculator #shopQuickTitle{font-size:14px;line-height:1.3;margin:0;font-weight:650}
+#kalkulator.guided-calculator #shopQuick .quick-fields{display:grid!important;gap:7px!important;margin:0}
+#kalkulator.guided-calculator #shopQuick .quick-room-group{display:grid!important;gap:0}
+#kalkulator.guided-calculator #shopQuick .room-heading{display:none!important}
+#kalkulator.guided-calculator #shopQuick .quick-room-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+#kalkulator.guided-calculator #shopQuick .quick-room-card{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px!important;padding:6px 3px!important;font-size:12px!important;line-height:1.2!important;text-align:center;border-radius:10px!important}
+#kalkulator.guided-calculator #shopQuick .quick-room-card .ico{width:22px;height:22px}
+#kalkulator.guided-calculator #shopQuick .quick-area-row{grid-template-columns:minmax(0,1fr)!important}
+#kalkulator.guided-calculator #shopQuick .quick-area-input{width:100%;max-width:100%}
+#kalkulator.guided-calculator #shopQuick #quickPresets,#kalkulator.guided-calculator #shopQuick #catalogAreaHost{display:none!important}
+#kalkulator.guided-calculator #shopQuickHint{margin:0;color:var(--muted);font-size:11px;line-height:1.45}
+#kalkulator.guided-calculator #shopCatalog,#kalkulator.guided-calculator #shopBasket{display:block;border:1px solid var(--line);border-radius:10px;padding:0 10px}
+#kalkulator.guided-calculator #shopCatalog>summary,#kalkulator.guided-calculator #shopBasket>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+#kalkulator.guided-calculator summary::-webkit-details-marker{display:none}
+#kalkulator.guided-calculator #shopCatalog .shop-chevron{color:var(--accent);font-size:21px;font-weight:400}
+#kalkulator.guided-calculator #shopCatalog[open] .shop-chevron{transform:rotate(45deg)}
+#kalkulator.guided-calculator #shopCatalog:not([open])>:not(summary),#kalkulator.guided-calculator #shopBasket:not([open])>:not(summary){display:none!important}
+#kalkulator.guided-calculator .shop-manual-body{display:grid;gap:7px;padding:0 0 10px}
+#kalkulator.guided-calculator #shopWorkPicker,#kalkulator.guided-calculator #shopRoomPicker{width:100%;min-width:0;min-height:42px;padding:5px 9px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px}
+#kalkulator.guided-calculator .shop-pick-label{font-size:12px;color:var(--muted)}
+#kalkulator.guided-calculator #shopFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#kalkulator.guided-calculator #shopFilters button{min-height:34px}
+#kalkulator.guided-calculator #shopRows:empty{display:none}
+#kalkulator.guided-calculator #shopRoomTools{grid-template-columns:minmax(0,1fr) 40px;gap:6px}
+#kalkulator.guided-calculator #shopRoomDelete{border:1px solid var(--line);border-radius:8px;color:var(--muted);background:transparent;font:inherit;font-size:20px}
+#kalkulator.guided-calculator #shopActions{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#kalkulator.guided-calculator #shopActions:has(#templateNext[hidden]):has(#resetAll[hidden]){display:none!important}
+#kalkulator.guided-calculator #shopActions #templateNext{flex:1;min-height:36px}
+#kalkulator.guided-calculator #shopActions #resetAll{min-height:36px;padding:4px 10px}
+#kalkulator.guided-calculator #shopBasket[open] #selectedWorks{max-height:none}
+#kalkulator.guided-calculator #shopBasket #catalogAssumptions{display:none!important}
+@media(min-width:761px){#kalkulator.guided-calculator #shopQuick .quick-room-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
