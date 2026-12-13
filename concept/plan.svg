@@ -1,0 +1,14 @@
+<svg viewBox="0 0 155 91" fill="none" stroke="currentColor" stroke-width=".85" aria-hidden="true">
+ <g class="tint" stroke="none" fill="currentColor">
+  <path d="M2 2h83v87H2z"/>
+  <path d="M85 2h68v45H85z"/>
+  <path d="M85 47h68v42H85z"/>
+ </g>
+ <path stroke-width="2.6" d="M2 21V2h18m31 0h102v87H71m-17 0H2V51M85 2v24m0 17v16m0 17v13m0-42h68"/>
+ <path d="M20 2h31M2 21v30M20 5h31M5 21v30m49 38V72q17 0 17 17m14-63h17q0 17-17 17m0 16h17q0 17-17 17"/>
+ <path d="M7 66h10V23h41V8H7zM17 23V12h38m-22 1v10M14 26v37m-7-19h10M5 70h19v14H5zM25 31h25v19H25zM80 7h-5v29h5z"/>
+ <circle cx="39" cy="72" r="9"/><circle cx="39" cy="72" r="6"/>
+ <path d="M87 15h53v29h10V5H87zm19 0V5m17 0v10m17 7h10M111 26h19v13h-19zM132 83h17V54h-17zM136 78V59q5-6 10 0v19q-5 6-10 0ZM91 86v-7h21v7zm25-1V74a5 5 0 0 1 10 0v11zm0-6h10m-16-27h16v9h-16z"/>
+ <circle cx="145" cy="33" r="3"/><circle cx="118" cy="56" r="2.6"/>
+ <path d="M111 7h9v6h-9zM112 42h6m4 0h6m-16-19h6m4 0h6"/>
+</svg>
