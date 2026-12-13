@@ -171,7 +171,7 @@ function renderSelectedWorks(rows,property){
     const input=document.createElement('input');input.type='text';input.inputMode=p.unit==='szt.'||p.unit==='kpl'?'numeric':'decimal';input.autocomplete='off';input.enterKeyHint='done';input.maxLength=12;input.dataset.workEdit=p.id;input.value=source.value;
     input.addEventListener('input',e=>{e.stopPropagation();source.value=input.value;calculate();queueCalcSave();});
     input.addEventListener('change',e=>e.stopPropagation());
-    input.addEventListener('blur',()=>{if(readNumber(source)===0)source.value='';calculate();saveCalc();});
+    input.addEventListener('blur',()=>{if(readNumber(source)===0){source.value='';if(typeof shopState!=='undefined'&&shopState)shopState.open.delete(p.id);}calculate();saveCalc();});
     input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();input.blur();}});
     const unit=document.createElement('span');unit.className='selected-unit';qty.append(input,unit);
    }else{const unit=document.createElement('span');unit.className='selected-percent';unit.textContent='+'+p.percent+'%';qty.append(unit);}
@@ -453,7 +453,7 @@ function copyFeedback(ok){const status=tr(ok?'Skopiowano wycenę. Wklej ją do w
 function renderEstimateExtras(){if(typeof detailUXReady!=='undefined'&&detailUXReady){if(form.dataset.calcMode==='detail')updateDetailUX();else updateFloatingDetail();}const visible=Boolean(leadEstimate);$('copyEstimate').hidden=true;$('modalCopy').hidden=!visible;$('estimateCount').textContent=visible&&leadEstimate.rows.length?tr('Pozycje: ','Робіт: ')+leadEstimate.rows.length:'';$('copyStatus').textContent='';$('modalCopyStatus').textContent=''}
 for(const id of ['copyEstimate','modalCopy'])$(id).addEventListener('click',async()=>copyFeedback(await copyEstimate()));
 $('messengerEstimate').addEventListener('click',()=>{if(!leadEstimate)return;const copying=copyEstimate();window.open('https://m.me/61592581974934','_blank','noopener,noreferrer');copying.then(copyFeedback);});
-$('items').addEventListener('click',e=>{const b=e.target.closest('[data-remove-work]');if(!b)return;const id=b.dataset.removeWork,room=roomDrafts.find(d=>d.id===b.dataset.roomId);if(room){room.values[id]=publicPriceById.get(id).priceMode==='percent'?false:'';delete room.template.applied[id];if(!room.template.blocked.includes(id))room.template.blocked.push(id);}else{const x=$(id);if(x.type==='checkbox')x.checked=false;else x.value='';}calculate();saveCalc();if(!leadEstimate)$('modal').close()});
+$('items').addEventListener('click',e=>{const b=e.target.closest('[data-remove-work]');if(!b)return;const id=b.dataset.removeWork,room=roomDrafts.find(d=>d.id===b.dataset.roomId);if(room){room.values[id]=publicPriceById.get(id).priceMode==='percent'?false:'';delete room.template.applied[id];if(!room.template.blocked.includes(id))room.template.blocked.push(id);}else{const x=$(id);if(x.type==='checkbox')x.checked=false;else x.value='';if(shopState)shopState.open.delete(id);}calculate();saveCalc();if(!leadEstimate)$('modal').close()});
 $('send').addEventListener('click',()=>{if(!leadEstimate)return;refreshLead();$('leadStatus').textContent='';$('leadDialog').showModal();$('leadTitle').focus({preventScroll:true});$('leadDialog').scrollTop=0});
 $('leadClose').addEventListener('click',()=>$('leadDialog').close());
 $('leadForm').addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('');$('leadStatus').textContent=''});
@@ -790,7 +790,7 @@ function setupShopUI(){
  form.querySelector('.property-type').after(optional,roomTools,host,basket);
  $('templateNext').addEventListener('click',()=>{optional.open=true;},{capture:true});
  shopState={filter:'walls',key:'',open:new Set(),room:activeRoomId};
- $('shopSearch').addEventListener('input',e=>{e.stopPropagation();renderShop(priceRows(publicPrices,activeQuantities(),form.querySelector('[name=property]:checked')?.value||'new'),form.querySelector('[name=property]:checked')?.value||'new');});
+ $('shopSearch').addEventListener('input',e=>{e.stopPropagation();calculate();});
  $('resetAll').addEventListener('click',()=>{if(!isCalcDirty()){shopState.open.clear();shopState.filter='walls';shopState.key='';$('shopSearch').value='';optional.open=false;calculate();}});
 }
 function shopCommit(p,value){
