@@ -109,9 +109,10 @@
 #c19Mount #c20Explanation p{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
 #c19Mount #c20Explanation #c20Assumptions{margin-top:6px}
 
-/* Category navigation: separate scrolling from icon tiles, no native scrollbar overlap. */
-#c19Mount .c20-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tz-card-gap);overflow:visible;padding:0}
-#c19Mount .c20-groups button{min-width:0;width:100%;min-height:54px;padding:5px 3px;border:1px solid var(--line);border-radius:var(--tz-radius-control);background:transparent;font-size:11px;line-height:1.2;text-align:center;white-space:normal}
+/* Compact horizontal category navigation with separate scrollbar clearance. */
+#c19Mount .c20-groups{display:flex;gap:var(--tz-card-gap);overflow-x:auto;overflow-y:hidden;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scroll-snap-type:x proximity;scroll-padding-inline:2px;overscroll-behavior-x:contain}
+#c19Mount .c20-groups button{flex:0 0 auto;min-width:78px;min-height:50px;padding:6px 9px;border:1px solid var(--line);border-radius:var(--tz-radius-control);background:transparent;font-size:11px;line-height:1.25;white-space:nowrap;scroll-snap-align:start}
 #c19Mount .c20-groups button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+#c19Mount .c20-groups::-webkit-scrollbar{height:3px}
+#c19Mount .c20-groups::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
 #c19Mount .c20-catalog{scrollbar-width:thin;scrollbar-color:var(--line) transparent;scrollbar-gutter:stable;padding-right:5px}
-@media(min-width:761px){#c19Mount .c20-groups{grid-template-columns:repeat(6,minmax(0,1fr))}}
