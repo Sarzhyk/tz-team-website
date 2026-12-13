@@ -199,3 +199,10 @@
 #c19Mount .c20-services{padding:0;gap:6px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
 #c19Mount .c20-services button{border-radius:var(--tz-radius-control);background:color-mix(in srgb,var(--ink) 5%,var(--card));border:1px solid color-mix(in srgb,var(--ink) 17%,var(--line));box-shadow:none}
 #c19Mount .c20-services button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,var(--card));box-shadow:inset 0 0 0 1px var(--accent)}
+
+
+/* v20.16 — symmetric catalogue gutters and dedicated scroll track. */
+#c19Mount .c20-catalog{box-sizing:border-box;padding:0 6px;scrollbar-gutter:stable both-edges;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#c19Mount .c20-catalog::-webkit-scrollbar{width:3px}
+#c19Mount .c20-catalog::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+#c19Mount .c20-catalog::-webkit-scrollbar-track{background:transparent}
