@@ -108,3 +108,10 @@
 
 #c19Mount #c20Explanation p{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
 #c19Mount #c20Explanation #c20Assumptions{margin-top:6px}
+
+/* Category navigation: separate scrolling from icon tiles, no native scrollbar overlap. */
+#c19Mount .c20-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tz-card-gap);overflow:visible;padding:0}
+#c19Mount .c20-groups button{min-width:0;width:100%;min-height:54px;padding:5px 3px;border:1px solid var(--line);border-radius:var(--tz-radius-control);background:transparent;font-size:11px;line-height:1.2;text-align:center;white-space:normal}
+#c19Mount .c20-groups button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+#c19Mount .c20-catalog{scrollbar-width:thin;scrollbar-color:var(--line) transparent;scrollbar-gutter:stable;padding-right:5px}
+@media(min-width:761px){#c19Mount .c20-groups{grid-template-columns:repeat(6,minmax(0,1fr))}}
