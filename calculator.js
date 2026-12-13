@@ -171,7 +171,7 @@ function mount(host,callbacks={}){
   const hostModel=find('c21Model'),r=active();
   hostModel.hidden=mode!=='room';if(hostModel.hidden)return;
   const valid=parse(r.area)>=1&&parse(r.area)<=500, a=valid?parse(r.area):9;
-  if(!valid||!r.kind){const k=JSON.stringify(['empty',lang,r.id,r.kind]);if(modelKey!==k){modelKey=k;hostModel.innerHTML='<div class="c28-empty-preview"><span>'+svg(serviceIcons[r.kind]||'grid')+'</span><small>'+esc(r.kind?t('Wpisz powierzchnię, aby zobaczyć model','Вкажіть площу, щоб побачити модель'):t('Wybierz pomieszczenie','Оберіть приміщення'))+'</small></div>';}return;}
+  if(!valid||!r.kind){const k=JSON.stringify(['empty',lang,r.id,r.kind]);if(modelKey!==k){modelKey=k;hostModel.innerHTML='<div class="c28-empty-preview"><span>'+svg(serviceIcons[r.kind]||'grid')+'</span><small>'+esc(r.kind?t('Podgląd pomieszczenia','Попередній вигляд приміщення'):t('Wybierz pomieszczenie','Оберіть приміщення'))+'</small></div>';}return;}
   const isWall=r.kind==='walls',isFlat=['tile','floor'].includes(r.kind);
   let w=Math.sqrt(a),d=w,h=2.5;
   if(isWall){w=a/h;d=Math.min(2,w*.65);}
@@ -528,7 +528,7 @@ function mount(host,callbacks={}){
   find('c20Review').hidden=!review&&!e.rooms.find(x=>x.room.id===r.id)?.rows.length&&!e.invalid;
   find('c20AddRoom').disabled=!r.kind||!(parse(r.area)>=1&&parse(r.area)<=500)||state().rooms.length>=100;
   const ready=!e.invalid&&e.rows.length>0;find('c19Inquiry').disabled=!ready;find('c19Messenger').disabled=!ready;host.querySelector('.c25-bottom').classList.toggle('c25-ready',ready);
-  const badArea=r.area!==''&&!(parse(r.area)>=1&&parse(r.area)<=500);find('c19Area').setAttribute('aria-invalid',String(badArea));find('c20AreaHint').hidden=!badArea;find('c20AreaHint').textContent=badArea?t('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):r.kind&&r.area===''?t('Podaj powierzchnię pomieszczenia.','Вкажіть площу приміщення.'):'';
+  const badArea=r.area!==''&&!(parse(r.area)>=1&&parse(r.area)<=500);find('c19Area').setAttribute('aria-invalid',String(badArea));find('c20AreaHint').hidden=!badArea&&!(r.kind&&r.area==='');find('c20AreaHint').textContent=badArea?t('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):r.kind&&r.area===''?t('Podaj powierzchnię pomieszczenia.','Вкажіть площу приміщення.'):'';
   if(!areaFrame)drawModel();renderFixtures();
  }
  function catalog(){
