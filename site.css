@@ -1991,3 +1991,6 @@ html[data-theme=dark] #kalkulator #c19Mount .c20-shell{border-color:rgba(197,139
   mask-image:linear-gradient(to bottom,#000 0%,#000 38%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.40) 78%,transparent 100%);
  }
 }
+
+/* v22.6 — slightly smaller, softer hero logo; preserve header layout. */
+html[data-theme] .hero .topbar .brand img{transform:scale(.85);transform-origin:left center;opacity:.8}
