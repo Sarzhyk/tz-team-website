@@ -116,9 +116,8 @@ processAlt.addEventListener('loadedmetadata',()=>{processAlt.playbackRate=1.15;i
 processVideo.addEventListener('play',()=>{processToggle.classList.remove('needs-play');updateProcessButton()});
 processVideo.addEventListener('pause',updateProcessButton);
 processToggle.addEventListener('click',pauseProcess);
-if('IntersectionObserver' in window){const processObserver=new IntersectionObserver(entries=>{for(const entry of entries){processVisible=entry.isIntersecting&&entry.intersectionRatio>=.15;syncProcessPlayback()}},{threshold:[0,.15]});processObserver.observe(processVideo.parentElement);const preloadObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){if(!processVideo.getAttribute('src')){processVideo.preload='metadata';processVideo.src=processVideo.dataset.src;}preloadObserver.disconnect()}},{rootMargin:'250px'});preloadObserver.observe(processCard)}else{processVisible=true;syncProcessPlayback()}
-document.addEventListener('visibilitychange',syncProcessPlayback);
-processReduced.addEventListener?.('change',syncProcessPlayback);
+// Portfolio preview stays static; video loads only in the explicitly opened viewer.
+
 
 let projectCurrent=0,photoProject=0,photoCurrent=0;
 function moveGallery(delta){
@@ -245,7 +244,7 @@ document.querySelectorAll('.hero .cta a[href="#kalkulator"]').forEach(link=>{
  function locationNavigate(id){
   $('locationDialog').close();
   const target=$(id),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+  requestAnimationFrame(()=>target.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'}));
  }
  $('locationCalc').onclick=()=>locationNavigate('kalkulator');
  $('locationContact').onclick=()=>locationNavigate('kontakt');
@@ -338,7 +337,7 @@ document.querySelectorAll('.hero .cta a[href="#kalkulator"]').forEach(link=>{
    updateGoogleConsent();
    if(gaStarted&&!a)window['ga-disable-'+gaId]=true;
   }
-  if(revoke&&loaded&&saved){location.reload();return}
+  if(revoke&&loaded&&saved){try{sessionStorage.setItem('tz-consent-scroll',String(window.scrollY))}catch(e){}location.reload();return}
   if(gaStarted&&a)window['ga-disable-'+gaId]=false;
   if(pixelStarted&&m&&window.fbq)window.fbq('consent','grant');
   if(marketing){campaignSource();startPixel()}
@@ -382,3 +381,6 @@ calculator=window.TZCalculator.mount($('c19Mount'),{
 });
 let initialLanguage='pl';try{if(localStorage.getItem('tz-lang')==='ua')initialLanguage='ua';}catch(e){}
 setLang(initialLanguage);
+
+// Restore position after a consent-revocation reload only.
+try{const y=sessionStorage.getItem('tz-consent-scroll');if(y!==null){sessionStorage.removeItem('tz-consent-scroll');const restore=()=>window.scrollTo({top:Math.max(0,Number(y)||0),behavior:'instant'});if(document.readyState==='complete')requestAnimationFrame(restore);else window.addEventListener('load',restore,{once:true});}}catch(e){}
