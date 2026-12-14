@@ -154,7 +154,8 @@ function mount(host,callbacks={}){
   const included=p=>q[p.id]>0||own(r.overrides,p.id)&&!validQuantity(p,r.overrides[p.id]);
   find('c20Search').placeholder=t('Szukaj usługi…','Знайти послугу…');
   find('c20Search').setAttribute('aria-label',find('c20Search').placeholder);
-  find('c20Groups').innerHTML=groups.map(g=>'<button type="button" data-group="'+g[0]+'" aria-pressed="'+(!selected&&!query&&category===g[0])+'">'+svg(g[3])+esc(t(g[1],g[2]))+'</button>').join('');
+  const groupMarkup=groups.map(g=>'<button type="button" data-group="'+g[0]+'" aria-pressed="'+(!selected&&!query&&category===g[0])+'">'+svg(g[3])+esc(t(g[1],g[2]))+'</button>').join('');
+  if(find('c20Groups').dataset.renderKey!==groupMarkup){find('c20Groups').innerHTML=groupMarkup;find('c20Groups').dataset.renderKey=groupMarkup;}
   const only=mode==='room'||selected;
   const items=publicPrices.filter(p=>matches(p,query,only||query?'all':category,state().property)&&(!only||included(p)));
   find('c20CatalogTitle').textContent=only?t('Wybrane prace','Вибрані роботи'):query?t('Wyniki wyszukiwania','Результати пошуку'):t(groups.find(g=>g[0]===category)[1],groups.find(g=>g[0]===category)[2]);
@@ -179,7 +180,7 @@ function mount(host,callbacks={}){
   find('c20AddRoom').textContent=t('+ Dodaj pomieszczenie','+ Додати приміщення');find('c20Reset').innerHTML='<svg class="c19-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5"/></svg>'+esc(t('Wyczyść','Скинути'));find('c19Inquiry').innerHTML=svg('mail')+esc(t('Napisz','Написати'));
   find('c20Search').value=query;catalog();refresh();
  }
- function area(v){active().area=v;active().geometry=null;change();refresh();if(review)catalog();}
+ function area(v){if(active().area===v&&!active().geometry)return;active().area=v;active().geometry=null;change();refresh();if(review)catalog();}
  function syncRange(v){const el=find('c20Range'),n=Math.max(0,Math.min(50,parse(v)||0));el.value=n;el.style.setProperty('--progress',(n/50*100)+'%');}
  find('c19Area').oninput=e=>{syncRange(e.target.value);area(e.target.value);};
  find('c20Range').oninput=e=>{const v=e.target.value==='0'?'':e.target.value;find('c19Area').value=v;syncRange(v);area(v);};
