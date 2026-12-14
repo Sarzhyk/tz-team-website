@@ -100,7 +100,7 @@ function playProcess(){
  }
 }
 function syncProcessPlayback(){
- if(processVisible&&!document.hidden&&!processReduced.matches&&!processPausedByUser&&!$('photoDialog').open)playProcess();
+ if(processVisible&&!document.hidden&&!processReduced.matches&&!navigator.connection?.saveData&&!processPausedByUser&&!$('photoDialog').open)playProcess();
  else pauseProcess();
 }
 processVideo.addEventListener('error',()=>{
@@ -116,7 +116,15 @@ processAlt.addEventListener('loadedmetadata',()=>{processAlt.playbackRate=1.15;i
 processVideo.addEventListener('play',()=>{processToggle.classList.remove('needs-play');updateProcessButton()});
 processVideo.addEventListener('pause',updateProcessButton);
 processToggle.addEventListener('click',pauseProcess);
-// Portfolio preview stays static; video loads only in the explicitly opened viewer.
+// Load the muted preview shortly before it enters view; pause offscreen.
+if('IntersectionObserver' in window){
+ const preloadObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){if(!processReduced.matches&&!navigator.connection?.saveData&&!processVideo.getAttribute('src')){processVideo.preload='metadata';processVideo.src=processVideo.dataset.src;}preloadObserver.disconnect();}},{rootMargin:'300px'});
+ preloadObserver.observe(processCard);
+ const playbackObserver=new IntersectionObserver(entries=>{for(const entry of entries){processVisible=entry.isIntersecting&&entry.intersectionRatio>=.15;syncProcessPlayback();}},{threshold:[0,.15]});
+ playbackObserver.observe(processVideo.parentElement);
+}else{processVisible=true;syncProcessPlayback();}
+document.addEventListener('visibilitychange',syncProcessPlayback);
+processReduced.addEventListener?.('change',syncProcessPlayback);
 
 
 let projectCurrent=0,photoProject=0,photoCurrent=0;
