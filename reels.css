@@ -48,3 +48,22 @@ html[data-theme] #realizacje .project-track .project-detail{min-height:0;padding
 #realizacje .tzr-media-label{position:absolute;right:7px;bottom:7px;background:#171614b8;color:white;padding:4px 7px;font-size:11px;border-radius:6px;pointer-events:none}
 @media(max-width:760px){html[data-theme] #realizacje .project-track,#realizacje .project-track{grid-auto-columns:46%;gap:10px}html[data-theme] #realizacje .project-track>.project-card>.tzr-cover,html[data-theme] #realizacje .project-track>.project-card>.tzr-photo-mosaic{border-radius:13px}html[data-theme] #realizacje .project-track .project-copy :is(h3,h4){font-size:13px}html[data-theme] #realizacje .project-track .project-copy p{font-size:11.5px}}
 @media(max-width:350px){html[data-theme] #realizacje .project-track,#realizacje .project-track{grid-auto-columns:56%}}
+
+/* Match the soft, frameless lower edge of the original Shorts covers. */
+html[data-theme] #realizacje .project-track>.project-card,
+html[data-theme] #realizacje .project-track>#processCard{
+ border:0!important;outline:0;box-shadow:none;background:transparent;overflow:visible
+}
+#realizacje .tzr-photo-mosaic{position:relative;background:transparent;gap:2px;isolation:isolate}
+#realizacje .tzr-photo-mosaic .tzr-photo-tile{background:transparent;border:0;box-shadow:none;border-radius:0;
+ -webkit-mask-image:none;mask-image:none}
+#realizacje .tzr-photo-mosaic::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(to bottom,transparent 68%,color-mix(in srgb,var(--bg,#171614) 35%,transparent) 83%,var(--bg,#171614) 100%)}
+#realizacje .tzr-photo-mosaic{
+ -webkit-mask-image:linear-gradient(to bottom,#000 75%,transparent 100%);
+ mask-image:linear-gradient(to bottom,#000 75%,transparent 100%)
+}
+#realizacje .tzr-media-label{bottom:15%;z-index:2;border:0;background:#171614a6}
+html[data-theme] #realizacje .project-track>.project-card>.project-copy,
+html[data-theme] #realizacje .project-track>#processCard>.project-copy{
+ border:0;box-shadow:none;background:transparent;padding:0 2px;gap:5px
+}
