@@ -25,6 +25,13 @@
   const next = dialog.querySelector('[data-tzr-next]');
   const close = dialog.querySelector('[data-tzr-close]');
   const cards = [];
+  const nav=root.querySelector('.tzr-arrows');
+  nav.classList.replace('tzr-arrows','project-nav');
+  const scrollPrev=nav.querySelector('[data-tzr-scroll-prev]'), scrollNext=nav.querySelector('[data-tzr-scroll-next]');
+  const arrow='<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg>';
+  scrollPrev.innerHTML=arrow;scrollPrev.firstElementChild.style.transform='rotate(180deg)';scrollNext.innerHTML=arrow;
+  const index=make('span','tzr-index');index.setAttribute('aria-live','polite');index.style.cssText='display:flex;align-items:center;justify-content:center;gap:4px;min-width:29px;font-size:13.8px;font-weight:400;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums';
+  const number=make('strong','','1');number.style.cssText='font-weight:650;color:var(--accent)';index.append(number,make('span','','/'),make('span','',String(items.length)));nav.insertBefore(index,scrollNext);
   let current=0, opener=null, start=null;
   function localized(el, values){el.dataset.pl=values[0];el.dataset.ua=values[1];el.textContent=values[lang()];}
   function validFB(value){try{const url=new URL(value);return url.protocol==='https:' && (url.hostname==='facebook.com'||url.hostname.endsWith('.facebook.com')||url.hostname==='fb.watch');}catch{return false;}}
@@ -49,17 +56,32 @@
     error.textContent=tr('Nie można odtworzyć filmu. Spróbuj ponownie.','Не вдалося відтворити відео. Спробуйте ще раз.');
   }
   function load(autoplay){video.pause();error.hidden=true;const item=items[current];video.poster=media(item.id)+'.webp';video.src=media(item.id)+'.mp4';video.load();refresh();if(autoplay)video.play().catch(()=>{});}
-  function move(step){const n=current+step;if(n<0||n>=items.length)return;current=n;load(true);}
+  function move(step){const n=current+step;if(n<0||n>=items.length)return;current=n;load(true);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&video.animate)video.animate([{opacity:.55,transform:`translateX(${step*12}px)`},{opacity:1,transform:'translateX(0)'}],{duration:160,easing:'ease-out'});}
   close.addEventListener('click',()=>dialog.close());prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
   video.addEventListener('error',()=>{if(dialog.open&&video.hasAttribute('src'))error.hidden=false;});
   dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load();if(opener)opener.focus({preventScroll:true});opener=null;});
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   dialog.addEventListener('keydown',e=>{if(e.target===video)return;if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();move(['ArrowDown','ArrowRight'].includes(e.key)?1:-1);}});
   const stage=dialog.querySelector('.tzr-stage');
-  stage.addEventListener('touchstart',e=>{start={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
-  stage.addEventListener('touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.4)move(dy<0?1:-1);},{passive:true});
-  const scroll = step => {const card=track.querySelector('.tzr-card');if(card)track.scrollBy({left:step*(card.offsetWidth+(parseFloat(getComputedStyle(track).columnGap)||0)),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
-  root.querySelector('[data-tzr-scroll-prev]').onclick=()=>scroll(-1);root.querySelector('[data-tzr-scroll-next]').onclick=()=>scroll(1);
+  stage.style.touchAction='pan-y';
+  stage.addEventListener('touchstart',e=>{start=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+  stage.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+  stage.addEventListener('touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)move(dx<0?1:-1);},{passive:true});
+  // Allow every card to reach the leading snap position, including the last.
+  track.style.gridTemplateColumns='none';
+  track.style.paddingRight='0';
+  let active=0;
+  const cardNodes=Array.from(track.children);
+  const tail=make('div');tail.setAttribute('aria-hidden','true');tail.style.cssText='pointer-events:none;min-width:0;';track.append(tail);
+  function position(i){return cardNodes[i].offsetLeft-cardNodes[0].offsetLeft;}
+  function layout(){const gap=parseFloat(getComputedStyle(track).columnGap)||0;const width=Math.max(0,track.clientWidth-cardNodes[0].offsetWidth-gap);tail.style.width=width+'px';tail.style.display=width>0?'block':'none';tail.style.gridColumn='auto';track.style.gridTemplateColumns=cardNodes.map(()=>cardNodes[0].offsetWidth+'px').concat(width>0?[width+'px']:[]).join(' ');sync();}
+  function sync(){let best=Infinity;cardNodes.forEach((_,i)=>{const d=Math.abs(track.scrollLeft-position(i));if(d<best){best=d;active=i;}});number.textContent=String(active+1);scrollPrev.disabled=active===0;scrollNext.disabled=active===items.length-1;}
+  function scroll(step){const i=Math.max(0,Math.min(items.length-1,active+step));track.scrollTo({left:position(i),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  scrollPrev.onclick=()=>scroll(-1);scrollNext.onclick=()=>scroll(1);
+  track.addEventListener('scroll',sync,{passive:true});
+  // Reset explicit columns before measuring responsive card widths.
+  function resize(){track.style.gridTemplateColumns='none';layout();}
+  window.addEventListener('resize',resize,{passive:true});resize();
   const onLang=()=>{root.querySelectorAll('[data-pl][data-ua]').forEach(el=>el.textContent=el.dataset[lang()?'ua':'pl']);dialog.querySelectorAll('[data-pl][data-ua]').forEach(el=>el.textContent=el.dataset[lang()?'ua':'pl']);refresh();};
   new MutationObserver(onLang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   onLang();
