@@ -85,49 +85,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('langMenu').hidd
 const projectData=[{"p":"Jasna łazienka ze złotymi akcentami","u":"Світла ванна із золотистими акцентами","dp":"Płytki imitujące marmur, ciepła faktura drewna i złota armatura tworzą eleganckie, spójne wnętrze.","du":"Плитка під мармур, тепла текстура дерева та золотиста сантехніка створюють елегантний, цілісний інтер’єр.","photos":["./assets/portfolio-white-detail-1.svg","./assets/portfolio-white-detail-2.svg","./assets/portfolio-white-detail-3.svg","./assets/tz-process-loop.mp4"],"preview":false,"facebookUrl":""},{"p":"Łazienka w czerni i drewnie","u":"Ванна кімната в чорних тонах і дереві","dp":"Nowoczesna łazienka z płytkami imitującymi czarny marmur ze złotymi żyłkami i ciepłą strukturą drewna. Całość uzupełniają kontrastowa ceramika sanitarna, podwieszane meble i dekoracyjne oświetlenie.","du":"Сучасна ванна кімната з плиткою під чорний мармур із золотистими прожилками та теплою текстурою дерева. Інтер’єр доповнюють контрастна сантехніка, підвісні меблі та декоративне освітлення.","photos":["./assets/portfolio-7112.jpg","./assets/portfolio-7113.jpg"],"preview":false,"facebookUrl":""},{"p":"Łazienka z ciemnym kamieniem","u":"Ванна кімната з темним каменем","dp":"Elegancka łazienka z płytkami imitującymi ciemny kamień, jasną podłogą i przeszkloną kabiną prysznicową. Drewniane akcenty, czarna ceramika i podświetlane lustro tworzą spójne wnętrze.","du":"Елегантна ванна кімната з плиткою під темний камінь, світлою підлогою та скляною душовою кабіною. Деревні акценти, чорна сантехніка та підсвічування дзеркала створюють цілісний інтер’єр.","photos":["./assets/portfolio-7625.jpg","./assets/portfolio-7626.jpg"],"preview":false,"facebookUrl":""}];
 const track=$('projectTrack'),projectCards=[...track.querySelectorAll('.project-card')];
 track.addEventListener('portfolio:updated',()=>{projectCards.splice(0,projectCards.length,...track.querySelectorAll('.project-card'));renderedProject=-1;queueProjectSync();});
-const processVideo=$('processVideo'),processAlt=$('processAlt'),processToggle=$('processToggle'),processCard=$('processCard');
-const processReduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-let processVisible=false,processPausedByUser=false,processFallback=false;
-function updateProcessButton(){
- processToggle.setAttribute('aria-label',tr('Powiększ film','Збільшити відео'));
- processToggle.innerHTML='<svg class="ico" aria-hidden="true"><use href="#portfolio-expand"/></svg>';
-}
-function pauseProcess(){processVideo.pause();processAlt.pause()}
-function playProcess(){
- if(!processVideo.getAttribute('src')){processVideo.preload='auto';processVideo.src=processVideo.dataset.src;}
- for(const video of [processVideo]){
-  video.muted=true;video.defaultMuted=true;video.defaultPlaybackRate=processFallback?1.15:1;video.playbackRate=processFallback?1.15:1;
-  video.play().catch(()=>{if(video===processVideo&&!video.error){updateProcessButton();processToggle.classList.add('needs-play')}});
- }
-}
-function syncProcessPlayback(){
- if(processVisible&&!document.hidden&&!processReduced.matches&&!navigator.connection?.saveData&&!processPausedByUser&&!$('photoDialog').open&&!$('tzr-dialog').open)playProcess();
- else pauseProcess();
-}
-processVideo.addEventListener('error',()=>{
- if(processFallback){processToggle.classList.add('needs-play');return;}
- processFallback=true;
- processVideo.parentElement.classList.remove('is-fallback');
- processAlt.hidden=true;
- processVideo.src=processVideo.dataset.fallback;
- if(processVisible&&!document.hidden&&!processPausedByUser&&!processReduced.matches&&!$('photoDialog').open&&!$('tzr-dialog').open)playProcess();
-});
-processVideo.addEventListener('loadedmetadata',()=>{processVideo.playbackRate=processFallback?1.15:1});
-processAlt.addEventListener('loadedmetadata',()=>{processAlt.playbackRate=1.15;if(Number.isFinite(processAlt.duration)&&processAlt.duration>1)processAlt.currentTime=processAlt.duration*.5});
-processVideo.addEventListener('play',()=>{processToggle.classList.remove('needs-play');updateProcessButton()});
-processVideo.addEventListener('pause',updateProcessButton);
-processToggle.addEventListener('click',pauseProcess);
-// Load the muted preview shortly before it enters view; pause offscreen.
-if('IntersectionObserver' in window){
- const preloadObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){if(!processReduced.matches&&!navigator.connection?.saveData&&!processVideo.getAttribute('src')){processVideo.preload='metadata';processVideo.src=processVideo.dataset.src;}preloadObserver.disconnect();}},{rootMargin:'300px'});
- preloadObserver.observe(processCard);
- const playbackObserver=new IntersectionObserver(entries=>{for(const entry of entries){processVisible=entry.isIntersecting&&entry.intersectionRatio>=.15;syncProcessPlayback();}},{threshold:[0,.15]});
- playbackObserver.observe(processVideo.parentElement);
-}else{processVisible=true;syncProcessPlayback();}
-document.addEventListener('visibilitychange',syncProcessPlayback);
-$('tzr-dialog').addEventListener('close',syncProcessPlayback);
-processReduced.addEventListener?.('change',syncProcessPlayback);
-
+function updateProcessButton(){}
+function pauseProcess(){}
+function syncProcessPlayback(){}
+const processFallback=false;
+const processVideo={dataset:{fallback:'./assets/tz-renovation.mp4'}};
 
 let projectCurrent=0,photoProject=0,photoCurrent=0;
 function moveGallery(delta){
@@ -139,7 +101,7 @@ function moveGallery(delta){
 function movePhotoProject(delta){photoProject=(photoProject+delta+projectData.length)%projectData.length;renderPhoto(0);}
 function currentProject(){
  const max=Math.max(0,track.scrollWidth-track.clientWidth);
- if(max>2&&track.scrollLeft>=max-2)return projectCards.length-1;
+ if(!projectCards.length)return 0;if(max>2&&track.scrollLeft>=max-2)return projectCards.length-1;
  const start=track.getBoundingClientRect().left;
  let best=0,distance=Infinity;
  for(let i=0;i<projectCards.length;i++){const d=Math.abs(projectCards[i].getBoundingClientRect().left-start);if(d<distance){best=i;distance=d;}}
