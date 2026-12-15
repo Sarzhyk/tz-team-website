@@ -1,19 +1,19 @@
 /* Isolated video portfolio; inherits site colors and typography. */
-#tz-reels{min-width:0;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink)}
-#tz-reels .tzr-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-#tz-reels .tzr-heading h3{font-size:clamp(17px,3.8vw,22px);font-weight:730;letter-spacing:-.025em;margin:0}
-#tz-reels .tzr-heading p{font-size:12px;color:var(--muted);margin:3px 0 0}
-#tz-reels .tzr-arrows{display:flex;gap:6px;flex:none}
-#tz-reels .tzr-arrows button,#tzr-dialog .tzr-nav button,#tzr-dialog .tzr-close{display:grid;place-items:center;border:1px solid var(--line,#4c4943);background:var(--card,#222);color:var(--ink,#fff);border-radius:12px;width:36px;height:36px;font:inherit;font-size:22px;cursor:pointer;padding:0;line-height:1}
-#tz-reels .tzr-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--accent) transparent;padding:0 0 8px;overscroll-behavior-x:contain}
-#tz-reels .tzr-card{min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
-#tz-reels .tzr-cover{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;padding:0;border:0;border-radius:15px;background:#171614;cursor:pointer;width:100%}
-#tz-reels .tzr-cover img{display:block;width:100%;height:100%;object-fit:cover}
-#tz-reels .tzr-play{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border:1px solid #ffffffa0;border-radius:50%;background:#121110ad;color:white;display:grid;place-items:center;backdrop-filter:blur(3px)}
-#tz-reels .tzr-copy{padding:0 2px;display:grid;gap:5px}
-#tz-reels .tzr-copy h4{font-size:14px;line-height:1.25;margin:0;font-weight:700}
-#tz-reels .tzr-copy p{font-size:12px;line-height:1.45;margin:0;color:var(--muted)}
-#tz-reels .tzr-card-link,#tzr-dialog .tzr-facebook{color:var(--accent,#c58b52);font-size:12px;font-weight:650;text-decoration:none;overflow-wrap:anywhere}
+#realizacje{min-width:0;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink)}
+#realizacje .tzr-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#realizacje .tzr-heading h3{font-size:clamp(17px,3.8vw,22px);font-weight:730;letter-spacing:-.025em;margin:0}
+#realizacje .tzr-heading p{font-size:12px;color:var(--muted);margin:3px 0 0}
+#realizacje .tzr-arrows{display:flex;gap:6px;flex:none}
+#realizacje .tzr-arrows button,#tzr-dialog .tzr-nav button,#tzr-dialog .tzr-close{display:grid;place-items:center;border:1px solid var(--line,#4c4943);background:var(--card,#222);color:var(--ink,#fff);border-radius:12px;width:36px;height:36px;font:inherit;font-size:22px;cursor:pointer;padding:0;line-height:1}
+#realizacje .tzr-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--accent) transparent;padding:0 0 8px;overscroll-behavior-x:contain}
+#realizacje .tzr-card{min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+#realizacje .tzr-cover{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;padding:0;border:0;border-radius:15px;background:#171614;cursor:pointer;width:100%}
+#realizacje .tzr-cover img{display:block;width:100%;height:100%;object-fit:cover}
+#realizacje .tzr-play{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border:1px solid #ffffffa0;border-radius:50%;background:#121110ad;color:white;display:grid;place-items:center;backdrop-filter:blur(3px)}
+#realizacje .tzr-copy{padding:0 2px;display:grid;gap:5px}
+#realizacje .tzr-copy h4{font-size:14px;line-height:1.25;margin:0;font-weight:700}
+#realizacje .tzr-copy p{font-size:12px;line-height:1.45;margin:0;color:var(--muted)}
+#realizacje .tzr-card-link,#tzr-dialog .tzr-facebook{color:var(--accent,#c58b52);font-size:12px;font-weight:650;text-decoration:none;overflow-wrap:anywhere}
 #tzr-dialog{border:1px solid var(--line,#4c4943);border-radius:18px;background:var(--card,#171614);color:var(--ink,#fff);padding:12px;width:min(440px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;box-sizing:border-box;margin:auto}
 #tzr-dialog::backdrop{background:#000c}
 #tzr-dialog .tzr-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
@@ -24,7 +24,18 @@
 #tzr-dialog .tzr-title{font-size:17px;margin:10px 0 4px;line-height:1.2}
 #tzr-dialog .tzr-desc{font-size:13px;line-height:1.45;margin:0 0 8px;color:var(--muted,#aaa)}
 #tzr-dialog .tzr-error{font-size:13px;color:var(--ink,#fff);margin:8px 0}
-#tz-reels [hidden],#tzr-dialog [hidden]{display:none!important}
-#tz-reels button:focus-visible,#tzr-dialog button:focus-visible,#tzr-dialog a:focus-visible,#tz-reels a:focus-visible{outline:2px solid var(--accent,#c58b52);outline-offset:2px}
-@media(max-width:760px){#tz-reels .tzr-track{grid-auto-columns:46%;gap:10px}#tz-reels .tzr-cover{border-radius:13px}#tz-reels .tzr-copy h4{font-size:13px}#tz-reels .tzr-copy p{font-size:11.5px}}
-@media(max-width:350px){#tz-reels .tzr-track{grid-auto-columns:56%}}
+#realizacje [hidden],#tzr-dialog [hidden]{display:none!important}
+#realizacje button:focus-visible,#tzr-dialog button:focus-visible,#tzr-dialog a:focus-visible,#realizacje a:focus-visible{outline:2px solid var(--accent,#c58b52);outline-offset:2px}
+@media(max-width:760px){#realizacje .tzr-track{grid-auto-columns:46%;gap:10px}#realizacje .tzr-cover{border-radius:13px}#realizacje .tzr-copy h4{font-size:13px}#realizacje .tzr-copy p{font-size:11.5px}}
+@media(max-width:350px){#realizacje .tzr-track{grid-auto-columns:56%}}
+
+/* One mixed portfolio carousel; shared card geometry and typography. */
+#realizacje .tzr-card{gap:0}
+#realizacje .tzr-card .tzr-cover,#realizacje .tzr-photo-mosaic{width:100%;aspect-ratio:var(--tz-media-ratio,1);flex:none;border-radius:0;overflow:hidden}
+#realizacje .tzr-card .tzr-cover img{object-fit:cover;object-position:center}
+#realizacje .tzr-card .tzr-play{top:50%}
+#realizacje .tzr-card .tzr-copy h4{font-size:inherit;font-weight:700}
+#realizacje .tzr-card .tzr-copy p{font-size:inherit}
+#realizacje .tzr-photo-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--card)}
+#realizacje .tzr-photo-tile{display:block;min-width:0;min-height:0;border:0;padding:0;background:var(--card);overflow:hidden;cursor:zoom-in}
+#realizacje .tzr-photo-tile img{display:block;width:100%;height:100%;object-fit:cover}
