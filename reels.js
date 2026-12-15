@@ -67,15 +67,15 @@
   const order=[clips.jasna,photos[0],clips.wanna,photos[1],clips.prysznic,photos[2],clips.skos];
   order.filter(Boolean).forEach(card=>track.append(card));
   // Replace single-photo covers with two real photos from their existing galleries.
-  photos.slice(1).forEach((card,i)=>{
-    const cover=card.querySelector('.project-cover');const project=i+1;
-    const sources=projectData[project].photos;
-    const mosaic=make('div','tzr-photo-mosaic');
+  photos.forEach((card,project)=>{
+    const cover=card.querySelector('.process-mosaic')||card.querySelector('.project-cover');
+    const sources=projectData[project].photos.filter(src=>!/\.mp4$/i.test(src));
+    const mosaic=make('div','tzr-photo-mosaic');mosaic.dataset.count=String(sources.length);
     sources.forEach((src,j)=>{
       const button=make('button','tzr-photo-tile');button.type='button';
       const img=make('img');img.src=src;img.loading='lazy';img.decoding='async';img.alt=projectData[project].p+' — '+(j+1);
       button.append(img);button.addEventListener('click',()=>{photoProject=project;document.getElementById('photoDialog').showModal();pauseProcess();renderPhoto(j);document.getElementById('photoClose').focus({preventScroll:true});});mosaic.append(button);
-    });cover.replaceWith(mosaic);
+    });const badge=make('span','tzr-media-label');localized(badge,[sources.length+' zdjęcia',sources.length+' фото']);mosaic.append(badge);cover.replaceWith(mosaic);
   });
   track.dispatchEvent(new Event('portfolio:updated'));
   const onLang=()=>{root.querySelectorAll('[data-pl][data-ua]').forEach(el=>el.textContent=el.dataset[lang()?'ua':'pl']);dialog.querySelectorAll('[data-pl][data-ua]').forEach(el=>el.textContent=el.dataset[lang()?'ua':'pl']);refresh();};
