@@ -84,6 +84,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('langMenu').hidd
 // Native horizontal portfolio carousel, grouped photo viewer.
 const projectData=[{"p":"Jasna łazienka ze złotymi akcentami","u":"Світла ванна із золотистими акцентами","dp":"Płytki imitujące marmur, ciepła faktura drewna i złota armatura tworzą eleganckie, spójne wnętrze.","du":"Плитка під мармур, тепла текстура дерева та золотиста сантехніка створюють елегантний, цілісний інтер’єр.","photos":["./assets/portfolio-white-detail-1.svg","./assets/portfolio-white-detail-2.svg","./assets/portfolio-white-detail-3.svg","./assets/tz-process-loop.mp4"],"preview":false,"facebookUrl":""},{"p":"Łazienka w czerni i drewnie","u":"Ванна кімната в чорних тонах і дереві","dp":"Nowoczesna łazienka z płytkami imitującymi czarny marmur ze złotymi żyłkami i ciepłą strukturą drewna. Całość uzupełniają kontrastowa ceramika sanitarna, podwieszane meble i dekoracyjne oświetlenie.","du":"Сучасна ванна кімната з плиткою під чорний мармур із золотистими прожилками та теплою текстурою дерева. Інтер’єр доповнюють контрастна сантехніка, підвісні меблі та декоративне освітлення.","photos":["./assets/portfolio-7112.jpg","./assets/portfolio-7113.jpg"],"preview":false,"facebookUrl":""},{"p":"Łazienka z ciemnym kamieniem","u":"Ванна кімната з темним каменем","dp":"Elegancka łazienka z płytkami imitującymi ciemny kamień, jasną podłogą i przeszkloną kabiną prysznicową. Drewniane akcenty, czarna ceramika i podświetlane lustro tworzą spójne wnętrze.","du":"Елегантна ванна кімната з плиткою під темний камінь, світлою підлогою та скляною душовою кабіною. Деревні акценти, чорна сантехніка та підсвічування дзеркала створюють цілісний інтер’єр.","photos":["./assets/portfolio-7625.jpg","./assets/portfolio-7626.jpg"],"preview":false,"facebookUrl":""}];
 const track=$('projectTrack'),projectCards=[...track.querySelectorAll('.project-card')];
+track.addEventListener('portfolio:updated',()=>{projectCards.splice(0,projectCards.length,...track.querySelectorAll('.project-card'));renderedProject=-1;queueProjectSync();});
 const processVideo=$('processVideo'),processAlt=$('processAlt'),processToggle=$('processToggle'),processCard=$('processCard');
 const processReduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 let processVisible=false,processPausedByUser=false,processFallback=false;
@@ -100,7 +101,7 @@ function playProcess(){
  }
 }
 function syncProcessPlayback(){
- if(processVisible&&!document.hidden&&!processReduced.matches&&!navigator.connection?.saveData&&!processPausedByUser&&!$('photoDialog').open)playProcess();
+ if(processVisible&&!document.hidden&&!processReduced.matches&&!navigator.connection?.saveData&&!processPausedByUser&&!$('photoDialog').open&&!$('tzr-dialog').open)playProcess();
  else pauseProcess();
 }
 processVideo.addEventListener('error',()=>{
@@ -109,7 +110,7 @@ processVideo.addEventListener('error',()=>{
  processVideo.parentElement.classList.remove('is-fallback');
  processAlt.hidden=true;
  processVideo.src=processVideo.dataset.fallback;
- if(processVisible&&!document.hidden&&!processPausedByUser&&!processReduced.matches&&!$('photoDialog').open)playProcess();
+ if(processVisible&&!document.hidden&&!processPausedByUser&&!processReduced.matches&&!$('photoDialog').open&&!$('tzr-dialog').open)playProcess();
 });
 processVideo.addEventListener('loadedmetadata',()=>{processVideo.playbackRate=processFallback?1.15:1});
 processAlt.addEventListener('loadedmetadata',()=>{processAlt.playbackRate=1.15;if(Number.isFinite(processAlt.duration)&&processAlt.duration>1)processAlt.currentTime=processAlt.duration*.5});
@@ -124,6 +125,7 @@ if('IntersectionObserver' in window){
  playbackObserver.observe(processVideo.parentElement);
 }else{processVisible=true;syncProcessPlayback();}
 document.addEventListener('visibilitychange',syncProcessPlayback);
+$('tzr-dialog').addEventListener('close',syncProcessPlayback);
 processReduced.addEventListener?.('change',syncProcessPlayback);
 
 
