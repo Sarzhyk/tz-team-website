@@ -235,7 +235,7 @@ html[data-theme=dark] #kalkulator #c19Mount #c20Property button[aria-pressed=tru
 html[data-theme=dark] #kalkulator #c19Mount #c20Property button[aria-pressed=true]:before{background:#e0a86c;box-shadow:inset 0 0 0 3px #171615;border-color:#e0a86c}
 html[data-theme=dark] #kalkulator #c19Mount #c19Services{gap:8px}
 html[data-theme=dark] #kalkulator #c19Mount #c19Services button{min-height:76px;background:linear-gradient(145deg,#2d2a27,#22201e);border:1px solid #393531;border-radius:15px;font-size:13px;gap:7px;color:#f2eee9;position:relative}
-html[data-theme=dark] #kalkulator #c19Mount #c19Services .c19-icon{width:27px;height:27px;color:#dda875;stroke-width:1.45}
+html[data-theme=dark] #kalkulator #c19Mount #c19Services .c19-icon{width:23px;height:23px;color:#dda875;stroke-width:1.45}
 html[data-theme=dark] #kalkulator #c19Mount #c19Services button[aria-pressed=true]{background:linear-gradient(145deg,#523b29,#32271f);border-color:#d7a16b}
 html[data-theme=dark] #kalkulator #c19Mount #c20AreaBlock{border:0;padding:14px 0 0;gap:8px}
 html[data-theme=dark] #kalkulator #c19Mount #c20AreaLabel{font-size:14px;font-weight:500}
@@ -256,7 +256,7 @@ html[data-theme=dark] #kalkulator #c19Mount #c19Messenger:disabled,html[data-the
  html[data-theme=dark] #kalkulator .c19-title{margin-bottom:9px}
  html[data-theme=dark] #kalkulator #c19Mount .c20-shell{gap:6px}
  html[data-theme=dark] #kalkulator #c19Mount #c19Services{gap:6px}
- html[data-theme=dark] #kalkulator #c19Mount #c19Services button{min-height:64px;gap:3px;padding-block:6px}
+ html[data-theme=dark] #kalkulator #c19Mount #c19Services button{min-height:58px;gap:3px;padding-block:6px}
  html[data-theme=dark] #kalkulator #c19Mount #c20Room{gap:4px}
  html[data-theme=dark] #kalkulator #c19Mount #c20AreaBlock{padding-top:6px;gap:4px}
  html[data-theme=dark] #kalkulator #c19Mount .c20-display{padding:8px 13px}
@@ -294,3 +294,35 @@ html[data-theme=dark] #kalkulator #c19Mount #c19Services button:not([aria-presse
  html[data-theme=dark] #kalkulator.c19-section{padding:20px}
  html[data-theme=dark] #kalkulator.c19-section::before{inset:0}
 }
+
+/* Shared sliding selection with equal-width tap targets. */
+html[data-theme=dark] #kalkulator #c19Mount #c20Mode{
+ position:relative;isolation:isolate;background:#171614;border:1px solid #403832;
+ border-radius:15px;gap:0;padding:3px;
+}
+html[data-theme=dark] #kalkulator #c19Mount #c20Mode button{
+ background:transparent;box-shadow:none;font-weight:550;color:#bfb7ae;transition:color .18s ease
+}
+html[data-theme=dark] #kalkulator #c19Mount #c20Mode button[aria-pressed=true]{
+ color:#ffdab1;background:#433327;border-radius:12px
+}
+@supports selector(:has(*)){
+ html[data-theme=dark] #kalkulator #c19Mount #c20Mode button[aria-pressed=true]{background:none}
+ html[data-theme=dark] #kalkulator #c19Mount #c20Mode::before{
+  content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);z-index:-1;
+  border-radius:12px;background:linear-gradient(#4b392a,#392d23);
+  box-shadow:inset 0 0 0 1px #896644,0 2px 5px #0003;transition:transform .22s ease
+ }
+ html[data-theme=dark] #kalkulator #c19Mount #c20Mode:has(button:last-child[aria-pressed=true])::before{transform:translateX(100%)}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-theme=dark] #kalkulator #c19Mount #c20Mode::before{transition:none}
+}
+#kalkulator #c19Mount .c20-measure-grid{gap:12px}
+#kalkulator #c19Mount .c20-measure-grid>label{gap:6px}
+#kalkulator #c19Mount :is(#c20LengthLabel,#c20WidthLabel){
+ font:600 13px/1.35 system-ui,sans-serif;letter-spacing:.01em;color:var(--ink)
+}
+#kalkulator #c19Mount #c20MeasureApply{margin-top:5px;font-weight:600}
+#kalkulator #c19Mount #c20Measure:not([hidden]){padding:12px;margin-bottom:7px}
+#kalkulator #c19Mount .c20-contact{gap:12px;padding-top:6px}
