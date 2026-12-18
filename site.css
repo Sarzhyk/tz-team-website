@@ -2014,7 +2014,6 @@ html[data-theme] #kontakt .contact-intro{color:var(--ink)}
 #kontakt a .contact-symbol .tz-contact-mark{color:var(--accent)}
 #kontakt .contact-heading .room-detail{object-position:72% 62%;width:min(61%,340px);mask-image:linear-gradient(90deg,transparent,#0002 22%,#000 60%)}
 
-.tz-approach .room-detail{filter:saturate(.51) hue-rotate(-9deg) brightness(.86)}
 @media(max-width:680px){
  html[data-theme] .tz-approach{padding-top:17px}
  html[data-theme] .tz-approach h2{max-width:55%;text-wrap:balance}
