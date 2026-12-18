@@ -25,3 +25,14 @@ html[data-theme=dark] .guide .region{color:#efb478}
 .guide .region-block h2{margin-top:0}
 .guide .region-block a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .guide .guide-home{display:inline-block;margin-top:26px;text-decoration:underline}
+
+.service-directory{border:1px solid var(--line);border-radius:16px;min-width:0}
+.service-directory summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:12px 17px;cursor:pointer;list-style:none}
+.service-directory summary::-webkit-details-marker{display:none}
+.service-directory summary h2{margin:0;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
+.service-directory summary::after{content:"";flex:none;width:8px;height:8px;margin:0 3px 4px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.service-directory[open] summary::after{transform:rotate(225deg);margin:4px 3px 0}
+.service-directory summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:16px}
+#uslugi{gap:0 18px;padding:0 16px 6px;scroll-margin-top:62px}
+#uslugi a{border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;min-height:44px;font-size:14px;font-weight:500}
+#uslugi a:hover{color:var(--accent)}

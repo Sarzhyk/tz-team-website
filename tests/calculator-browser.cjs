@@ -75,6 +75,14 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   page.once('dialog',d=>d.accept());await page.locator('#c20Delete').click();assert.equal(await page.locator('#c20Rooms [data-room]').count(),2);
   assert.equal(await page.locator('#c19Mount').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
   assert.deepEqual(errors,[]);
+  const summary=page.locator('.service-directory summary');
+  assert.equal(await page.locator('#uslugi a:visible').count(),0);
+  assert.ok((await summary.boundingBox()).height<=76);
+  await summary.click();
+  assert.equal(await page.locator('#uslugi a:visible').count(),11);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await summary.press('Enter');
+  assert.equal(await page.locator('#uslugi a:visible').count(),0);
   await page.screenshot({path:'calculator-'+width+'.png',fullPage:false});
   await page.close();
  }
