@@ -246,7 +246,7 @@ html[data-theme=dark] #kalkulator #c19Mount .c20-measure-icon{background:none}
 html[data-theme=dark] #kalkulator #c19Mount .c20-display{background:linear-gradient(108deg,#372b21,#231f1c);border:1px solid #554030;padding:16px;border-radius:17px;text-align:left;align-items:flex-start}
 html[data-theme=dark] #kalkulator #c19Mount .c20-display-head{justify-content:flex-start;color:#d6c9bb;font-size:13px}
 html[data-theme=dark] #kalkulator #c19Mount #c19Total{font-size:30px;letter-spacing:-1px;color:#f1bb84;line-height:1.25}
-html[data-theme=dark] #kalkulator #c19Mount #c19Messenger{background:transparent;border:1px solid #8b6b4c;color:#efbe8b}
+html[data-theme=dark] #kalkulator #c19Mount #c19Messenger{background:#0866ff;border:1px solid #0866ff;color:white}
 html[data-theme=dark] #kalkulator #c19Mount #c19Inquiry{background:#dda56c;color:#231a11}
 html[data-theme=dark] #kalkulator #c19Mount #c19Messenger,html[data-theme=dark] #kalkulator #c19Mount #c19Inquiry{min-height:46px;border-radius:13px}
 html[data-theme=dark] #kalkulator #c19Mount #c19Messenger:disabled,html[data-theme=dark] #kalkulator #c19Mount #c19Inquiry:disabled{opacity:.58}
