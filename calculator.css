@@ -276,13 +276,13 @@ html[data-theme=dark] #kalkulator #c19Mount #c19Messenger:disabled,html[data-the
  }
 }
 
-/* One calculator surface, preserving the full usable width. */
+/* Align calculator surface with the adjacent cards. */
 html[data-theme=dark] #kalkulator.c19-section{
  position:relative;isolation:isolate;background:#201e1c;border-radius:16px;
- padding-block:12px;scroll-margin-top:12px
+ padding:12px 10px;scroll-margin-top:12px
 }
 html[data-theme=dark] #kalkulator.c19-section::before{
- content:"";position:absolute;inset:0 -9px;z-index:-1;pointer-events:none;
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:linear-gradient(160deg,#25221f,#1e1c1a 55%);border:1px solid #554536;
  border-radius:21px;box-shadow:0 6px 18px #0002
 }
