@@ -1118,14 +1118,11 @@ html[data-theme=dark] .hero .hero-service-label{color:#bfb7ae}
 #kontakt .contact-social .contact{display:flex;align-items:center;justify-content:center;min-height:52px;gap:8px;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 #kontakt .contact-social .contact-symbol{width:27px;height:27px;flex-basis:27px;background:none;border:0}
 #kontakt .contact-social .contact-brand-icon{width:21px;height:21px;fill:currentColor;stroke:none}
-#kontakt .contact-social a.contact-messenger,#kontakt .contact-social button.contact-wa{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:none}
-#kontakt .contact-social button.contact-wa{cursor:default;opacity:1;text-align:center;font:inherit}
+#kontakt .contact-social a.contact-messenger,#kontakt .contact-social a.contact-wa{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:none}
 #kontakt .contact-social .contact-messenger .contact-symbol{color:var(--ink)}
 #kontakt .contact-social .contact-wa .contact-symbol{color:var(--ink)}
 #kontakt .contact-social .contact-copy strong{color:inherit}
 @media(hover:hover){#kontakt .contact-social a.contact-messenger:hover{background:color-mix(in srgb,var(--accent) 5%,var(--card));border-color:var(--accent)}}
-#kontakt .contact-social button.contact-wa:disabled{opacity:1}
-#kontakt .contact-social button.contact-wa:disabled .contact-copy{-webkit-text-fill-color:var(--ink)}
 #kontakt .contact-social .contact-copy{flex:0 1 auto}
 #kontakt .contact-social .contact-copy strong{font-size:14.95px;font-weight:600}
 #opinie .review-link .review-facebook-mark{width:27px;height:27px;flex:0 0 27px;background:none;border:0;box-shadow:none;border-radius:0;color:#1877f2}
@@ -1146,7 +1143,7 @@ html[data-theme=dark] .hero .cta>.btn.secondary>.ico{color:var(--accent)}
 @media(max-width:760px){.hero .cta{grid-template-columns:minmax(0,1fr)}.hero .cta>.btn{height:48px}}
 html[data-theme=dark] #kontakt a.contact-mail,
 html[data-theme=dark] #kontakt .contact-social a.contact-messenger,
-html[data-theme=dark] #kontakt .contact-social button.contact-wa{
+html[data-theme=dark] #kontakt .contact-social a.contact-wa{
  background:transparent;border-color:#51473c;color:#f5f2ee;box-shadow:none
 }
 @media(hover:hover){
@@ -1161,12 +1158,11 @@ html[data-theme=dark] .hero .cta>.btn.secondary>.ico{color:#b9b0a6}
 @media(hover:hover){html[data-theme=dark] .hero .cta>.btn.secondary:hover{color:#d1c7bb}}
 html[data-theme=dark] #kontakt a.contact-mail,
 html[data-theme=dark] #kontakt .contact-social a.contact-messenger,
-html[data-theme=dark] #kontakt .contact-social button.contact-wa{color:#b9b0a6;font-weight:500}
+html[data-theme=dark] #kontakt .contact-social a.contact-wa{color:#b9b0a6;font-weight:500}
 html[data-theme=dark] #kontakt a.contact-mail .contact-copy strong,
 html[data-theme=dark] #kontakt .contact-social .contact-copy strong{color:#b9b0a6;font-weight:500}
 html[data-theme=dark] #kontakt a.contact-mail .contact-symbol,
 html[data-theme=dark] #kontakt a.contact-mail .contact-chevron{color:#b9b0a6}
-html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .contact-copy{-webkit-text-fill-color:#b9b0a6}
 
 
 
@@ -1183,20 +1179,18 @@ html[data-theme=dark] .hero .cta>.btn.secondary>.ico{color:var(--ink)}
 html[data-theme=dark] .hero .cta>.btn.primary{font-weight:600}
 html[data-theme=dark] #kontakt a.contact-mail,
 html[data-theme=dark] #kontakt .contact-social a.contact-messenger,
-html[data-theme=dark] #kontakt .contact-social button.contact-wa,
+html[data-theme=dark] #kontakt .contact-social a.contact-wa,
 html[data-theme=dark] #kontakt a.contact-mail .contact-copy strong,
 html[data-theme=dark] #kontakt .contact-social .contact-copy strong,
 html[data-theme=dark] #kontakt a.contact-mail .contact-symbol,
 html[data-theme=dark] #kontakt a.contact-mail .contact-chevron{color:var(--ink)}
-html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .contact-copy{-webkit-text-fill-color:var(--ink)}
 @media(hover:hover){html[data-theme=dark] .hero .cta>.btn.secondary:hover{color:#fafafa}}
 
 /* Contact color consistency and calculator action availability. */
-html[data-theme=dark] #kontakt :is(a.contact-mail,a.contact-messenger,button.contact-wa),
-html[data-theme=dark] #kontakt :is(a.contact-mail,a.contact-messenger,button.contact-wa) .contact-copy strong,
-html[data-theme=dark] #kontakt :is(a.contact-mail,a.contact-messenger,button.contact-wa) .contact-symbol,
+html[data-theme=dark] #kontakt :is(a.contact-mail,a.contact-messenger,a.contact-wa),
+html[data-theme=dark] #kontakt :is(a.contact-mail,a.contact-messenger,a.contact-wa) .contact-copy strong,
+html[data-theme=dark] #kontakt :is(a.contact-mail,a.contact-messenger,a.contact-wa) .contact-symbol,
 html[data-theme=dark] #kontakt a.contact-mail .contact-chevron{color:#fafafa}
-html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .contact-copy{-webkit-text-fill-color:#fafafa}
 html[data-theme=dark] #kontakt a.contact-phone{min-height:58px;border-color:#c58b52;box-shadow:0 3px 12px rgba(197,139,82,.16)}
 html[data-theme=dark] #kontakt a.contact-phone .contact-copy strong{font-size:19.55px;font-weight:750}
 html[data-theme=dark] #kontakt a.contact-phone .contact-symbol .ico{width:23px;height:23px}
@@ -1261,7 +1255,7 @@ html[data-theme=dark] #realizacje .project-copy{border-top:1px solid rgba(197,13
 
 html[data-theme=dark] #opinie .review-card{border-radius:6px;box-shadow:none}
 
-html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,a.contact-messenger,button.contact-wa){
+html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,a.contact-messenger,a.contact-wa){
  border-radius:4px;box-shadow:none;
 }
 html[data-theme=dark] :is(.portfolio-heading,.calc-heading,.contact-heading){position:relative}
@@ -1657,7 +1651,7 @@ html[data-theme=dark] #realizacje .project-card.is-current>.project-cover>img,
 
 
 /* v14.02 — neutral contact actions; only the telephone outline is accented. */
-html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,.contact-social a.contact-messenger,.contact-social button.contact-wa){
+html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,.contact-social a.contact-messenger,.contact-social a.contact-wa){
  background:transparent;border-color:var(--line);box-shadow:none;color:var(--ink);
  font-family:inherit;font-size:14px;font-weight:500;
 }
@@ -1667,7 +1661,6 @@ html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,.contact-socia
 }
 html[data-theme=dark] #kontakt a.contact-phone .contact-sub{font-family:inherit;font-weight:500;color:var(--muted)}
 html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,.contact-social .contact) :is(.contact-symbol,.contact-chevron){color:var(--ink);background:transparent;border:0}
-html[data-theme=dark] #kontakt .contact-social button.contact-wa:disabled .contact-copy{-webkit-text-fill-color:var(--ink)}
 @media(hover:hover){
  html[data-theme=dark] #kontakt :is(a.contact-phone,a.contact-mail,.contact-social a.contact-messenger):hover{background:transparent;border-color:var(--line)}
  html[data-theme=dark] #kontakt a.contact-phone:hover{border-color:var(--accent)}
@@ -1996,7 +1989,7 @@ html[data-theme=dark] #kalkulator #c19Mount .c20-shell{border-color:rgba(197,139
 /* v22.6 — slightly smaller, softer hero logo; preserve header layout. */
 html[data-theme] .hero .topbar .brand img{transform:scale(.85);transform-origin:left center;opacity:.8}
 
-/* Fragments of the room fade into the text surface. */
+/* Decorative materials and consultation desk fade into the text surface. */
 html[data-theme] .tz-approach,html[data-theme] #kontakt>.contact-heading{
  position:relative;isolation:isolate;overflow:hidden;border-radius:18px;
  padding:clamp(18px,3vw,34px);background:var(--card)
@@ -2012,11 +2005,11 @@ html[data-theme] #kontakt .contact-intro{color:var(--ink)}
 @media(max-width:680px){
  html[data-theme] .tz-approach{min-height:0;padding:38px 16px 16px}
  html[data-theme] .tz-approach :is(h2,p){max-width:100%}
- .tz-approach .room-detail{width:100%;height:100px;object-position:50% 45%;mask-image:linear-gradient(#000 0%,#0009 30%,#0003 60%,transparent 95%)}
+ .tz-approach .room-detail{width:78%;height:114px;object-position:65% 56%;mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(#000 0%,#000d 24%,#0002 65%,transparent 96%);mask-composite:intersect}
  html[data-theme] #kontakt>.contact-heading{padding:15px;min-height:118px}
  #kontakt .room-detail{width:53%;mask-image:linear-gradient(90deg,transparent 0%,#0003 31%,#000 85%)}
 }
 
 #kontakt .contact-symbol .tz-contact-mark{display:block;width:20px;height:20px;flex:none}
 #kontakt a .contact-symbol .tz-contact-mark{color:var(--accent)}
-#kontakt .contact-heading .room-detail{object-position:87% 61%}
+#kontakt .contact-heading .room-detail{object-position:72% 62%;width:min(61%,340px);mask-image:linear-gradient(90deg,transparent,#0002 22%,#000 60%)}
