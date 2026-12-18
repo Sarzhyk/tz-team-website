@@ -147,7 +147,7 @@ function mount(host,callbacks={}){
   find('c20Review').hidden=!e.rooms.find(x=>x.room.id===r.id)?.rows.length&&!e.invalid;
   find('c20AddRoom').hidden=!r.kind||!r.area||e.invalid||e.incomplete||state().rooms.length>=100;
   const ready=!e.invalid&&!e.incomplete&&e.summary.lo>0;find('c19Inquiry').disabled=!ready;find('c19Messenger').disabled=!ready;
-  const badArea=r.area!==''&&!(parse(r.area)>=1&&parse(r.area)<=500);find('c19Area').setAttribute('aria-invalid',String(badArea));find('c20AreaHint').hidden=!badArea;find('c20AreaHint').textContent=badArea?t('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):'';
+  const badArea=r.area!==''&&!(parse(r.area)>=1&&parse(r.area)<=500);find('c19Area').setAttribute('aria-invalid',String(badArea));const showHint=badArea||Boolean(r.kind&&r.area==='');find('c20AreaHint').hidden=!showHint;find('c20AreaHint').textContent=showHint?t('Wpisz powierzchnię od 1 do 500 m².','Введіть площу від 1 до 500 м².'):'';
  }
  function catalog(){
   const r=active(),q=quantities(r,state().property);
