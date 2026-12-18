@@ -1,0 +1,27 @@
+/* Shared service directory and articles */
+.tz-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px}
+.tz-links a,.guide-action,.guide-bar button{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;padding:13px 16px;min-height:46px;font-size:15px;font-weight:600;line-height:1.35}
+.tz-links a::after{content:"↗";color:var(--accent)}
+.tz-links a:hover,.guide-bar button:hover{border-color:var(--accent)}
+.tz-links a:focus-visible,.guide :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+body.guide{margin:auto;max-width:960px;padding:0 clamp(16px,4vw,36px) 54px;font-size:17px;line-height:1.6;overflow-wrap:anywhere}
+.guide-bar,.guide-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.guide-bar{justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.guide-bar a{font-weight:800;letter-spacing:.04em}
+.guide-bar button{color:var(--ink);background:var(--card);cursor:pointer}
+.guide .region{font-size:13px;margin:32px 0 12px;color:var(--accent-2);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+html[data-theme=dark] .guide .region{color:#efb478}
+.guide h1{font-size:clamp(31px,5.7vw,54px);line-height:1.1;letter-spacing:-.035em;max-width:25ch;margin:0;text-wrap:balance}
+.guide h2{font-size:clamp(22px,4vw,31px);line-height:1.2;letter-spacing:-.02em;margin:38px 0 18px}
+.guide h3{font-size:19px;line-height:1.3;margin:0 0 6px}
+.guide p{color:var(--muted);margin:0 0 16px;max-width:72ch}
+.guide .intro{margin:18px 0 22px;font-size:clamp(17px,2.2vw,20px)}
+.guide-action{background:var(--accent);color:#171615;border:0}
+.guide-actions a+a{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.guide article{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+.guide article img{width:100%;height:auto;max-height:560px;object-fit:cover;border-radius:18px;margin-bottom:18px}
+.guide .c19-section{margin:22px 0;padding:clamp(8px,2vw,18px);background:var(--card);border-radius:20px}
+.guide .region-block{margin:34px 0;padding:22px;background:var(--card);border-radius:20px}
+.guide .region-block h2{margin-top:0}
+.guide .region-block a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.guide .guide-home{display:inline-block;margin-top:26px;text-decoration:underline}

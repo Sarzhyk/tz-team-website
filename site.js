@@ -353,6 +353,12 @@ calculator=window.TZCalculator.mount($('c19Mount'),{
 });
 let initialLanguage='pl';try{if(localStorage.getItem('tz-lang')==='ua')initialLanguage='ua';}catch(e){}
 setLang(initialLanguage);
+if(location.hash==='#wycena'){
+ history.replaceState(null,'','#kalkulator');
+ $('kalkulator').scrollIntoView();
+ const inquiry=$('c19Inquiry');
+ if(inquiry&&!inquiry.disabled)inquiry.click();
+}
 
 // Restore position after a consent-revocation reload only.
 try{const y=sessionStorage.getItem('tz-consent-scroll');if(y!==null){sessionStorage.removeItem('tz-consent-scroll');const restore=()=>window.scrollTo({top:Math.max(0,Number(y)||0),behavior:'instant'});if(document.readyState==='complete')requestAnimationFrame(restore);else window.addEventListener('load',restore,{once:true});}}catch(e){}

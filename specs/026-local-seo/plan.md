@@ -1,0 +1,4 @@
+# Implementation plan
+Use directory index files with trailing slashes, shared guide styling and language control. Static content survives script failure. Reuse TZCalculator.mount, published asset references, sprite, storage and inquiry flow. The price guide explains units and links to current estimates. Keep local coverage consistent with the existing published list.
+## Constitution check
+Mobile first, accessible links, dark and light themes, PL and UA. Preserve all IDs, formulae and Workers. Avoid first-load videos and new external dependencies. Compare browser tests against the existing blank area hint failure. Verify pages and sitemap after deployment. No API contract changes required.

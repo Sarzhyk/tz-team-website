@@ -105,3 +105,26 @@ test('compact reviews are visible, link to Facebook and do not invent reviews',(
  const block=html.match(/<section class="section" id="opinie"[\s\S]*?<\/section>/)[0];
  assert.match(block,/class="review-summary"/);assert.match(block,/facebook\.com/);assert.doesNotMatch(block,/pexels|review-card|aggregateRating/);
 });
+
+test('service discovery and cost guides have durable crawlable URLs',()=>{
+ const sitemap=fs.readFileSync('sitemap.xml','utf8');
+ const titleSet=new Set(), descriptions=new Set();
+ const urls=[...sitemap.matchAll(/<loc>https:\/\/tzteam\.pl(.*?)<\/loc>/g)].map(m=>m[1]);
+ assert.ok(urls.length>=12);
+ assert.equal(urls.length,new Set(urls).size);
+ for(const url of urls){
+  const page=fs.readFileSync('.'+url+'index.html','utf8');
+  assert.ok(page.includes('rel="canonical" href="https://tzteam.pl'+url+'"'));
+  assert.equal((page.match(/<h1\b/g)||[]).length,1);
+  titleSet.add(page.match(/<title>(.*?)<\/title>/)[1]);
+  descriptions.add(page.match(/name="description" content="([^"]+)"/)[1]);
+  JSON.parse(page.match(/ld\+json">([^<]+)/)[1]);
+  if(url==='/')continue;
+  assert.ok(html.includes('href="'+url+'"'));
+  assert.doesNotMatch(page,/\d[ ]*(zł|PLN)/i);
+  for(const [,target] of page.matchAll(/href="(\/[a-z0-9-]+\/)"/g))assert.ok(urls.includes(target));
+ }
+ assert.equal(titleSet.size,urls.length);
+ assert.equal(descriptions.size,urls.length);
+ new vm.Script(fs.readFileSync('guides.js','utf8'));
+});
