@@ -2015,7 +2015,7 @@ html[data-theme] #kontakt .contact-intro{color:var(--ink)}
 #kontakt .contact-heading .room-detail{object-position:72% 62%;width:min(61%,340px);mask-image:linear-gradient(90deg,transparent,#0002 22%,#000 60%)}
 
 @media(max-width:680px){
- html[data-theme] .tz-approach{padding-top:17px}
- html[data-theme] .tz-approach h2{max-width:55%;text-wrap:balance}
+ html[data-theme] .tz-approach{padding-top:15px;padding-bottom:14px}
+ html[data-theme] .tz-approach h2{max-width:76%;font-size:clamp(19px,5vw,25px);line-height:1.16;text-wrap:balance;margin-bottom:7px}
  .tz-approach .room-detail{height:116px;width:62%;object-position:83% center;mask-image:linear-gradient(90deg,transparent,#000 54%),linear-gradient(#000 52%,transparent 100%)}
 }
