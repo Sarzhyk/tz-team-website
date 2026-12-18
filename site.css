@@ -1,5 +1,4 @@
-:root{--tz-room-photo:url('./assets/wnetrza/zima-dom.webp')}
-@media(max-width:760px){:root{--tz-room-photo:url('./assets/wnetrza/zima-dom-m.webp')}}
+:root{--tz-room-photo:url('./assets/wnetrza/warszawa-hq.webp')}
 
 :root{--bg:#f4f0ea;--card:#ffffff;--ink:#22201d;--muted:#6d675f;--line:#e5ded6;--accent:#c58b52;--accent-2:#85552f;--shadow:0 10px 28px rgba(68,43,20,.08);--radius:24px;--max:1080px;color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
 html[data-theme=dark]{--bg:#171615;--card:#1e1d1b;--ink:#fafafa;--muted:#b9b0a6;--line:#35302a;--accent:#c58b52;--accent-2:#b37b46;--shadow:0 12px 30px rgba(0,0,0,.28);color-scheme:dark}
