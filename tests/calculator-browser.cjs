@@ -25,7 +25,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
      const url=new URL(route.request().url());
      if(!['/','/site.css'].includes(url.pathname))return route.continue();
      const source=fs.readFileSync(url.pathname==='/'?'index.html':'site.css','utf8');
-     await route.fulfill({contentType:url.pathname==='/'?'text/html':'text/css',body:source.replaceAll('warszawa-hq.webp','zima-dom-m.webp').replaceAll('szklo-hq.webp','zima-szklo.webp').replaceAll('stol-hq.webp','zima-okno.webp')});
+     await route.fulfill({contentType:url.pathname==='/'?'text/html':'text/css',body:source.replaceAll('warszawa-hq.webp?v=2','zima-dom-m.webp').replaceAll('szklo-hq.webp?v=2','zima-szklo.webp').replaceAll('stol-hq.webp?v=2','zima-okno.webp')});
     });
     await probe.goto(origin+'/');
     await probe.waitForTimeout(800);
@@ -106,7 +106,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   assert.equal(await page.locator('#c19Mount').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
   assert.deepEqual(errors,[]);
   assert.equal(await page.locator('#kontakt .tz-contact-mark:visible').count(),4);
-  assert.ok(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('warszawa-hq.webp'))));
+  assert.ok(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('warszawa-hq.webp?v=2'))));
   for(const img of await page.locator('.room-detail').all()){
    await img.scrollIntoViewIfNeeded();
    await img.evaluate(el=>el.decode());
