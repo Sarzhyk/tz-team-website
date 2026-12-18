@@ -219,3 +219,35 @@
 #c20Range::-moz-range-track{height:4.5px}
 #c20Range::-moz-range-progress{height:4.5px}
 #c20Range::-moz-range-thumb{width:13px;height:13px}
+
+/* TZ TEAM — icon controls, area and estimate */
+html[data-theme=dark] #kalkulator .c19-title{margin-bottom:17px}
+html[data-theme=dark] #kalkulator .c19-title p{display:none}
+html[data-theme=dark] #kalkulator .c19-title h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.9px}
+html[data-theme=dark] #kalkulator #c19Mount .c20-shell{background:none;border:none;padding:0;gap:14px;box-shadow:none;overflow:visible}
+html[data-theme=dark] #kalkulator #c19Mount #c20Mode{background:#292725;padding:4px;border:0;border-radius:15px}
+html[data-theme=dark] #kalkulator #c19Mount #c20Mode button{min-height:39px;font-size:14px;border:0;background:none;color:#bdb5ac;font-weight:500}
+html[data-theme=dark] #kalkulator #c19Mount #c20Mode button[aria-pressed=true]{color:#fff2df;background:#53402e;box-shadow:0 2px 5px #0003}
+html[data-theme=dark] #kalkulator #c19Mount #c20Property{background:none;gap:2px;padding:0;border:none}
+html[data-theme=dark] #kalkulator #c19Mount #c20Property button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;color:#bdb6af;font-size:12px;padding:0;min-height:40px;box-shadow:none}
+html[data-theme=dark] #kalkulator #c19Mount #c20Property button:before{content:'';width:15px;height:15px;border:1px solid #81776f;border-radius:100%}
+html[data-theme=dark] #kalkulator #c19Mount #c20Property button[aria-pressed=true]{color:#ffebd5}
+html[data-theme=dark] #kalkulator #c19Mount #c20Property button[aria-pressed=true]:before{background:#e0a86c;box-shadow:inset 0 0 0 3px #171615;border-color:#e0a86c}
+html[data-theme=dark] #kalkulator #c19Mount #c19Services{gap:8px}
+html[data-theme=dark] #kalkulator #c19Mount #c19Services button{min-height:76px;background:linear-gradient(145deg,#2d2a27,#22201e);border:1px solid #393531;border-radius:15px;font-size:13px;gap:7px;color:#f2eee9;position:relative}
+html[data-theme=dark] #kalkulator #c19Mount #c19Services .c19-icon{width:27px;height:27px;color:#dda875;stroke-width:1.45}
+html[data-theme=dark] #kalkulator #c19Mount #c19Services button[aria-pressed=true]{background:linear-gradient(145deg,#523b29,#32271f);border-color:#d7a16b}
+html[data-theme=dark] #kalkulator #c19Mount #c19Services button[aria-pressed=true]:after{content:'✓';position:absolute;top:5px;right:7px;color:#f0bb83;font-size:12px}
+html[data-theme=dark] #kalkulator #c19Mount #c20AreaBlock{border:0;padding:14px 0 0;gap:8px}
+html[data-theme=dark] #kalkulator #c19Mount #c20AreaLabel{font-size:14px;font-weight:500}
+html[data-theme=dark] #kalkulator #c19Mount .c20-number{border:1px solid #514438;border-radius:12px;background:#24211e;min-height:43px}
+html[data-theme=dark] #kalkulator #c19Mount #c19Area{font-size:18px}
+html[data-theme=dark] #kalkulator #c19Mount #c20MeasureToggle{border:none;background:none;padding:0;font-size:13px}
+html[data-theme=dark] #kalkulator #c19Mount .c20-measure-icon{background:none}
+html[data-theme=dark] #kalkulator #c19Mount .c20-display{background:linear-gradient(108deg,#372b21,#231f1c);border:1px solid #554030;padding:16px;border-radius:17px;text-align:left;align-items:flex-start}
+html[data-theme=dark] #kalkulator #c19Mount .c20-display-head{justify-content:flex-start;color:#d6c9bb;font-size:13px}
+html[data-theme=dark] #kalkulator #c19Mount #c19Total{font-size:30px;letter-spacing:-1px;color:#f1bb84;line-height:1.25}
+html[data-theme=dark] #kalkulator #c19Mount #c19Messenger{background:transparent;border:1px solid #8b6b4c;color:#efbe8b}
+html[data-theme=dark] #kalkulator #c19Mount #c19Inquiry{background:#dda56c;color:#231a11}
+html[data-theme=dark] #kalkulator #c19Mount #c19Messenger,html[data-theme=dark] #kalkulator #c19Mount #c19Inquiry{min-height:46px;border-radius:13px}
+html[data-theme=dark] #kalkulator #c19Mount #c19Messenger:disabled,html[data-theme=dark] #kalkulator #c19Mount #c19Inquiry:disabled{opacity:.58}

@@ -2005,7 +2005,7 @@ html[data-theme] #kontakt .contact-intro{color:var(--ink)}
 @media(max-width:680px){
  html[data-theme] .tz-approach{min-height:0;padding:38px 16px 16px}
  html[data-theme] .tz-approach :is(h2,p){max-width:100%}
- .tz-approach .room-detail{width:78%;height:114px;object-position:65% 56%;mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(#000 0%,#000d 24%,#0002 65%,transparent 96%);mask-composite:intersect}
+ .tz-approach .room-detail{width:78%;height:114px;object-position:65% 56%;mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(#000 0%,#000d 24%,#0002 47%,transparent 86%);mask-composite:intersect}
  html[data-theme] #kontakt>.contact-heading{padding:15px;min-height:118px}
  #kontakt .room-detail{width:53%;mask-image:linear-gradient(90deg,transparent 0%,#0003 31%,#000 85%)}
 }
