@@ -2017,5 +2017,9 @@ html[data-theme] #kontakt .contact-intro{color:var(--ink)}
 @media(max-width:680px){
  html[data-theme] .tz-approach{padding-top:15px;padding-bottom:14px}
  html[data-theme] .tz-approach h2{max-width:76%;font-size:clamp(19px,5vw,25px);line-height:1.16;text-wrap:balance;margin-bottom:7px}
- .tz-approach .room-detail{height:116px;width:62%;object-position:83% center;mask-image:linear-gradient(90deg,transparent,#000 65%),linear-gradient(#000 40%,#0005 68%,transparent 100%)}
+ .tz-approach .room-detail{height:116px;width:62%;object-position:83% center;mask-image:linear-gradient(90deg,transparent,#0001 18%,#0005 37%,#000b 57%,#000f 84%),linear-gradient(#000 12%,#000e 30%,#000a 47%,#0005 64%,#0001 82%,transparent)}
+}
+.tz-approach .room-detail{mask-composite:intersect}
+@media(min-width:681px){
+ .tz-approach .room-detail{mask-image:linear-gradient(90deg,transparent,#0001 24%,#0004 42%,#000a 62%,#000e 79%,#000)}
 }
