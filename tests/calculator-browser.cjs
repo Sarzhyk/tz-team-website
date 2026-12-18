@@ -13,6 +13,26 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>localStorage.setItem('tz-privacy-v2',JSON.stringify({analytics:false,marketing:false,at:Date.now()})));
   const origin='http://127.0.0.1:'+server.address().port;
+  if(width===360){
+   // Compare the former hero asset with this release on the same local test server.
+   for(const legacy of [true,false]){
+    const probe=await browser.newPage({viewport:{width:360,height:820},isMobile:true,hasTouch:true});
+    await probe.addInitScript(()=>{
+     localStorage.setItem('tz-privacy-v2',JSON.stringify({analytics:false,marketing:false,at:Date.now()}));
+     new PerformanceObserver(list=>window.lastPaint=list.getEntries().at(-1).startTime).observe({type:'largest-contentful-paint',buffered:true});
+    });
+    if(legacy)await probe.route(origin+'/**',async route=>{
+     const url=new URL(route.request().url());
+     if(!['/','/site.css'].includes(url.pathname))return route.continue();
+     const source=fs.readFileSync(url.pathname==='/'?'index.html':'site.css','utf8');
+     await route.fulfill({contentType:url.pathname==='/'?'text/html':'text/css',body:source.replaceAll('wnetrza/dom-m.webp','hero-terrace-original.png').replace(/<img class="room-detail"[^>]+>/g,'')});
+    });
+    await probe.goto(origin+'/');
+    await probe.waitForTimeout(800);
+    console.log('Mobile hero',legacy?'original':'updated',await probe.evaluate(()=>JSON.stringify({lcp:window.lastPaint,bytes:performance.getEntriesByType('resource').filter(e=>/hero-terrace|wnetrza/.test(e.name)).map(e=>[e.name,e.encodedBodySize])})));
+    await probe.close();
+   }
+  }
   await page.goto(origin+'/kalkulator-remontu/index.html');
   await page.locator('#c19Services button').first().waitFor({timeout:8000});
   await page.locator('[data-kind="bath"]').click();
@@ -28,6 +48,16 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   assert.equal(await page.locator('#c19Total').textContent(),subtotal);
   await page.evaluate(()=>localStorage.removeItem('tzteam-calculator-v20'));
   await page.goto(origin+'/remont-lazienki-5-m2/index.html');
+  await page.locator('.guide-scene').evaluate(img=>img.decode());
+  for(const lang of ['pl','uk']){
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   const actions=page.locator('.guide-contacts a');
+   assert.equal(await actions.count(),2);
+   const boxes=await actions.evaluateAll(links=>links.map(a=>a.getBoundingClientRect().y));
+   assert.equal(boxes[0],boxes[1]);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await page.locator('#switchLang').click();
+  }
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.goto('http://127.0.0.1:'+server.address().port);
   await page.locator('#c19Services button').first().waitFor();
@@ -75,6 +105,10 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   page.once('dialog',d=>d.accept());await page.locator('#c20Delete').click();assert.equal(await page.locator('#c20Rooms [data-room]').count(),2);
   assert.equal(await page.locator('#c19Mount').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
   assert.deepEqual(errors,[]);
+  for(const img of await page.locator('.room-detail').all()){
+   await img.scrollIntoViewIfNeeded();
+   await img.evaluate(el=>el.decode());
+  }
   const summary=page.locator('.service-directory summary');
   assert.equal(await page.locator('#uslugi a:visible').count(),0);
   assert.ok((await summary.boundingBox()).height<=76);

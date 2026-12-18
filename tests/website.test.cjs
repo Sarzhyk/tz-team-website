@@ -128,3 +128,14 @@ test('service discovery and cost guides have durable crawlable URLs',()=>{
  assert.equal(descriptions.size,urls.length);
  new vm.Script(fs.readFileSync('guides.js','utf8'));
 });
+
+test('service contacts and artwork remain separate from completed work',()=>{
+ for(const [,dir] of fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>https:\/\/tzteam\.pl\/([\w-]+)\/<\/loc>/g)){
+  const guide=fs.readFileSync(dir+'/index.html','utf8');
+  assert.match(guide,/class="guide-contacts"/);
+  for(const target of ['tel:+48732778433','https://m.me/61592581974934'])assert.ok(guide.includes('href="'+target+'"'));
+  if(dir==='realizacje')assert.doesNotMatch(guide,/wnetrza\//);
+  else assert.match(guide,/class="guide-scene"/);
+  for(const [,name] of guide.matchAll(/src="\/(assets\/wnetrza\/[^"]+)"/g)) assert.ok(fs.existsSync(name));
+ }
+});
