@@ -237,7 +237,6 @@ html[data-theme=dark] #kalkulator #c19Mount #c19Services{gap:8px}
 html[data-theme=dark] #kalkulator #c19Mount #c19Services button{min-height:76px;background:linear-gradient(145deg,#2d2a27,#22201e);border:1px solid #393531;border-radius:15px;font-size:13px;gap:7px;color:#f2eee9;position:relative}
 html[data-theme=dark] #kalkulator #c19Mount #c19Services .c19-icon{width:27px;height:27px;color:#dda875;stroke-width:1.45}
 html[data-theme=dark] #kalkulator #c19Mount #c19Services button[aria-pressed=true]{background:linear-gradient(145deg,#523b29,#32271f);border-color:#d7a16b}
-html[data-theme=dark] #kalkulator #c19Mount #c19Services button[aria-pressed=true]:after{content:'✓';position:absolute;top:5px;right:7px;color:#f0bb83;font-size:12px}
 html[data-theme=dark] #kalkulator #c19Mount #c20AreaBlock{border:0;padding:14px 0 0;gap:8px}
 html[data-theme=dark] #kalkulator #c19Mount #c20AreaLabel{font-size:14px;font-weight:500}
 html[data-theme=dark] #kalkulator #c19Mount .c20-number{border:1px solid #514438;border-radius:12px;background:#24211e;min-height:43px}
@@ -251,3 +250,28 @@ html[data-theme=dark] #kalkulator #c19Mount #c19Messenger{background:transparent
 html[data-theme=dark] #kalkulator #c19Mount #c19Inquiry{background:#dda56c;color:#231a11}
 html[data-theme=dark] #kalkulator #c19Mount #c19Messenger,html[data-theme=dark] #kalkulator #c19Mount #c19Inquiry{min-height:46px;border-radius:13px}
 html[data-theme=dark] #kalkulator #c19Mount #c19Messenger:disabled,html[data-theme=dark] #kalkulator #c19Mount #c19Inquiry:disabled{opacity:.58}
+
+/* Keep the same controls and type sizes, with less vertical space. */
+@media(max-width:760px){
+ html[data-theme=dark] #kalkulator .c19-title{margin-bottom:9px}
+ html[data-theme=dark] #kalkulator #c19Mount .c20-shell{gap:6px}
+ html[data-theme=dark] #kalkulator #c19Mount #c19Services{gap:6px}
+ html[data-theme=dark] #kalkulator #c19Mount #c19Services button{min-height:64px;gap:3px;padding-block:6px}
+ html[data-theme=dark] #kalkulator #c19Mount #c20Room{gap:4px}
+ html[data-theme=dark] #kalkulator #c19Mount #c20AreaBlock{padding-top:6px;gap:4px}
+ html[data-theme=dark] #kalkulator #c19Mount .c20-display{padding:8px 13px}
+ /* In a single-room estimate the review control already shows the count. */
+ html[data-theme=dark] #kalkulator #c19Mount .c20-shell:has(#c20Rooms[hidden]):has(#c20Room:not([hidden])):has(#c20Review:not([hidden])):has(#c20Manual[hidden]){
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"mode" "property" "room" "total" "contact";
+  & > #c20Mode{grid-area:mode}
+  & > #c20Property{grid-area:property}
+  & > #c20Room{grid-area:room}
+  & > .c20-contact{grid-area:contact}
+  & > .c20-display{grid-area:total}
+  & > .c20-display .c20-display-head{padding-right:87px}
+  & > .c20-line{grid-area:total;align-self:start;justify-self:end;z-index:1;margin:4px 7px 0 0;width:auto}
+  & > .c20-line #c20Count{display:none}
+  & > .c20-line #c20Reset{border:0;min-height:36px}
+ }
+}
