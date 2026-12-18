@@ -36,3 +36,16 @@ html[data-theme=dark] .guide .region{color:#efb478}
 #uslugi{gap:0 18px;padding:0 16px 6px;scroll-margin-top:62px}
 #uslugi a{border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;min-height:44px;font-size:14px;font-weight:500}
 #uslugi a:hover{color:var(--accent)}
+
+.guide .guide-scene{display:block;width:100%;height:clamp(144px,36vw,330px);object-fit:cover;border-radius:18px;margin:22px 0 0}
+.guide .guide-contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:460px}
+.guide .guide-contacts a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-decoration:none;font-size:15px;font-weight:550;line-height:1.25;padding:8px 4px}
+.guide .guide-contacts a:first-child,.guide .guide-contacts a:hover{border-color:var(--accent)}
+.guide-contacts svg{width:19px;height:19px;flex:none}
+@media(max-width:430px){
+ .guide .region-block{padding:16px}
+ .guide .guide-contacts{gap:8px}
+ .guide .guide-contacts a{font-size:14px;gap:6px}
+ .guide-contacts svg{width:17px;height:17px}
+}
+@media(max-width:339px){.guide .guide-contacts{grid-template-columns:1fr}}
