@@ -2001,7 +2001,6 @@ html[data-theme] #kontakt .contact-intro{color:var(--ink)}
 @media(max-width:680px){
  html[data-theme] .tz-approach{min-height:0;padding:38px 16px 16px}
  html[data-theme] .tz-approach :is(h2,p){max-width:100%}
- .tz-approach .room-detail{width:78%;height:114px;object-position:65% 56%;mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(#000 0%,#000d 24%,#0002 47%,transparent 86%);mask-composite:intersect}
  html[data-theme] #kontakt>.contact-heading{padding:15px;min-height:118px}
  #kontakt .room-detail{width:53%;mask-image:linear-gradient(90deg,transparent 0%,#0003 31%,#000 85%)}
 }
@@ -2013,7 +2012,12 @@ html[data-theme] #kontakt .contact-intro{color:var(--ink)}
 @media(max-width:680px){
  html[data-theme] .tz-approach{padding-top:15px;padding-bottom:14px}
  html[data-theme] .tz-approach h2{max-width:76%;font-size:clamp(19px,5vw,25px);line-height:1.16;text-wrap:balance;margin-bottom:7px}
- .tz-approach .room-detail{height:116px;width:62%;object-position:83% center;mask-image:linear-gradient(90deg,transparent,#0001 18%,#0005 37%,#000b 57%,#000f 84%),linear-gradient(#000 12%,#000e 30%,#000a 47%,#0005 64%,#0001 82%,transparent)}
+ .tz-approach .room-detail{
+  width:100%;height:100%;object-position:95% center;
+  mask-image:linear-gradient(90deg,#0002,#0009 30%,#000 68%),linear-gradient(#000 0%,#000 26%,#0007 47%,#0006 85%,#0004);
+ }
+ html[data-theme=dark] .tz-approach p{text-shadow:0 1px 3px #0009}
+ html[data-theme=light] .tz-approach .room-detail{opacity:.32}
 }
 .tz-approach .room-detail{mask-composite:intersect}
 @media(min-width:681px){
