@@ -49,3 +49,31 @@ html[data-theme=dark] .guide .region{color:#efb478}
  .guide-contacts svg{width:17px;height:17px}
 }
 @media(max-width:339px){.guide .guide-contacts{grid-template-columns:1fr}}
+
+/* Service pages */
+body.guide{font-size:16px;line-height:1.55}
+.guide .guide-bar{padding:9px 0;font-size:15px}
+.guide .guide-bar button{min-height:44px;padding:8px 14px;font-size:14px}
+.guide main>.region{margin:20px 0 7px;font-size:11px;letter-spacing:.13em}
+.guide main>h1{font-size:clamp(26px,4.4vw,40px);line-height:1.13;max-width:32ch;letter-spacing:-.03em}
+.guide h1 .accent,#uslugi h3{color:#e6ae76}
+.guide main h2{font-size:clamp(20px,3vw,26px);margin:26px 0 12px}
+.guide main .region-block h2{margin-top:0}
+.guide main>.intro{margin:12px 0 16px;font-size:clamp(16px,2vw,18px);line-height:1.5}
+.guide main>.guide-scene{margin-top:16px;height:clamp(128px,33vw,285px)}
+.guide .guide-actions a{justify-content:center}
+.guide article{padding-top:15px;margin-top:15px}
+.guide .tz-links a{font-size:14px}
+.guide.estimate main>h1{font-size:clamp(24px,6.4vw,34px)}
+.guide.estimate main>.region{margin:13px 0 5px}
+.guide.estimate main>.intro{font-size:15px;margin:8px 0 12px;line-height:1.4}
+.guide.estimate #kalkulator{margin:0 0 20px}
+@media(max-width:540px){
+ .guide.estimate #kalkulator{padding:6px;margin-inline:-6px}
+ .guide .guide-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+ .guide .guide-actions a{font-size:14px;padding:10px}
+}
+#uslugi.groups{grid-template-columns:1fr;gap:6px 24px;padding-bottom:14px}
+#uslugi h3{margin:10px 0 8px;font-size:13px;font-weight:600;letter-spacing:.04em}
+#uslugi.groups a::after{content:"›";font-size:19px;line-height:1}
+@media(min-width:740px){#uslugi.groups{grid-template-columns:1.15fr 1fr .85fr}}
