@@ -8,7 +8,8 @@
   document.documentElement.lang=lang==='ua'?'uk':'pl';
   document.querySelectorAll('[data-pl][data-ua]').forEach(el=>el.textContent=el.dataset[lang]);
   toggle.textContent=lang==='ua'?'Polski':'Українська';
-  document.title=document.querySelector('h1').textContent+' | TZ TEAM';
+  const title=document.querySelector('h1');
+  document.title=(title.dataset[lang+'Title']||title.textContent)+' | TZ TEAM';
   document.querySelector('meta[name="description"]').content=document.querySelector('.intro').textContent;
   calculator?.setLanguage(lang);
  }
